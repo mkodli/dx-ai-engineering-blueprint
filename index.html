@@ -380,6 +380,14 @@ body::before {
 .c-section ul { list-style: none; }
 .c-section ul li { font-size: 12px; color: var(--slate-3); padding: 3px 0; line-height: 1.5; }
 .c-section ul li::before { content: '· '; color: var(--slate-4); }
+.c-shift { font-size: 12px; color: var(--slate-2); background: rgba(2,45,96,.04); border-left: 3px solid var(--sf-blue); padding: 9px 12px; border-radius: 0 8px 8px 0; margin-bottom: 13px; line-height: 1.5; }
+.c-shift b { font-weight: 600; }
+.c-phase { margin-top: 4px; padding-top: 11px; border-top: 1px dashed var(--border-strong); font-size: 11px; line-height: 1.65; color: var(--slate-3); }
+.c-phase div { margin-bottom: 3px; }
+.c-phase .p1 { color: var(--sf-blue); font-weight: 600; }
+.c-phase .p2 { color: var(--indigo-light); font-weight: 600; }
+.ceremony-section-hdr { font-size: 13px; font-weight: 700; color: var(--slate); margin: 26px 0 4px; }
+.ceremony-section-sub { font-size: 12px; color: var(--slate-4); margin-bottom: 14px; }
 .new-tag { font-size: 10px; padding: 2px 8px; border-radius: 10px; background: var(--sf-dim); color: var(--sf-blue); margin-left: 6px; font-weight: 500; }
 
 /* ── DoR / DoD ── */
@@ -1730,128 +1738,195 @@ Webhooks must be idempotent</div>
 
   <!-- CEREMONIES -->
   <div id="gus-ceremonies" class="top-panel">
-    <div style="font-size:13px;color:var(--slate-3);margin-bottom:20px;">Every GUS sprint ceremony gets an AI layer. <span class="new-tag">New</span> marks ceremonies added specifically for AI-augmented teams.</div>
+    <div style="font-size:13px;color:var(--slate-3);margin-bottom:8px;line-height:1.7;">Ceremonies don't just get an &ldquo;AI layer&rdquo; bolted on — they reshape around three forces: <strong style="color:var(--slate-2);font-weight:600;">automation removes the busywork</strong> (status, prep, demo generation), <strong style="color:var(--slate-2);font-weight:600;">humans move to judgment</strong> (eligibility, guardrails, exceptions, story quality), and <strong style="color:var(--slate-2);font-weight:600;">new ceremonies appear</strong> that traditional Scrum never needed. Each card below names the shift, splits what's automated from what humans now own, and shows how it evolves from Phase 1 to Phase 2.</div>
+
+    <div class="ceremony-section-hdr">Reshaped Scrum ceremonies</div>
+    <div class="ceremony-section-sub">The familiar cadence stays — but the purpose, the duration, and who does what all change.</div>
     <div class="ceremony-grid">
+
+      <div class="ceremony-card">
+        <div class="ceremony-name">Backlog refinement <span class="new-tag">Now critical</span></div>
+        <div class="ceremony-meta">Weekly · 45 min · the autonomy-earning ceremony</div>
+        <div class="c-shift"><b>The shift:</b> story quality used to be a nicety a human dev could paper over. Now it gates autonomy — a vague story is one an agent literally cannot execute. This is where you <b>earn</b> the right to delegate.</div>
+        <div class="c-section"><label>Automated away</label><ul>
+          <li>Claude drafts ACs, flags missing prompt context, proposes Epic + Backlog Rank</li>
+          <li>Detects under-specified stories and lists the exact gaps</li>
+          <li>Suggests AI-eligibility and compute budget per story</li>
+        </ul></div>
+        <div class="c-section"><label>Humans now own</label><ul>
+          <li>The &ldquo;three amigos&rdquo; judgment — PO, engineer, and UX agree the story is executable</li>
+          <li>Confirm AI-eligible vs human-only; set the blast-radius tier</li>
+          <li>Approve the experience spec for UI-touching stories</li>
+        </ul></div>
+        <div class="c-phase">
+          <div><span class="p1">Phase 1</span> — humans refine; Claude assists with drafts and gap-finding.</div>
+          <div><span class="p2">Phase 2</span> — the backlog &amp; ranking agent grooms and self-assigns; humans review only exceptions and ambiguous stories.</div>
+        </div>
+      </div>
+
       <div class="ceremony-card">
         <div class="ceremony-name">Sprint planning</div>
         <div class="ceremony-meta">Every 2 weeks · 60 min (was 2 hrs)</div>
-        <div class="c-section"><label>Before — Claude does</label><ul>
-          <li>Calls gus_get_backlog → clusters stories by Theme</li>
-          <li>Flags stories missing Claude Code Prompt Context</li>
-          <li>Suggests sprint based on team velocity + compute budget</li>
-          <li>Drafts sprint goal from Epic context</li>
+        <div class="c-shift"><b>The shift:</b> planning stops being capacity arithmetic and becomes a <b>delegation decision</b> — what to hand the agents, at what autonomy, within what compute budget.</div>
+        <div class="c-section"><label>Automated away</label><ul>
+          <li>Claude clusters the backlog by Theme via gus_get_backlog</li>
+          <li>Suggests a sprint from velocity + compute budget, drafts the sprint goal</li>
+          <li>Flags any story still missing prompt context</li>
         </ul></div>
-        <div class="c-section"><label>During — humans do</label><ul>
-          <li>Review Theme clusters, adjust priorities</li>
-          <li>Confirm AI-eligible vs human-only per story</li>
-          <li>UX confirms an experience spec is attached for every UI-touching story before it is pulled in</li>
-          <li>Set Compute Budget field for AI tasks</li>
-          <li>Approve sprint goal committed to stakeholders</li>
+        <div class="c-section"><label>Humans now own</label><ul>
+          <li>Confirm AI-eligible vs human-only per story; set Compute Budget</li>
+          <li>UX confirms an experience spec is attached for UI-touching stories</li>
+          <li>Approve the sprint goal committed to stakeholders</li>
         </ul></div>
-        <div class="c-section"><label>After — automated</label><ul>
-          <li>Stories assigned to sprint in GUS via MCP</li>
-          <li>CLAUDE.md updated with sprint goal + active Themes</li>
-        </ul></div>
+        <div class="c-phase">
+          <div><span class="p1">Phase 1</span> — humans approve the plan story by story.</div>
+          <div><span class="p2">Phase 2</span> — humans set direction and guardrails; the orchestrator pulls and sequences work autonomously within them.</div>
+        </div>
       </div>
 
       <div class="ceremony-card">
         <div class="ceremony-name">Daily standup</div>
-        <div class="ceremony-meta">Daily · 15 min async-first</div>
-        <div class="c-section"><label>Before — Claude does</label><ul>
-          <li>Calls gus_get_sprint → pulls all In Dev stories</li>
-          <li>Flags stories stuck longer than team average</li>
-          <li>Calls gus_get_burndown → flags at-risk sprint</li>
-          <li>Posts async digest to team Chatter or Slack</li>
+        <div class="ceremony-meta">Daily · 15 min · async-first</div>
+        <div class="c-shift"><b>The shift:</b> agents self-report status continuously, so standup stops being &ldquo;what I did yesterday&rdquo; and becomes <b>exception triage</b> — what's stuck, what's waiting on a gate, what tripped a limit.</div>
+        <div class="c-section"><label>Automated away</label><ul>
+          <li>Claude posts an async digest of all In&nbsp;Dev stories to Chatter/Slack</li>
+          <li>Flags stories stuck longer than team average; calls gus_get_burndown for at-risk sprints</li>
         </ul></div>
-        <div class="c-section"><label>New GUS standup questions</label><ul>
-          <li>Are there AI PRs waiting on human review in GUS?</li>
-          <li>Any compute budget alerts overnight?</li>
-          <li>Did any agent hit a step-count limit on a W-ID?</li>
+        <div class="c-section"><label>Humans now own</label><ul>
+          <li>Clear the review queue: which AI PRs are waiting on a human gate?</li>
+          <li>Resolve blockers agents surfaced; act on compute-budget alerts</li>
+          <li>Triage any agent that hit a step-count or tool limit on a W-ID</li>
         </ul></div>
+        <div class="c-phase">
+          <div><span class="p1">Phase 1</span> — humans review the agent work queue.</div>
+          <div><span class="p2">Phase 2</span> — standup becomes fleet exception triage: queue depth, circuit-breaker trips, and what the fleet shipped overnight.</div>
+        </div>
       </div>
 
       <div class="ceremony-card">
         <div class="ceremony-name">Sprint review</div>
         <div class="ceremony-meta">End of sprint · 60 min</div>
-        <div class="c-section"><label>Before — Claude does</label><ul>
-          <li>Reads all Closed GUS stories via gus_get_sprint</li>
-          <li>Generates demo script from merged PRs + GUS ACs</li>
-          <li>Drafts release notes from PR summaries</li>
-          <li>Reports AI-assisted vs human story point split</li>
+        <div class="c-shift"><b>The shift:</b> the demo builds itself. The human conversation moves from &ldquo;what did we ship&rdquo; to <b>&ldquo;how is the human-vs-agent balance trending&rdquo;</b> and where autonomy is earning trust.</div>
+        <div class="c-section"><label>Automated away</label><ul>
+          <li>Claude generates the demo script from merged PRs + GUS ACs</li>
+          <li>Drafts release notes from PR summaries; reports AI-assisted vs human point split</li>
         </ul></div>
-        <div class="c-section"><label>New GUS metrics tracked</label><ul>
-          <li>Stories closed: AI-assisted % by Theme</li>
-          <li>Human intervention rate per story type</li>
-          <li>Token cost per story point — Haiku vs Sonnet vs Opus</li>
+        <div class="c-section"><label>Humans now own</label><ul>
+          <li>Judge outcome quality, not just completion — did it solve the user problem?</li>
+          <li>Read the new signals: AI-assisted % by Theme, human-intervention rate per story type, token cost per story point (Haiku vs Sonnet vs Opus)</li>
         </ul></div>
+        <div class="c-phase">
+          <div><span class="p1">Phase 1</span> — review what agents built and humans approved.</div>
+          <div><span class="p2">Phase 2</span> — review becomes an audit of what the fleet shipped autonomously, sampled by tier.</div>
+        </div>
       </div>
 
       <div class="ceremony-card">
         <div class="ceremony-name">Retrospective</div>
         <div class="ceremony-meta">End of sprint · 60 min</div>
-        <div class="c-section"><label>Before — Claude does</label><ul>
-          <li>Analyzes OTel traces: where did agents struggle?</li>
-          <li>Reads GUS stories where human overrode Claude</li>
-          <li>Flags ACs that were too vague for Claude to execute</li>
-          <li>Suggests CLAUDE.md updates based on patterns</li>
+        <div class="c-shift"><b>The shift:</b> the retro now has a second subject — not just &ldquo;how did the team work&rdquo; but <b>&ldquo;how did the agents work, and what should change in their instructions.&rdquo;</b></div>
+        <div class="c-section"><label>Automated away</label><ul>
+          <li>Claude analyzes OTel traces for where agents struggled</li>
+          <li>Reads stories where a human overrode Claude; flags ACs too vague to execute</li>
+          <li>Suggests CLAUDE.md updates from the patterns</li>
         </ul></div>
-        <div class="c-section"><label>New retro questions for GUS teams</label><ul>
-          <li>Which GUS ACs were unclear or missing context?</li>
-          <li>Did Claude Code Prompt Context field help?</li>
-          <li>Are engineers experiencing AI PR review fatigue?</li>
+        <div class="c-section"><label>Humans now own</label><ul>
+          <li>Decide which suggested rule and skill changes to adopt</li>
+          <li>Watch for AI PR-review fatigue and rebalance the gate load</li>
+          <li>Feed unclear-AC patterns back into refinement</li>
         </ul></div>
+        <div class="c-phase">
+          <div><span class="p1">Phase 1</span> — tune instructions; humans decide what to change.</div>
+          <div><span class="p2">Phase 2</span> — the memory/rules curator proposes changes automatically; the retro ratifies and governs them.</div>
+        </div>
       </div>
+
+    </div>
+
+    <div class="ceremony-section-hdr">New ceremonies the agentic flow demands</div>
+    <div class="ceremony-section-sub">These have no traditional Scrum analog — they exist only because agents are in the mix.</div>
+    <div class="ceremony-grid">
 
       <div class="ceremony-card">
         <div class="ceremony-name">Epic kickoff <span class="new-tag">New</span></div>
         <div class="ceremony-meta">Per Epic · 45 min · AI-specific</div>
-        <div class="c-section"><label>Purpose</label><ul>
-          <li>Brief Claude on the Epic before any story work begins</li>
-          <li>Define AI-eligible stories within this Epic</li>
-          <li>Fill Claude Code Instructions field on the GUS Epic</li>
-          <li>Assign Themes consistently across all child stories</li>
+        <div class="c-shift"><b>Why it exists:</b> agents need the Epic's intent, constraints, and context loaded <b>before</b> any story runs — there's no senior dev who absorbs it implicitly over weeks.</div>
+        <div class="c-section"><label>What happens</label><ul>
+          <li>Brief Claude on the Epic; define AI-eligible stories within it</li>
+          <li>Fill the Claude Code Instructions field on the GUS Epic; confirm Themes</li>
+          <li>Set the Security flag on stories touching PII or auth</li>
+          <li>UX Designer briefed alongside Claude — design tokens/components confirmed for any UI work</li>
         </ul></div>
-        <div class="c-section"><label>GUS-specific outputs</label><ul>
-          <li>Epic-level CLAUDE.md addendum written</li>
-          <li>Theme tags confirmed — Claude will group by these</li>
-          <li>Security flag set on stories touching PII or auth</li>
-          <li>UX Designer briefed alongside Claude — design system tokens/components confirmed for any UI work in the Epic</li>
-          <li>Compute budget approved by AI Engineering Lead</li>
+        <div class="c-section"><label>Output</label><ul>
+          <li>Epic-level CLAUDE.md addendum, inherited by every child story</li>
+          <li>Compute budget approved by the AI Engineering Lead</li>
         </ul></div>
-      </div>
-
-      <div class="ceremony-card">
-        <div class="ceremony-name">Prompt retro <span class="new-tag">New</span></div>
-        <div class="ceremony-meta">Monthly · 30 min · CoE-owned</div>
-        <div class="c-section"><label>Purpose</label><ul>
-          <li>Review GUS stories where Claude needed multiple retries</li>
-          <li>Rewrite CLAUDE.md rules that caused misexecution</li>
-          <li>Promote winning prompt patterns to shared skills</li>
-          <li>Update GUS Claude Code Prompt Context field templates</li>
-        </ul></div>
-        <div class="c-section"><label>Owned by</label><ul>
-          <li>AI Engineering Lead + CoE representative</li>
-          <li>Outputs shared across all teams via CoE playbook</li>
-          <li>GUS MCP schema updates reviewed and approved here</li>
-        </ul></div>
+        <div class="c-phase">
+          <div><span class="p1">Phase 1</span> — humans author the Epic brief.</div>
+          <div><span class="p2">Phase 2</span> — Claude drafts the brief and decomposition; humans approve direction and the autonomy envelope.</div>
+        </div>
       </div>
 
       <div class="ceremony-card">
         <div class="ceremony-name">Design review <span class="new-tag" style="background:rgba(244,114,182,.14);color:#DB2777;">New</span></div>
         <div class="ceremony-meta">Per UI story · async-first · UX-owned</div>
-        <div class="c-section"><label>Purpose</label><ul>
-          <li>Experience-quality gate on AI-generated UI before it merges</li>
-          <li>UX Designer checks built UI against the spec, not just the screenshot</li>
+        <div class="c-shift"><b>Why it exists:</b> Claude implements a spec literally — so someone has to verify the built experience matches intent, not just that it compiles.</div>
+        <div class="c-section"><label>What happens</label><ul>
+          <li>UX Designer checks the built UI against the spec, not just a screenshot</li>
           <li>Verify every state renders — empty, loading, error, partial</li>
           <li>Confirm approved tokens/components were used, not invented one-offs</li>
         </ul></div>
-        <div class="c-section"><label>GUS-specific outputs</label><ul>
-          <li>Design review logged as Chatter comment on the W-ID</li>
-          <li>Accessibility checks (focus order, contrast, labels) signed off</li>
+        <div class="c-section"><label>Output</label><ul>
+          <li>Review logged as a Chatter comment on the W-ID; a11y checks signed off</li>
           <li>Spec gaps Claude surfaced fed back into the experience spec</li>
           <li>Blocks DoD until passed — see Definition of Done</li>
         </ul></div>
+        <div class="c-phase">
+          <div><span class="p1">Phase 1</span> — UX reviews every UI story.</div>
+          <div><span class="p2">Phase 2</span> — an experience-check agent screens first; UX reviews flagged cases and samples the rest.</div>
+        </div>
       </div>
+
+      <div class="ceremony-card">
+        <div class="ceremony-name">Prompt retro <span class="new-tag">New</span></div>
+        <div class="ceremony-meta">Monthly · 30 min · CoE-owned</div>
+        <div class="c-shift"><b>Why it exists:</b> the team's real source code is increasingly its instructions — CLAUDE.md, rules, and skills. They need their own maintenance cadence.</div>
+        <div class="c-section"><label>What happens</label><ul>
+          <li>Review stories where Claude needed multiple retries</li>
+          <li>Rewrite CLAUDE.md rules that caused misexecution</li>
+          <li>Promote winning prompt patterns into shared skills</li>
+          <li>Update GUS prompt-context field templates</li>
+        </ul></div>
+        <div class="c-section"><label>Owned by</label><ul>
+          <li>AI Engineering Lead + CoE representative; outputs shared via the CoE playbook</li>
+          <li>GUS field/schema changes reviewed and approved here</li>
+        </ul></div>
+        <div class="c-phase">
+          <div><span class="p1">Phase 1</span> — humans curate rules and skills monthly.</div>
+          <div><span class="p2">Phase 2</span> — the curator agent proposes updates continuously; this ceremony governs and ratifies them.</div>
+        </div>
+      </div>
+
+      <div class="ceremony-card">
+        <div class="ceremony-name">Agent health &amp; cost review <span class="new-tag" style="background:var(--amber-dim);color:var(--amber);">New</span></div>
+        <div class="ceremony-meta">Weekly · 20 min · Platform-owned</div>
+        <div class="c-shift"><b>Why it exists:</b> a fleet of agents is a running production system with its own spend, failure modes, and attack surface — it needs an operational cadence, not just a sprint one.</div>
+        <div class="c-section"><label>What happens</label><ul>
+          <li>Review token spend vs budget by team and story type</li>
+          <li>Triage circuit-breaker trips, runaway loops, and step-limit hits</li>
+          <li>Review red-team / prompt-injection findings on what agents read</li>
+          <li>Check the audit trail — every autonomous action has a named owner</li>
+        </ul></div>
+        <div class="c-section"><label>Output</label><ul>
+          <li>Compute budgets adjusted; guardrails and deny-lists tuned</li>
+          <li>Incidents escalated to the AI Safety Reviewer</li>
+        </ul></div>
+        <div class="c-phase">
+          <div><span class="p1">Phase 1</span> — light: mostly cost and stuck-agent checks.</div>
+          <div><span class="p2">Phase 2</span> — central: this is how you keep an autonomous fleet safe, solvent, and accountable.</div>
+        </div>
+      </div>
+
     </div>
   </div>
 
