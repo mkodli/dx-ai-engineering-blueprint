@@ -9,29 +9,29 @@
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --navy: #0B1220;
-  --navy-2: #111827;
-  --navy-3: #1F2937;
-  --border: rgba(255,255,255,0.07);
-  --border-strong: rgba(255,255,255,0.14);
+  --navy: #F4F8FB;
+  --navy-2: #EAF2F8;
+  --navy-3: #DCE9F3;
+  --border: rgba(2,45,96,0.12);
+  --border-strong: rgba(2,45,96,0.22);
   --indigo: #6366F1;
-  --indigo-light: #818CF8;
+  --indigo-light: #4F46E5;
   --indigo-dim: rgba(99,102,241,0.12);
-  --jade: #10B981;
+  --jade: #059669;
   --jade-dim: rgba(16,185,129,0.12);
-  --amber: #F59E0B;
-  --amber-dim: rgba(245,158,11,0.12);
-  --coral: #F87171;
-  --coral-dim: rgba(248,113,113,0.1);
+  --amber: #B45309;
+  --amber-dim: rgba(245,158,11,0.14);
+  --coral: #DC2626;
+  --coral-dim: rgba(248,113,113,0.12);
   /* GUS / Salesforce colors */
-  --sf-blue: #00A1E0;
-  --sf-blue-dark: #0070D2;
+  --sf-blue: #0070D2;
+  --sf-blue-dark: #032D60;
   --sf-dim: rgba(0,161,224,0.12);
   --sf-cloud: rgba(0,161,224,0.08);
-  --slate: #F8FAFC;
-  --slate-2: #E2E8F0;
-  --slate-3: #94A3B8;
-  --slate-4: #64748B;
+  --slate: #032D60;
+  --slate-2: #16325C;
+  --slate-3: #54698D;
+  --slate-4: #6B7E99;
   --font: 'Inter', system-ui, sans-serif;
   --mono: 'JetBrains Mono', monospace;
   --border-radius-md: 20px;
@@ -42,8 +42,8 @@ body::before {
   content: '';
   position: fixed; inset: 0;
   background-image:
-    linear-gradient(rgba(0,161,224,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99,102,241,0.03) 1px, transparent 1px);
+    linear-gradient(rgba(0,161,224,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.05) 1px, transparent 1px);
   background-size: 60px 60px;
   pointer-events: none; z-index: 0;
 }
@@ -51,7 +51,7 @@ body::before {
 /* ── Nav ── */
 .site-nav {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(11,18,32,0.96);
+  background: rgba(255,255,255,0.85);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   padding: 0 40px;
@@ -99,7 +99,7 @@ body::before {
 /* ── Hero pipeline ── */
 .hero-pipeline {
   margin-top: 48px;
-  background: rgba(255,255,255,0.025);
+  background: rgba(2,45,96,0.025);
   border: 1px solid var(--border);
   border-radius: 16px; padding: 28px 32px; overflow-x: auto;
 }
@@ -148,7 +148,7 @@ body::before {
   overflow-y: auto;
   border-right: 1px solid var(--border);
   padding: 28px 0 40px;
-  background: rgba(11,18,32,.8);
+  background: rgba(255,255,255,.7);
   backdrop-filter: blur(8px);
   flex-shrink: 0;
 }
@@ -173,7 +173,7 @@ body::before {
   border-left: 2px solid transparent;
   line-height: 1.4;
 }
-.sidebar-link:hover { color: var(--slate-2); background: rgba(255,255,255,.04); }
+.sidebar-link:hover { color: var(--slate-2); background: rgba(2,45,96,.04); }
 .sidebar-link.active {
   color: var(--sf-blue);
   font-weight: 500;
@@ -202,35 +202,36 @@ body::before {
 .tab-content.active { display: block; }
 
 /* ── Cards ── */
-.card { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; transition: border-color .2s, transform .2s; }
+.card { background: rgba(2,45,96,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; transition: border-color .2s, transform .2s; }
 .card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
 .card-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
 .card-sub { font-size: 12px; color: var(--slate-4); margin-bottom: 12px; }
 .card-list { list-style: none; }
-.card-list li { font-size: 13px; color: var(--slate-3); padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.04); line-height: 1.5; }
+.card-list li { font-size: 13px; color: var(--slate-3); padding: 4px 0; border-bottom: 1px solid rgba(2,45,96,0.04); line-height: 1.5; }
 .card-list li:last-child { border-bottom: none; }
 .card-list li::before { content: '· '; color: var(--slate-4); }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.grid-5 { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; }
 
 /* ── Phase cards ── */
 .phase-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
-.phase-card { background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 12px; padding: 20px; cursor: pointer; transition: all .2s; position: relative; overflow: hidden; }
+.phase-card { background: rgba(2,45,96,0.025); border: 1px solid var(--border); border-radius: 12px; padding: 20px; cursor: pointer; transition: all .2s; position: relative; overflow: hidden; }
 .phase-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
 .p1::before{background:var(--indigo)} .p2::before{background:var(--sf-blue)} .p3::before{background:var(--jade)} .p4::before{background:var(--amber)} .p5::before{background:var(--coral)} .p6::before{background:#A78BFA}
-.phase-card:hover { border-color: var(--border-strong); background: rgba(255,255,255,.04); transform: translateY(-2px); }
+.phase-card:hover { border-color: var(--border-strong); background: rgba(2,45,96,.04); transform: translateY(-2px); }
 .phase-num { font-size: 10px; font-weight: 700; letter-spacing: .1em; color: var(--slate-4); margin-bottom: 8px; }
 .phase-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
 .phase-sub { font-size: 12px; color: var(--slate-4); line-height: 1.5; }
-.phase-detail { display: none; grid-column: 1 / -1; background: rgba(255,255,255,0.03); border: 1px solid var(--border-strong); border-radius: 12px; padding: 24px; margin-top: 4px; }
+.phase-detail { display: none; grid-column: 1 / -1; background: rgba(2,45,96,0.03); border: 1px solid var(--border-strong); border-radius: 12px; padding: 24px; margin-top: 4px; }
 .phase-detail.open { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .phase-detail-title { font-size: 15px; font-weight: 600; margin-bottom: 16px; grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between; }
 .close-x { font-size: 12px; color: var(--slate-4); cursor: pointer; padding: 3px 10px; border: 1px solid var(--border); border-radius: 6px; }
 .close-x:hover { color: var(--slate); }
 .detail-group label { font-size: 10px; font-weight: 600; letter-spacing: .08em; color: var(--slate-4); display: block; margin-bottom: 8px; text-transform: uppercase; }
 .detail-group ul { list-style: none; }
-.detail-group ul li { font-size: 13px; color: var(--slate-3); padding: 4px 0; line-height: 1.5; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.detail-group ul li { font-size: 13px; color: var(--slate-3); padding: 4px 0; line-height: 1.5; border-bottom: 1px solid rgba(2,45,96,0.04); }
 .detail-group ul li:last-child { border-bottom: none; }
 .detail-group ul li::before { content: '› '; color: var(--slate-4); }
 
@@ -241,8 +242,8 @@ body::before {
 .rb-jade  { background:var(--jade-dim); color:var(--jade); }
 .rb-amber { background:var(--amber-dim); color:var(--amber); }
 .rb-coral { background:var(--coral-dim); color:var(--coral); }
-.rb-violet{ background:rgba(167,139,250,.12); color:#A78BFA; }
-.rb-rose  { background:rgba(244,114,182,.12); color:#F472B6; }
+.rb-violet{ background:rgba(167,139,250,.12); color:#7C3AED; }
+.rb-rose  { background:rgba(244,114,182,.12); color:#DB2777; }
 .role-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
 .role-scrum { font-size: 11px; color: var(--slate-4); margin-bottom: 10px; font-style: italic; }
 .role-desc { font-size: 12px; color: var(--slate-3); line-height: 1.65; }
@@ -252,7 +253,7 @@ body::before {
 .tool-layer-title { font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--slate-4); text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
 .tool-layer-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .tool-chips { display: flex; gap: 8px; flex-wrap: wrap; }
-.tool-chip { font-size: 12px; padding: 7px 14px; border: 1px solid var(--border); border-radius: 8px; background: rgba(255,255,255,0.03); color: var(--slate-3); display: flex; flex-direction: column; gap: 2px; transition: all .15s; }
+.tool-chip { font-size: 12px; padding: 7px 14px; border: 1px solid var(--border); border-radius: 8px; background: rgba(2,45,96,0.03); color: var(--slate-3); display: flex; flex-direction: column; gap: 2px; transition: all .15s; }
 .tool-chip:hover { border-color: var(--border-strong); color: var(--slate); }
 .tool-chip span { font-size: 10px; color: var(--slate-4); }
 .tool-chip.sf { border-color: rgba(0,161,224,.2); background: var(--sf-cloud); }
@@ -260,19 +261,19 @@ body::before {
 
 /* ── Agreements ── */
 .agree-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.agree-card { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: rgba(255,255,255,.025); }
+.agree-card { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: rgba(2,45,96,.025); }
 .agree-title { font-size: 13px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
 .agree-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
 .agree-list { list-style: none; }
-.agree-list li { font-size: 12px; color: var(--slate-3); padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.04); line-height: 1.5; }
+.agree-list li { font-size: 12px; color: var(--slate-3); padding: 5px 0; border-bottom: 1px solid rgba(2,45,96,.04); line-height: 1.5; }
 .agree-list li:last-child { border-bottom: none; }
 .agree-list li::before { content: '· '; color: var(--slate-4); }
 
 /* ── Maturity ── */
 .maturity-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.maturity-table th { text-align: left; padding: 10px 14px; background: rgba(255,255,255,0.04); font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--slate-4); border: 1px solid var(--border); }
+.maturity-table th { text-align: left; padding: 10px 14px; background: rgba(2,45,96,0.04); font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--slate-4); border: 1px solid var(--border); }
 .maturity-table td { padding: 10px 14px; border: 1px solid var(--border); color: var(--slate-3); vertical-align: top; line-height: 1.5; font-size: 12px; }
-.maturity-table tr:hover td { background: rgba(255,255,255,0.02); }
+.maturity-table tr:hover td { background: rgba(2,45,96,0.02); }
 .mt-label { font-weight: 600; color: var(--slate-2); width: 130px; }
 .mt-hi { color: var(--jade); background: var(--jade-dim); }
 
@@ -285,8 +286,8 @@ body::before {
 .flow-lane.l-human  { border-right-color: var(--jade); color: var(--jade); }
 .flow-lane.l-auto   { border-right-color: var(--amber); color: var(--amber); }
 .flow-stages { display: flex; gap: 8px; padding: 10px 0 10px 16px; align-items: center; overflow-x: auto; flex-wrap: nowrap; }
-.flow-stage { border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; background: rgba(255,255,255,0.025); font-size: 12px; white-space: nowrap; flex-shrink: 0; transition: all .15s; }
-.flow-stage:hover { border-color: var(--border-strong); background: rgba(255,255,255,.05); }
+.flow-stage { border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; background: rgba(2,45,96,0.025); font-size: 12px; white-space: nowrap; flex-shrink: 0; transition: all .15s; }
+.flow-stage:hover { border-color: var(--border-strong); background: rgba(2,45,96,.05); }
 .flow-stage .fs-title { font-weight: 600; margin-bottom: 2px; }
 .flow-stage .fs-sub { font-size: 10px; color: var(--slate-4); }
 .flow-stage.s-gus    { border-color: rgba(0,161,224,.25); }
@@ -298,12 +299,12 @@ body::before {
 .flow-stage.s-auto   { border-color: rgba(245,158,11,.25); }
 .flow-stage.s-auto   .fs-title { color: var(--amber); }
 .flow-arrow { color: var(--slate-4); font-size: 14px; flex-shrink: 0; }
-.flow-hr { border: none; border-top: 1px dashed rgba(255,255,255,.06); margin: 2px 0 2px 110px; }
+.flow-hr { border: none; border-top: 1px dashed rgba(2,45,96,.06); margin: 2px 0 2px 110px; }
 
 /* ── GUS Work Item (ticket) ── */
 .gus-item { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 16px; transition: border-color .2s; }
 .gus-item:hover { border-color: var(--border-strong); }
-.gus-item-hdr { background: rgba(255,255,255,0.04); padding: 10px 18px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); }
+.gus-item-hdr { background: rgba(2,45,96,0.04); padding: 10px 18px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); }
 .gus-icon { width: 20px; height: 20px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: white; flex-shrink: 0; }
 .gi-epic  { background: #7B5EA7; }
 .gi-story { background: #0070D2; }
@@ -321,17 +322,17 @@ body::before {
 .ac-list li { font-size: 12px; color: var(--slate-3); padding: 4px 0; line-height: 1.5; display: flex; gap: 8px; }
 .ac-list li::before { content: '✓'; color: var(--jade); font-weight: 700; flex-shrink: 0; }
 .g-meta { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-top: 14px; }
-.g-meta-item { background: rgba(255,255,255,0.04); border-radius: 8px; padding: 8px 12px; }
+.g-meta-item { background: rgba(2,45,96,0.04); border-radius: 8px; padding: 8px 12px; }
 .g-meta-item label { font-size: 10px; color: var(--slate-4); display: block; margin-bottom: 3px; text-transform: uppercase; letter-spacing: .06em; }
 .g-meta-item .v { font-size: 12px; font-weight: 500; }
 .g-ai-tag { background: var(--indigo-dim); color: var(--indigo-light); border: 1px solid rgba(99,102,241,.25); border-radius: 6px; font-size: 11px; padding: 3px 10px; display: inline-block; }
-.code-block { background: rgba(0,0,0,.4); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; font-family: var(--mono); font-size: 12px; color: var(--slate-3); line-height: 1.7; }
+.code-block { background: rgba(2,45,96,.05); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; font-family: var(--mono); font-size: 12px; color: var(--slate-3); line-height: 1.7; }
 .code-block .cmd { color: var(--sf-blue); }
 .code-block .cmt { color: var(--slate-4); }
 .new-fields { background: var(--sf-cloud); border: 1px solid rgba(0,161,224,.2); border-radius: 10px; padding: 16px 18px; margin-top: 8px; }
 .new-fields-title { font-size: 12px; font-weight: 600; color: var(--sf-blue); margin-bottom: 10px; }
 .new-fields-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.new-fields-grid div { font-size: 12px; color: #7DD3FC; }
+.new-fields-grid div { font-size: 12px; color: #0C5A8A; }
 .new-fields-grid strong { color: var(--sf-blue); font-weight: 600; }
 
 /* ── MCP section ── */
@@ -339,7 +340,7 @@ body::before {
 .mcp-box-title { font-size: 14px; font-weight: 600; color: var(--sf-blue); margin-bottom: 4px; }
 .mcp-box-sub { font-size: 12px; color: var(--slate-3); margin-bottom: 16px; line-height: 1.6; }
 .mcp-endpoints { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
-.mcp-ep { background: rgba(0,0,0,.3); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+.mcp-ep { background: rgba(2,45,96,.04); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
 .mcp-ep-method { font-size: 10px; font-family: var(--mono); font-weight: 600; color: var(--sf-blue); margin-bottom: 3px; }
 .mcp-ep-path { font-size: 11px; font-family: var(--mono); color: var(--slate-3); margin-bottom: 4px; }
 .mcp-ep-desc { font-size: 11px; color: var(--slate-4); }
@@ -348,13 +349,13 @@ body::before {
 .board-wrap { overflow-x: auto; }
 .board { display: grid; grid-template-columns: repeat(6,minmax(130px,1fr)); gap: 10px; min-width: 820px; }
 .board-col-hdr { font-size: 11px; font-weight: 600; padding: 7px 12px; border-radius: 6px; text-align: center; margin-bottom: 8px; }
-.bh-gray  { background: rgba(255,255,255,.05); color: var(--slate-3); }
+.bh-gray  { background: rgba(2,45,96,.05); color: var(--slate-3); }
 .bh-sf    { background: var(--sf-dim); color: var(--sf-blue); }
 .bh-ind   { background: var(--indigo-dim); color: var(--indigo-light); }
 .bh-jade  { background: var(--jade-dim); color: var(--jade); }
 .bh-amb   { background: var(--amber-dim); color: var(--amber); }
-.bh-green { background: rgba(74,222,128,.1); color: #4ADE80; }
-.board-card { border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: rgba(255,255,255,.02); margin-bottom: 8px; transition: all .15s; }
+.bh-green { background: rgba(74,222,128,.1); color: #15803D; }
+.board-card { border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: rgba(2,45,96,.02); margin-bottom: 8px; transition: all .15s; }
 .board-card:hover { border-color: var(--border-strong); }
 .bc-id    { font-size: 10px; color: var(--sf-blue); font-family: var(--mono); margin-bottom: 4px; }
 .bc-theme { font-size: 10px; color: var(--amber); margin-bottom: 3px; }
@@ -363,14 +364,14 @@ body::before {
 
 /* ── Compute sizing ── */
 .compute-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 24px; }
-.compute-card { background: rgba(255,255,255,.025); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.compute-card { background: rgba(2,45,96,.025); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
 .compute-level { font-size: 12px; font-weight: 700; margin-bottom: 3px; }
 .compute-model { font-size: 11px; color: var(--slate-4); margin-bottom: 8px; font-family: var(--mono); }
 .compute-use { font-size: 12px; color: var(--slate-3); line-height: 1.5; }
 
 /* ── Ceremonies ── */
 .ceremony-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
-.ceremony-card { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: rgba(255,255,255,.025); transition: all .15s; }
+.ceremony-card { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: rgba(2,45,96,.025); transition: all .15s; }
 .ceremony-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
 .ceremony-name { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
 .ceremony-meta { font-size: 11px; color: var(--slate-4); margin-bottom: 14px; }
@@ -383,7 +384,7 @@ body::before {
 
 /* ── DoR / DoD ── */
 .check-list { list-style: none; }
-.check-list li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.04); font-size: 13px; color: var(--slate-3); line-height: 1.5; align-items: flex-start; }
+.check-list li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(2,45,96,.04); font-size: 13px; color: var(--slate-3); line-height: 1.5; align-items: flex-start; }
 .check-list li:last-child { border-bottom: none; }
 .chk { width: 16px; height: 16px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
 .chk-done { background: var(--jade); color: white; }
@@ -410,20 +411,20 @@ body::before {
 /* ── Memory & docs architecture ── */
 .mem-layer { border: 0.5px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
 .mem-layer-hdr { display: flex; align-items: center; gap: 12px; padding: 13px 18px; cursor: pointer; user-select: none; transition: background .15s; }
-.mem-layer-hdr:hover { background: rgba(255,255,255,.03); }
+.mem-layer-hdr:hover { background: rgba(2,45,96,.03); }
 .mem-layer-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
 .mem-layer-info { flex: 1; min-width: 0; }
 .mem-layer-title { font-size: 13px; font-weight: 500; color: var(--slate-2); }
 .mem-layer-title code { font-family: var(--mono); font-size: 11px; color: var(--sf-blue); background: var(--sf-cloud); padding: 1px 6px; border-radius: 4px; }
 .mem-layer-sub { font-size: 11px; color: var(--slate-4); margin-top: 3px; }
 .mem-badge { font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 20px; flex-shrink: 0; white-space: nowrap; }
-.mem-layer-body { display: none; border-top: 0.5px solid var(--border); padding: 18px; background: rgba(255,255,255,.015); }
+.mem-layer-body { display: none; border-top: 0.5px solid var(--border); padding: 18px; background: rgba(2,45,96,.015); }
 .mem-layer-body.open { display: block; }
-.mem-tree { font-family: var(--mono); font-size: 12px; line-height: 1.95; background: rgba(0,0,0,.3); border: 0.5px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; white-space: pre; }
+.mem-tree { font-family: var(--mono); font-size: 12px; line-height: 1.95; background: rgba(2,45,96,.04); border: 0.5px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; white-space: pre; }
 .mt-dir { color: var(--sf-blue); font-weight: 500; }
 .mt-file { color: var(--slate-3); }
 .mt-cmt { color: var(--slate-4); font-size: 11px; }
-.mem-code { font-family: var(--mono); font-size: 12px; line-height: 1.85; background: rgba(0,0,0,.35); border: 0.5px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; white-space: pre; }
+.mem-code { font-family: var(--mono); font-size: 12px; line-height: 1.85; background: rgba(2,45,96,.04); border: 0.5px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; white-space: pre; }
 .mc-h { color: var(--sf-blue); font-weight: 500; }
 .mc-c { color: var(--slate-4); }
 .mc-v { color: var(--jade); }
@@ -431,7 +432,7 @@ body::before {
 .mc-r { color: var(--coral); }
 .mem-sublabel { font-size: 10px; font-weight: 600; letter-spacing: .07em; color: var(--slate-4); text-transform: uppercase; margin-bottom: 8px; }
 .mem-list { list-style: none; }
-.mem-list li { font-size: 12px; color: var(--slate-3); padding: 4px 0; border-bottom: 0.5px solid rgba(255,255,255,.04); line-height: 1.5; }
+.mem-list li { font-size: 12px; color: var(--slate-3); padding: 4px 0; border-bottom: 0.5px solid rgba(2,45,96,.04); line-height: 1.5; }
 .mem-list li:last-child { border-bottom: none; }
 .mem-list li::before { content: '· '; color: var(--slate-4); }
 .mem-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -439,7 +440,7 @@ body::before {
 .mem-tag { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
 .mem-tag-always  { background: var(--jade-dim); color: var(--jade); }
 .mem-tag-demand  { background: var(--amber-dim); color: var(--amber); }
-.mem-tag-ref     { background: rgba(255,255,255,.07); color: var(--slate-3); }
+.mem-tag-ref     { background: rgba(2,45,96,.07); color: var(--slate-3); }
 .mem-tag-session { background: var(--indigo-dim); color: var(--indigo-light); }
 /* ── Brownfield stepper ── */
 .bf-step { display: grid; grid-template-columns: 44px 1fr; gap: 0; }
@@ -452,7 +453,7 @@ body::before {
 .bf-title { font-size: 14px; font-weight: 600; color: var(--slate-2); margin-bottom: 8px; }
 .bf-desc { font-size: 13px; color: var(--slate-3); line-height: 1.65; margin-bottom: 12px; }
 .bf-code-label { font-size: 10px; font-weight: 600; letter-spacing: .06em; color: var(--slate-4); margin-bottom: 5px; text-transform: uppercase; }
-.bf-code { font-family: var(--mono); font-size: 11px; line-height: 1.85; background: rgba(0,0,0,.35); border: 0.5px solid var(--border); border-radius: 8px; padding: 13px 16px; overflow-x: auto; white-space: pre; }
+.bf-code { font-family: var(--mono); font-size: 11px; line-height: 1.85; background: rgba(2,45,96,.04); border: 0.5px solid var(--border); border-radius: 8px; padding: 13px 16px; overflow-x: auto; white-space: pre; }
 .bfc-h { color: var(--sf-blue); font-weight: 500; }
 .bfc-c { color: var(--slate-4); }
 .bfc-v { color: var(--jade); }
@@ -473,13 +474,64 @@ body::before {
 }
 @media (max-width: 768px) {
   .hero { padding: 40px 20px 32px; }
-  .grid-2,.grid-3,.grid-4,.phase-grid,.agree-grid,.ceremony-grid,.mcp-endpoints,.new-fields-grid { grid-template-columns: 1fr; }
+  .grid-2,.grid-3,.grid-4,.grid-5,.phase-grid,.agree-grid,.ceremony-grid,.mcp-endpoints,.new-fields-grid { grid-template-columns: 1fr; }
   .phase-detail.open { grid-template-columns: 1fr; }
   .g-meta { grid-template-columns: 1fr 1fr; }
   .compute-grid { grid-template-columns: 1fr 1fr; }
   .maturity-table th:nth-child(n+4),.maturity-table td:nth-child(n+4) { display: none; }
+  .phase-compare { min-width: 560px; }
 }
 @media (prefers-reduced-motion: reduce) { *,.pf-dot.active::after,.hero-eyebrow::before,.pf-traveller { animation: none !important; transition: none !important; } }
+
+/* ── Salesforce light-theme polish ── */
+.card, .phase-card, .ceremony-card, .agree-card, .compute-card, .gus-item, .mcp-box, .new-fields, .board-card, .mem-layer, .hero-pipeline {
+  box-shadow: 0 1px 2px rgba(2,45,96,.06), 0 2px 6px rgba(2,45,96,.04);
+}
+.card:hover, .phase-card:hover, .ceremony-card:hover { box-shadow: 0 4px 12px rgba(2,45,96,.10); }
+.hero { background: linear-gradient(180deg, rgba(0,161,224,.07), rgba(0,161,224,0) 72%); border-radius: 0 0 28px 28px; }
+.code-block, .mem-code, .mem-tree, .bf-code { color: var(--slate-2); }
+
+/* ── Agent architecture diagram ── */
+.aa-phase { border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; margin-bottom: 22px; position: relative; box-shadow: 0 1px 2px rgba(2,45,96,.06), 0 2px 6px rgba(2,45,96,.04); }
+.aa-phase.p1 { background: linear-gradient(180deg, var(--sf-cloud), transparent 60%); border-color: rgba(0,161,224,.3); }
+.aa-phase.p2 { background: linear-gradient(180deg, var(--indigo-dim), transparent 60%); border-color: rgba(99,102,241,.35); }
+.aa-phase-hdr { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+.aa-phase-tag { font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 4px 12px; border-radius: 20px; }
+.aa-phase.p1 .aa-phase-tag { background: var(--sf-dim); color: var(--sf-blue); border: 1px solid rgba(0,161,224,.3); }
+.aa-phase.p2 .aa-phase-tag { background: var(--indigo-dim); color: var(--indigo-light); border: 1px solid rgba(99,102,241,.35); }
+.aa-phase-title { font-size: 15px; font-weight: 700; color: var(--slate); }
+.aa-phase-sub { font-size: 12px; color: var(--slate-4); margin-bottom: 18px; }
+.aa-stage-row { display: flex; align-items: stretch; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+.aa-stage { flex: 1; min-width: 150px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.6); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.aa-stage-label { font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--slate-4); margin-bottom: 2px; }
+.aa-node { border-radius: 9px; padding: 9px 11px; background: #fff; border: 1px solid var(--border); }
+.aa-node-name { font-size: 12px; font-weight: 600; color: var(--slate-2); line-height: 1.3; }
+.aa-node-role { font-size: 10.5px; color: var(--slate-4); line-height: 1.4; margin-top: 2px; }
+.aa-node.b { border-left: 3px solid var(--sf-blue); }
+.aa-node.i { border-left: 3px solid var(--indigo); }
+.aa-node.gate { background: var(--jade-dim); border: 1px solid rgba(16,185,129,.3); border-left: 3px solid var(--jade); }
+.aa-node.gate .aa-node-name { color: var(--jade); }
+.aa-node.gov { border-left: 3px solid var(--coral); }
+.aa-node.ops { border-left: 3px solid var(--amber); }
+.aa-arrow { display: flex; align-items: center; color: var(--slate-4); font-size: 18px; flex-shrink: 0; }
+.aa-rail { border: 1px dashed var(--border-strong); border-radius: 12px; padding: 12px 14px; margin-top: 12px; }
+.aa-rail-label { font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 9px; }
+.aa-chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.aa-chip { font-size: 11.5px; font-weight: 500; padding: 7px 12px; border-radius: 8px; background: #fff; border: 1px solid var(--border); color: var(--slate-3); display: flex; flex-direction: column; gap: 1px; }
+.aa-chip b { font-weight: 600; color: var(--slate-2); font-size: 11.5px; }
+.aa-chip.gov { border-left: 3px solid var(--coral); }
+.aa-chip.ops { border-left: 3px solid var(--amber); }
+.aa-chip.up { border-left: 3px solid var(--indigo); }
+.aa-fanout { display: grid; grid-template-columns: 200px 36px 1fr; align-items: center; gap: 0; }
+.aa-fan-agents { display: flex; flex-direction: column; gap: 8px; }
+.aa-humans { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; padding: 7px 13px; border-radius: 20px; background: var(--jade-dim); color: var(--jade); border: 1px solid rgba(16,185,129,.3); margin-top: 12px; }
+.aa-foundation { border: 1px solid var(--border-strong); border-radius: 14px; padding: 16px 20px; background: rgba(2,45,96,.03); }
+.aa-foundation-label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--slate-4); margin-bottom: 10px; }
+.aa-foundation-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.aa-foundation-row .aa-chip { background: rgba(255,255,255,.7); }
+@media (max-width: 768px) { .aa-fanout { grid-template-columns: 1fr; gap: 10px; } .aa-fanout .aa-arrow { transform: rotate(90deg); justify-content: center; } }
+
+
 </style>
 </head>
 <body>
@@ -501,7 +553,7 @@ body::before {
     <span class="pill pill-ind">Claude Code</span>
     <span class="pill pill-jade">Human-in-the-loop</span>
     <span class="pill pill-amb">Salesforce MCP</span>
-    <span class="pill" style="background:rgba(167,139,250,.12);color:#A78BFA;border-color:rgba(167,139,250,.25);">Greenfield &amp; Brownfield</span>
+    <span class="pill" style="background:rgba(167,139,250,.12);color:#7C3AED;border-color:rgba(167,139,250,.25);">Greenfield &amp; Brownfield</span>
   </div>
 
   <div class="hero-pipeline">
@@ -550,11 +602,18 @@ body::before {
   <nav class="sidebar" aria-label="Blueprint sections">
 
     <div class="sidebar-group">
+      <span class="sidebar-group-label">The journey</span>
+      <button class="sidebar-link active" onclick="showTab('journey',this)">Two-phase overview</button>
+      <button class="sidebar-link" onclick="showTab('maturity',this)">Maturity model</button>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-group">
       <span class="sidebar-group-label">Operating model</span>
-      <button class="sidebar-link active" onclick="showTab('lifecycle',this)">Lifecycle phases</button>
+      <button class="sidebar-link" onclick="showTab('lifecycle',this)">Lifecycle phases</button>
       <button class="sidebar-link" onclick="showTab('roles',this)">Roles</button>
       <button class="sidebar-link" onclick="showTab('agreements',this)">Team agreements</button>
-      <button class="sidebar-link" onclick="showTab('maturity',this)">Maturity model</button>
     </div>
 
     <div class="sidebar-divider"></div>
@@ -588,13 +647,88 @@ body::before {
       <button class="sidebar-link" onclick="showTab('pt-checklist',this)">Decision checklist</button>
     </div>
 
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-group">
+      <span class="sidebar-group-label">Agent architecture</span>
+      <button class="sidebar-link" onclick="showTab('agents',this)">Agents by phase</button>
+    </div>
+
   </nav>
 
   <!-- ── Content panels ── -->
   <div class="content-area" id="content-area">
 
+  <!-- TWO-PHASE JOURNEY OVERVIEW -->
+  <div id="journey" class="top-panel active">
+    <div style="font-size:13px;color:var(--slate-3);margin-bottom:8px;line-height:1.7;">This operating model is one journey with two settings. <strong style="color:var(--slate-2);font-weight:600;">Phase 1 — AI-Augmented</strong> is where most teams operate today: AI does the work, a human approves and reviews by default. <strong style="color:var(--slate-2);font-weight:600;">Phase 2 — AI-Driven</strong> inverts the default: AI executes autonomously, and a human gates only by exception. Everything else in this blueprint — GUS mechanics, the MCP server, memory &amp; docs, tooling — is shared foundation that both phases run on.</div>
+
+    <div style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;padding:7px 14px;border-radius:20px;background:var(--sf-dim);color:var(--sf-blue);border:1px solid rgba(0,161,224,.25);margin:6px 0 24px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--sf-blue);"></span>You are here — most teams are in Phase 1 today</div>
+
+    <!-- Side-by-side comparison -->
+    <div style="overflow-x:auto;">
+    <div class="phase-compare" style="display:grid;grid-template-columns:170px 1fr 1fr;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:12px;">
+      <!-- header row -->
+      <div style="padding:14px 16px;background:rgba(2,45,96,.03);border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:600;color:var(--slate-4);text-transform:uppercase;letter-spacing:.06em;font-size:10px;">Dimension</div>
+      <div style="padding:14px 16px;background:var(--sf-cloud);border-bottom:1px solid var(--border);border-right:1px solid var(--border);">
+        <div style="font-weight:700;color:var(--sf-blue);font-size:13px;">Phase 1 · AI-Augmented</div>
+        <div style="color:var(--slate-4);margin-top:2px;">Today · maturity L1–L4</div>
+      </div>
+      <div style="padding:14px 16px;background:var(--indigo-dim);border-bottom:1px solid var(--border);">
+        <div style="font-weight:700;color:var(--indigo-light);font-size:13px;">Phase 2 · AI-Driven</div>
+        <div style="color:var(--slate-4);margin-top:2px;">The target · maturity L5</div>
+      </div>
+
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:600;color:var(--slate-3);background:rgba(2,45,96,.02);">Default behavior</div>
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">Human approves before AI proceeds. Work starts in plan mode.</div>
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">AI proceeds autonomously. Human approval is the exception, not the rule.</div>
+
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:600;color:var(--slate-3);background:rgba(2,45,96,.02);">Who gates the work</div>
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">A human, on every story, regardless of risk.</div>
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">Automated gates by default; a human only on high-blast-radius or irreversible work.</div>
+
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:600;color:var(--slate-3);background:rgba(2,45,96,.02);">The human's role</div>
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">In the loop — approver, reviewer, committer on each task.</div>
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">On the loop — sets direction, handles exceptions, monitors a fleet.</div>
+
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:600;color:var(--slate-3);background:rgba(2,45,96,.02);">Review model</div>
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">A human reviews every PR.</div>
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">Adversarial AI reviewer + tests gate every PR; humans sample for calibration.</div>
+
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:600;color:var(--slate-3);background:rgba(2,45,96,.02);">Sprint shape</div>
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">Engineers each drive one Claude session.</div>
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">A fleet of agents delivers stories in parallel; humans triage.</div>
+
+      <div style="padding:12px 16px;border-right:1px solid var(--border);font-weight:600;color:var(--slate-3);background:rgba(2,45,96,.02);">Autonomy trigger</div>
+      <div style="padding:12px 16px;border-right:1px solid var(--border);color:var(--slate-3);">Earned slowly — expand after consecutive clean runs.</div>
+      <div style="padding:12px 16px;color:var(--slate-3);">Default-on, scoped by blast radius and reversibility.</div>
+    </div>
+    </div>
+
+    <!-- What stays the same -->
+    <div class="info-box" style="background:var(--sf-cloud);border:1px solid rgba(0,161,224,.2);margin-top:20px;">
+      <strong style="color:var(--sf-blue);">What stays the same across both phases:</strong> <span style="color:var(--slate-3);">the GUS integration and MCP server, work-item anatomy, memory &amp; docs architecture, tooling, and the greenfield/brownfield project approaches. Moving from Phase 1 to Phase 2 does not re-plumb your foundation — it changes where the gates sit and who holds them.</span>
+    </div>
+
+    <!-- Preconditions to graduate -->
+    <hr class="divider">
+    <div style="font-size:15px;font-weight:600;margin-bottom:6px;color:var(--slate-2);">Preconditions to graduate from Phase 1 to Phase 2</div>
+    <div style="font-size:12px;color:var(--slate-4);margin-bottom:14px;">Phase 2 removes human gates — so the automated substrate underneath has to be strong enough to replace them. Earn each of these before advancing; without them, &ldquo;AI-driven&rdquo; is just ungoverned.</div>
+    <ul class="check-list">
+      <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">Trustworthy test coverage</strong> — contract and regression suites complete enough that &ldquo;tests pass&rdquo; is a gate you would bet a release on.</span></li>
+      <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">Observability and tracing</strong> — full OTel traces per agent action, so any autonomous change is auditable after the fact.</span></li>
+      <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">Fast automated rollback</strong> — any merged change can be reverted in minutes without a human war-room.</span></li>
+      <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">Adversarial AI review</strong> — a review agent and security subagent that catch what a human reviewer would, running on every PR.</span></li>
+      <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">Cost and anomaly circuit-breakers</strong> — runaway loops, cost spikes, and abnormal behavior halt the fleet automatically.</span></li>
+      <li><span class="chk chk-gus">G</span><span><strong style="font-weight:600;color:var(--slate-2)">Named accountability per blast-radius tier</strong> — when no human reviews a change, someone still owns the outcome. Define who, explicitly.</span></li>
+    </ul>
+    <div class="info-box" style="background:var(--indigo-dim);border:1px solid rgba(99,102,241,.25);margin-top:14px;">
+      <strong style="color:var(--indigo-light);">The boundary is reversibility, not difficulty.</strong> <span style="color:var(--slate-3);">Phase 2 pushes autonomy hardest on low-blast-radius, reversible work and keeps a human gate on the irreversible — production data, schema, and anything flagged auth / payments / PII. That gate never goes away.</span>
+    </div>
+  </div>
+
   <!-- LIFECYCLE -->
-  <div id="lifecycle" class="top-panel active">
+  <div id="lifecycle" class="top-panel">
     <div class="phase-grid">
       <div class="phase-card p1" onclick="togglePhase('d1')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' ')togglePhase('d1')"><div class="phase-num">PHASE 01</div><div class="phase-title">Discover &amp; scope</div><div class="phase-sub">Define the problem, set constraints, choose autonomy level</div></div>
       <div class="phase-card p2" onclick="togglePhase('d2')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' ')togglePhase('d2')"><div class="phase-num">PHASE 02</div><div class="phase-title">Environment setup</div><div class="phase-sub">CLAUDE.md, MCP servers, hooks, permissions, skills</div></div>
@@ -725,34 +859,43 @@ body::before {
 
   <!-- MATURITY -->
   <div id="maturity" class="top-panel">
-    <div class="grid-4" style="margin-bottom:32px;">
+    <div style="font-size:13px;color:var(--slate-3);margin-bottom:18px;line-height:1.7;">The maturity ladder is the backbone of the journey. <strong style="color:var(--sf-blue);font-weight:600;">L1–L4 are Phase 1 (AI-Augmented)</strong> — the climb toward doing augmentation well. <strong style="color:var(--indigo-light);font-weight:600;">L5 is Phase 2 (AI-Driven)</strong> — reached only once the Phase 2 preconditions are met.</div>
+
+    <div style="display:flex;gap:10px;margin-bottom:10px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;">
+      <div style="flex:4;padding:6px 12px;border-radius:8px;background:var(--sf-dim);color:var(--sf-blue);text-align:center;border:1px solid rgba(0,161,224,.2);">Phase 1 · AI-Augmented</div>
+      <div style="flex:1;padding:6px 12px;border-radius:8px;background:var(--indigo-dim);color:var(--indigo-light);text-align:center;border:1px solid rgba(99,102,241,.25);">Phase 2 · AI-Driven</div>
+    </div>
+    <div class="grid-5" style="margin-bottom:32px;">
       <div class="card" style="text-align:center;"><div style="font-size:28px;font-weight:700;color:var(--coral);margin-bottom:4px;">L1</div><div style="font-size:13px;font-weight:600;margin-bottom:6px;">Experimenting</div><div style="font-size:12px;color:var(--slate-4);">Individual engineers, no shared GUS setup</div></div>
       <div class="card" style="text-align:center;"><div style="font-size:28px;font-weight:700;color:var(--amber);margin-bottom:4px;">L2</div><div style="font-size:13px;font-weight:600;margin-bottom:6px;">Practicing</div><div style="font-size:12px;color:var(--slate-4);">Team setup, GUS MCP connected, plan-mode</div></div>
       <div class="card" style="text-align:center;"><div style="font-size:28px;font-weight:700;color:var(--indigo-light);margin-bottom:4px;">L3</div><div style="font-size:13px;font-weight:600;margin-bottom:6px;">Scaling</div><div style="font-size:12px;color:var(--slate-4);">Multi-team, full MCP toolchain, OTel live</div></div>
       <div class="card" style="text-align:center;"><div style="font-size:28px;font-weight:700;color:var(--jade);margin-bottom:4px;">L4</div><div style="font-size:13px;font-weight:600;margin-bottom:6px;">Operating</div><div style="font-size:12px;color:var(--slate-4);">Org-wide CoE, subagents, full governance</div></div>
+      <div class="card" style="text-align:center;border-color:rgba(99,102,241,.4);background:var(--indigo-dim);"><div style="font-size:28px;font-weight:700;color:var(--indigo-light);margin-bottom:4px;">L5</div><div style="font-size:13px;font-weight:600;margin-bottom:6px;">Autonomous</div><div style="font-size:12px;color:var(--slate-4);">AI executes by default; humans on the loop, gating only by exception</div></div>
     </div>
     <div style="overflow-x:auto;">
       <table class="maturity-table">
-        <thead><tr><th>Dimension</th><th>L1 — Experimenting</th><th>L2 — Practicing</th><th>L3 — Scaling</th><th>L4 — Operating</th></tr></thead>
+        <thead><tr><th>Dimension</th><th>L1 — Experimenting</th><th>L2 — Practicing</th><th>L3 — Scaling</th><th>L4 — Operating</th><th style="color:var(--indigo-light);">L5 — Autonomous</th></tr></thead>
         <tbody>
-          <tr><td class="mt-label">CLAUDE.md</td><td>None or ad-hoc</td><td>Basic project context</td><td>Full rules + path scoping</td><td class="mt-hi">Org template + per-Epic addenda</td></tr>
-          <tr><td class="mt-label">GUS MCP</td><td>No MCP</td><td>Read-only (fetch stories)</td><td>Read + write status updates</td><td class="mt-hi">Full CRUD + Chatter + sprint automation</td></tr>
-          <tr><td class="mt-label">Hooks</td><td>No hooks</td><td>Safety deny-list only</td><td>Pre + Post + Stop hooks</td><td class="mt-hi">Full hook pipeline + audit log</td></tr>
-          <tr><td class="mt-label">Subagents</td><td>Single session only</td><td>1–2 review subagents</td><td>Parallel worktrees</td><td class="mt-hi">/workflows, 10–100 agents</td></tr>
-          <tr><td class="mt-label">Observability</td><td>No tracing</td><td>/cost + /status checked</td><td>Full OTel pipeline</td><td class="mt-hi">Dashboards, cost alerts, traces</td></tr>
-          <tr><td class="mt-label">GUS field quality</td><td>No AI-specific fields</td><td>Prompt Context field added</td><td>All AI fields populated at DoR</td><td class="mt-hi">Automated DoR validation pre-sprint</td></tr>
-          <tr><td class="mt-label">Skills library</td><td>None</td><td>Team-specific skills</td><td>Shared library started</td><td class="mt-hi">Org-wide, 20+ skills incl. GUS patterns</td></tr>
-          <tr><td class="mt-label">CoE</td><td>No CoE</td><td>Informal champions</td><td>Formal CoE formed</td><td class="mt-hi">Quarterly retros + playbook + GUS schema governance</td></tr>
+          <tr><td class="mt-label">CLAUDE.md</td><td>None or ad-hoc</td><td>Basic project context</td><td>Full rules + path scoping</td><td class="mt-hi">Org template + per-Epic addenda</td><td>Self-maintained — agents propose rule updates from their own failures</td></tr>
+          <tr><td class="mt-label">GUS MCP</td><td>No MCP</td><td>Read-only (fetch stories)</td><td>Read + write status updates</td><td class="mt-hi">Full CRUD + Chatter + sprint automation</td><td>Agents self-assign, decompose Epics, and rank backlog autonomously</td></tr>
+          <tr><td class="mt-label">Hooks</td><td>No hooks</td><td>Safety deny-list only</td><td>Pre + Post + Stop hooks</td><td class="mt-hi">Full hook pipeline + audit log</td><td>Hooks + circuit-breakers that halt the fleet on anomaly or cost spike</td></tr>
+          <tr><td class="mt-label">Subagents</td><td>Single session only</td><td>1–2 review subagents</td><td>Parallel worktrees</td><td class="mt-hi">/workflows, 10–100 agents</td><td>Fleet is the default sprint shape; humans triage exceptions</td></tr>
+          <tr><td class="mt-label">Observability</td><td>No tracing</td><td>/cost + /status checked</td><td>Full OTel pipeline</td><td class="mt-hi">Dashboards, cost alerts, traces</td><td>On-the-loop monitoring + automated rollback on regression</td></tr>
+          <tr><td class="mt-label">Review model</td><td>Ad-hoc human review</td><td>Human reviews every PR</td><td>Human review + security subagent</td><td class="mt-hi">Human review + AI review assist</td><td>AI reviewer + tests gate every PR; humans sample for calibration</td></tr>
+          <tr><td class="mt-label">GUS field quality</td><td>No AI-specific fields</td><td>Prompt Context field added</td><td>All AI fields populated at DoR</td><td class="mt-hi">Automated DoR validation pre-sprint</td><td>Agents populate AI fields at decomposition; DoR self-validated</td></tr>
+          <tr><td class="mt-label">Skills library</td><td>None</td><td>Team-specific skills</td><td>Shared library started</td><td class="mt-hi">Org-wide, 20+ skills incl. GUS patterns</td><td>Agents author and propose new skills from recurring patterns</td></tr>
+          <tr><td class="mt-label">CoE</td><td>No CoE</td><td>Informal champions</td><td>Formal CoE formed</td><td class="mt-hi">Quarterly retros + playbook + GUS schema governance</td><td>Governs autonomy tiers + accountability map per blast radius</td></tr>
         </tbody>
       </table>
     </div>
     <hr class="divider">
     <div style="font-size:13px;font-weight:600;margin-bottom:14px;color:var(--slate-2)">Typical adoption timeline</div>
-    <div class="grid-4">
+    <div class="grid-5">
       <div class="card"><div style="color:var(--coral);font-weight:600;font-size:12px;margin-bottom:6px;">Month 1–2</div><div style="font-size:12px;color:var(--slate-3)">Pilot team. GUS MCP read-only. Plan-mode only. Measure baseline velocity.</div></div>
       <div class="card"><div style="color:var(--amber);font-weight:600;font-size:12px;margin-bottom:6px;">Month 3–4</div><div style="font-size:12px;color:var(--slate-3)">Add MCP write + hooks. Define team agreements. Add AI fields to GUS template.</div></div>
       <div class="card"><div style="color:var(--indigo-light);font-weight:600;font-size:12px;margin-bottom:6px;">Month 5–6</div><div style="font-size:12px;color:var(--slate-3)">Roll out to 3–5 teams. CoE formed. Shared skills library started.</div></div>
       <div class="card"><div style="color:var(--jade);font-weight:600;font-size:12px;margin-bottom:6px;">Month 7–12</div><div style="font-size:12px;color:var(--slate-3)">Org-wide. OTel live. Subagents + workflows. GUS sprint automation active.</div></div>
+      <div class="card" style="border-color:rgba(99,102,241,.4);background:var(--indigo-dim);"><div style="color:var(--indigo-light);font-weight:600;font-size:12px;margin-bottom:6px;">Phase 2 · when earned</div><div style="font-size:12px;color:var(--slate-3)">Preconditions met. Autonomy default-on by blast radius. Humans move on-the-loop.</div></div>
     </div>
   </div>
   <!-- MEMORY & DOCS ARCHITECTURE -->
@@ -767,7 +910,7 @@ body::before {
 
     <div class="mem-layer" id="ml0">
       <div class="mem-layer-hdr" onclick="toggleLayer('ml0')">
-        <div class="mem-layer-icon" style="background:rgba(255,255,255,.06);">🌍</div>
+        <div class="mem-layer-icon" style="background:rgba(2,45,96,.06);">🌍</div>
         <div class="mem-layer-info">
           <div class="mem-layer-title">Layer 0 · Global <code>~/.claude/CLAUDE.md</code></div>
           <div class="mem-layer-sub">Personal defaults · applies to every project on your machine · not committed to git</div>
@@ -909,7 +1052,7 @@ Webhooks must be idempotent</div>
           <div class="mem-layer-title">Layer 3 · Epic folder <code>docs/epics/W-9876543/</code></div>
           <div class="mem-layer-sub">Committed to git · NOT auto-loaded · cited in GUS Claude Code Instructions field</div>
         </div>
-        <div class="mem-badge" style="background:rgba(255,255,255,.06);color:var(--slate-3);border:1px solid var(--border);">Referenced only</div>
+        <div class="mem-badge" style="background:rgba(2,45,96,.06);color:var(--slate-3);border:1px solid var(--border);">Referenced only</div>
       </div>
       <div class="mem-layer-body">
         <div class="mem-tree">
@@ -930,12 +1073,12 @@ Webhooks must be idempotent</div>
 
     <div class="mem-layer" id="ml4">
       <div class="mem-layer-hdr" onclick="toggleLayer('ml4')">
-        <div class="mem-layer-icon" style="background:rgba(255,255,255,.04);">📄</div>
+        <div class="mem-layer-icon" style="background:rgba(2,45,96,.04);">📄</div>
         <div class="mem-layer-info">
           <div class="mem-layer-title">Layer 4 · Story-level <code>SPEC.md</code> (per session)</div>
           <div class="mem-layer-sub">Written by Claude at session start · human-approved · deleted after merge</div>
         </div>
-        <div class="mem-badge" style="background:rgba(255,255,255,.06);color:var(--slate-3);border:1px solid var(--border);">Per session</div>
+        <div class="mem-badge" style="background:rgba(2,45,96,.06);color:var(--slate-3);border:1px solid var(--border);">Per session</div>
       </div>
       <div class="mem-layer-body">
         <div class="mem-cols">
@@ -1143,7 +1286,7 @@ Webhooks must be idempotent</div>
     <!-- STEP 3 -->
     <div class="bf-step">
       <div class="bf-spine">
-        <div class="bf-num" style="background:rgba(255,255,255,.04);color:var(--slate-3);border-color:var(--border-strong);">3</div>
+        <div class="bf-num" style="background:rgba(2,45,96,.04);color:var(--slate-3);border-color:var(--border-strong);">3</div>
         <div class="bf-line"></div>
       </div>
       <div class="bf-body">
@@ -1158,7 +1301,7 @@ Webhooks must be idempotent</div>
 <span class="bfc-w">· What shortcuts exist that Claude might incorrectly copy?</span>
 <span class="bfc-w">· What is on the "never do" list that has bitten us before?</span>
 <span class="bfc-w">· Where is the test setup fragile or non-obvious?</span></div>
-        <div style="padding:10px 14px;border-radius:var(--border-radius-md);background:rgba(255,255,255,.04);border:0.5px solid var(--border);font-size:12px;color:var(--slate-3);line-height:1.65;margin-top:10px;">
+        <div style="padding:10px 14px;border-radius:var(--border-radius-md);background:rgba(2,45,96,.04);border:0.5px solid var(--border);font-size:12px;color:var(--slate-3);line-height:1.65;margin-top:10px;">
           This is the highest-value hour in the entire brownfield setup. Tribal knowledge that took years to accumulate gets captured in 60 minutes. Claude can find patterns in code — it cannot find institutional memory. Only humans can provide that.
         </div>
       </div>
@@ -1282,7 +1425,7 @@ Webhooks must be idempotent</div>
     <!-- STEP 7 -->
     <div class="bf-step">
       <div class="bf-spine">
-        <div class="bf-num" style="background:rgba(255,255,255,.04);color:var(--slate-3);border-color:var(--border);">7</div>
+        <div class="bf-num" style="background:rgba(2,45,96,.04);color:var(--slate-3);border-color:var(--border);">7</div>
       </div>
       <div class="bf-body">
         <div class="bf-eyebrow" style="color:var(--slate-4);">Ongoing · Every sprint retro</div>
@@ -1388,7 +1531,7 @@ Webhooks must be idempotent</div>
       </div>
     </div>
     <div class="info-box" style="background:var(--sf-cloud);border:1px solid rgba(0,161,224,.2);">
-      <strong style="color:var(--sf-blue);">GUS as source of truth:</strong> <span style="color:#7DD3FC;">Claude never creates or modifies work items autonomously. It reads GUS records to understand what to build, and only updates status fields after a human-approved action completes. All Chatter comments posted by Claude are clearly labelled as AI-generated.</span>
+      <strong style="color:var(--sf-blue);">GUS as source of truth:</strong> <span style="color:#0C5A8A;">Claude never creates or modifies work items autonomously. It reads GUS records to understand what to build, and only updates status fields after a human-approved action completes. All Chatter comments posted by Claude are clearly labelled as AI-generated.</span>
     </div>
   </div>
 
@@ -1407,7 +1550,7 @@ Webhooks must be idempotent</div>
         <div class="gus-title">User authentication and session management</div>
         <div class="g-field"><label>Goal (for Claude context)</label><div class="val">Allow users to securely register, log in, and maintain sessions. Supports email/password and OAuth 2.0 (Google, GitHub). Sessions expire after 30 days of inactivity.</div></div>
         <div class="g-field"><label>Acceptance criteria</label><ul class="ac-list"><li>User can register with email/password — bcrypt hashed, min 12 chars</li><li>User can log in via Google OAuth 2.0 and GitHub OAuth 2.0</li><li>JWT issued on login, expires 30 days, refreshed on activity</li><li>Failed login after 5 attempts locks account for 15 minutes</li></ul></div>
-        <div class="g-field"><label>Claude Code instructions (new custom field)</label><div class="val">Use <code style="font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;">NextAuth.js</code> for OAuth. Store sessions in Redis. Never log tokens. Run <code style="font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;">/security-review</code> slash command before closing any child story. Reference Theme "AuthPlatform" for related stories.</div></div>
+        <div class="g-field"><label>Claude Code instructions (new custom field)</label><div class="val">Use <code style="font-family:var(--mono);font-size:11px;background:rgba(2,45,96,.06);padding:1px 5px;border-radius:4px;">NextAuth.js</code> for OAuth. Store sessions in Redis. Never log tokens. Run <code style="font-family:var(--mono);font-size:11px;background:rgba(2,45,96,.06);padding:1px 5px;border-radius:4px;">/security-review</code> slash command before closing any child story. Reference Theme "AuthPlatform" for related stories.</div></div>
         <div class="g-meta">
           <div class="g-meta-item"><label>Priority</label><div class="v">P0 — Critical</div></div>
           <div class="g-meta-item"><label>Theme</label><div class="v" style="color:var(--amber)">AuthPlatform</div></div>
@@ -1427,7 +1570,7 @@ Webhooks must be idempotent</div>
       <div class="gus-body">
         <div class="gus-title">As a user, I want to register with my email and password so I can create a secure account</div>
         <div class="g-field"><label>Acceptance criteria (Claude's executable checklist)</label><ul class="ac-list"><li>POST /auth/register accepts email + password, returns 201 with user ID</li><li>Password hashed with bcrypt (cost factor 12) before storage</li><li>Duplicate email returns 409 with descriptive error message</li><li>Unit tests cover happy path, duplicate email, invalid password length</li><li>OpenAPI spec updated to document the new endpoint</li></ul></div>
-        <div class="g-field"><label>Claude Code prompt context (new custom field)</label><div class="val">Node.js/Express API. User model: <code style="font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;">src/models/User.ts</code>. Auth routes: <code style="font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;">src/routes/auth.ts</code>. Use existing <code style="font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;">hashPassword()</code> util. Tests use Vitest + Supertest. Inherit Epic instructions from W-9876543.</div></div>
+        <div class="g-field"><label>Claude Code prompt context (new custom field)</label><div class="val">Node.js/Express API. User model: <code style="font-family:var(--mono);font-size:11px;background:rgba(2,45,96,.06);padding:1px 5px;border-radius:4px;">src/models/User.ts</code>. Auth routes: <code style="font-family:var(--mono);font-size:11px;background:rgba(2,45,96,.06);padding:1px 5px;border-radius:4px;">src/routes/auth.ts</code>. Use existing <code style="font-family:var(--mono);font-size:11px;background:rgba(2,45,96,.06);padding:1px 5px;border-radius:4px;">hashPassword()</code> util. Tests use Vitest + Supertest. Inherit Epic instructions from W-9876543.</div></div>
         <div class="g-field"><label>AI work tag</label><span class="g-ai-tag">🤖 AI-assisted — human review required</span></div>
         <div class="g-meta">
           <div class="g-meta-item"><label>Compute budget</label><div class="v">Medium · Sonnet</div></div>
@@ -1481,7 +1624,7 @@ Webhooks must be idempotent</div>
     <!-- ALTERNATIVE: custom Theme convention (no schema change) -->
     <div class="new-fields" style="background:var(--amber-dim);border-color:rgba(245,158,11,.25);margin-top:14px;">
       <div class="new-fields-title" style="color:var(--amber);">Alternative — encode the same signals with custom Themes (no new fields required)</div>
-      <p style="font-size:12px;color:var(--slate-3);line-height:1.65;margin-bottom:12px;">Adding fields needs cross-team schema approval. If that path is blocked, a naming convention on the existing <strong>Theme</strong> field carries most of the routing signal Claude needs. Tag each work item with one functional Theme plus one or more reserved control Themes. Claude reads Themes via <code style="font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;">gus_search_theme</code> and routes accordingly. The trade-off: free-text prompt context still has to live in the Description field rather than a dedicated one.</p>
+      <p style="font-size:12px;color:var(--slate-3);line-height:1.65;margin-bottom:12px;">Adding fields needs cross-team schema approval. If that path is blocked, a naming convention on the existing <strong>Theme</strong> field carries most of the routing signal Claude needs. Tag each work item with one functional Theme plus one or more reserved control Themes. Claude reads Themes via <code style="font-family:var(--mono);font-size:11px;background:rgba(2,45,96,.06);padding:1px 5px;border-radius:4px;">gus_search_theme</code> and routes accordingly. The trade-off: free-text prompt context still has to live in the Description field rather than a dedicated one.</p>
       <div class="new-fields-grid">
         <div>· <strong style="color:var(--amber);">Theme: AuthPlatform</strong> — functional grouping (unchanged)</div>
         <div>· <strong style="color:var(--amber);">ai:eligible</strong> — replaces AI_Eligible__c = Yes</div>
@@ -1498,14 +1641,14 @@ Webhooks must be idempotent</div>
       <div class="new-fields-title" style="color:var(--indigo-light);">Sequencing stories — Epic Rank &amp; Backlog Rank (existing GUS fields)</div>
       <p style="font-size:12px;color:var(--slate-3);line-height:1.65;margin-bottom:12px;">GUS already exposes two ordering fields, so no schema change is needed for prioritization:</p>
       <div class="new-fields-grid">
-        <div style="color:#C7D2FE;">· <strong style="color:var(--indigo-light);">Epic Rank</strong> — order of a story within its parent Epic. Defines build sequence for everything under one Epic.</div>
-        <div style="color:#C7D2FE;">· <strong style="color:var(--indigo-light);">Backlog Rank</strong> — order of a story across the whole team backlog. Drives sprint pull order.</div>
+        <div style="color:#3730A3;">· <strong style="color:var(--indigo-light);">Epic Rank</strong> — order of a story within its parent Epic. Defines build sequence for everything under one Epic.</div>
+        <div style="color:#3730A3;">· <strong style="color:var(--indigo-light);">Backlog Rank</strong> — order of a story across the whole team backlog. Drives sprint pull order.</div>
       </div>
       <div style="margin-top:14px;padding:12px 14px;border-radius:8px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);">
         <div style="font-size:12px;font-weight:600;color:var(--indigo-light);margin-bottom:6px;">Claude defines the order at Epic breakdown</div>
-        <p style="font-size:12px;color:#C7D2FE;line-height:1.65;">When Claude decomposes an Epic into stories it understands the dependency graph (data model before endpoints, endpoints before UI, auth before anything that calls it). It should propose the implementation sequence and populate <strong>Epic Rank</strong> on each child story it creates, so the build order is captured in GUS rather than re-derived every sprint. The human owner reviews and adjusts; Claude then reconciles the affected stories into the team's <strong>Backlog Rank</strong>.</p>
+        <p style="font-size:12px;color:#3730A3;line-height:1.65;">When Claude decomposes an Epic into stories it understands the dependency graph (data model before endpoints, endpoints before UI, auth before anything that calls it). It should propose the implementation sequence and populate <strong>Epic Rank</strong> on each child story it creates, so the build order is captured in GUS rather than re-derived every sprint. The human owner reviews and adjusts; Claude then reconciles the affected stories into the team's <strong>Backlog Rank</strong>.</p>
       </div>
-      <div style="margin-top:12px;font-family:var(--mono);font-size:11px;line-height:1.85;background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:8px;padding:13px 16px;overflow-x:auto;white-space:pre;"><span class="cmt"># A skill makes this repeatable — .claude/skills/epic-breakdown/SKILL.md</span>
+      <div style="margin-top:12px;font-family:var(--mono);font-size:11px;line-height:1.85;background:rgba(2,45,96,.04);border:1px solid var(--border);border-radius:8px;padding:13px 16px;overflow-x:auto;white-space:pre;"><span class="cmt"># A skill makes this repeatable — .claude/skills/epic-breakdown/SKILL.md</span>
 <span class="cmt"># Invoked when Claude is asked to break down an Epic:</span>
 <span class="cmd">/epic-breakdown W-9876543</span>
 <span class="cmt">#   1. gus_get_epic — read Epic goal, ACs, instructions</span>
@@ -1520,13 +1663,13 @@ Webhooks must be idempotent</div>
 
     <!-- UX acceptance criteria for UI-touching stories -->
     <div class="new-fields" style="background:rgba(244,114,182,.1);border-color:rgba(244,114,182,.25);margin-top:14px;">
-      <div class="new-fields-title" style="color:#F472B6;">Experience acceptance criteria — for any UI-touching story</div>
+      <div class="new-fields-title" style="color:#DB2777;">Experience acceptance criteria — for any UI-touching story</div>
       <p style="font-size:12px;color:var(--slate-3);line-height:1.65;margin-bottom:12px;">Claude reads the AC field verbatim and treats each line as an executable test. For UI work, the UX Designer's experience spec contributes AC lines alongside the functional ones, so the things a human dev used to fill in silently become explicit tests Claude must satisfy:</p>
       <div class="new-fields-grid">
-        <div style="color:#FBCFE8;">· <strong style="color:#F472B6;">Every state renders</strong> — empty, loading, error, and partial-data are each specified, not just the happy path</div>
-        <div style="color:#FBCFE8;">· <strong style="color:#F472B6;">Tokens, not invention</strong> — spacing, color, and type come from approved design tokens referenced in CLAUDE.md</div>
-        <div style="color:#FBCFE8;">· <strong style="color:#F472B6;">Accessibility is a test</strong> — focus order, keyboard paths, contrast, and ARIA labels stated as checkable lines</div>
-        <div style="color:#FBCFE8;">· <strong style="color:#F472B6;">Responsive breakpoints</strong> — behavior at defined widths called out so Claude doesn't guess at 320px</div>
+        <div style="color:#9D174D;">· <strong style="color:#DB2777;">Every state renders</strong> — empty, loading, error, and partial-data are each specified, not just the happy path</div>
+        <div style="color:#9D174D;">· <strong style="color:#DB2777;">Tokens, not invention</strong> — spacing, color, and type come from approved design tokens referenced in CLAUDE.md</div>
+        <div style="color:#9D174D;">· <strong style="color:#DB2777;">Accessibility is a test</strong> — focus order, keyboard paths, contrast, and ARIA labels stated as checkable lines</div>
+        <div style="color:#9D174D;">· <strong style="color:#DB2777;">Responsive breakpoints</strong> — behavior at defined widths called out so Claude doesn't guess at 320px</div>
       </div>
       <div style="font-size:11px;color:var(--slate-4);line-height:1.6;margin-top:12px;">These map to the new DoR item (experience spec attached) and the DoD design-review gate. Vague experience ACs produce literal, off-intent UI — the same way vague functional ACs produce vague code.</div>
     </div>
@@ -1540,7 +1683,7 @@ Webhooks must be idempotent</div>
         <div>
           <div class="board-col-hdr bh-gray">Not Started</div>
           <div class="board-card"><div class="bc-id">W-9876548</div><div class="bc-theme">Theme: AuthPlatform</div><div class="bc-title">Password reset via email link</div><span class="bc-tag" style="background:var(--indigo-dim);color:var(--indigo-light);">AI eligible</span></div>
-          <div class="board-card"><div class="bc-id">W-9876549</div><div class="bc-theme">Theme: AuthPlatform</div><div class="bc-title">2FA with TOTP / Authenticator app</div><span class="bc-tag" style="background:rgba(255,255,255,.05);color:var(--slate-3);">Human-only</span></div>
+          <div class="board-card"><div class="bc-id">W-9876549</div><div class="bc-theme">Theme: AuthPlatform</div><div class="bc-title">2FA with TOTP / Authenticator app</div><span class="bc-tag" style="background:rgba(2,45,96,.05);color:var(--slate-3);">Human-only</span></div>
         </div>
         <div>
           <div class="board-col-hdr bh-sf">In Dev</div>
@@ -1560,7 +1703,7 @@ Webhooks must be idempotent</div>
         </div>
         <div>
           <div class="board-col-hdr bh-green">Closed</div>
-          <div class="board-card"><div class="bc-id">W-9876543-2</div><div class="bc-theme">Theme: DataModel</div><div class="bc-title">User object &amp; DB schema</div><span class="bc-tag" style="background:rgba(74,222,128,.1);color:#4ADE80;">✓ Merged</span></div>
+          <div class="board-card"><div class="bc-id">W-9876543-2</div><div class="bc-theme">Theme: DataModel</div><div class="bc-title">User object &amp; DB schema</div><span class="bc-tag" style="background:rgba(74,222,128,.1);color:#15803D;">✓ Merged</span></div>
         </div>
       </div>
     </div>
@@ -1683,7 +1826,7 @@ Webhooks must be idempotent</div>
       </div>
 
       <div class="ceremony-card">
-        <div class="ceremony-name">Design review <span class="new-tag" style="background:rgba(244,114,182,.14);color:#F472B6;">New</span></div>
+        <div class="ceremony-name">Design review <span class="new-tag" style="background:rgba(244,114,182,.14);color:#DB2777;">New</span></div>
         <div class="ceremony-meta">Per UI story · async-first · UX-owned</div>
         <div class="c-section"><label>Purpose</label><ul>
           <li>Experience-quality gate on AI-generated UI before it merges</li>
@@ -1722,7 +1865,7 @@ Webhooks must be idempotent</div>
           <li><span class="chk chk-ux">✸</span><span><strong style="font-weight:600;color:var(--slate-2)">Experience spec attached</strong> for any UI-touching story — every state (empty, loading, error), interaction, and accessibility rule defined; design tokens/components referenced so Claude doesn't invent its own</span></li>
         </ul>
         <div class="info-box" style="background:var(--sf-cloud);border:1px solid rgba(0,161,224,.2);margin-top:14px;">
-          <strong style="color:var(--sf-blue);">GUS insight:</strong> <span style="color:#7DD3FC;">The quality of your GUS ACs is a direct input to Claude's output. Claude reads the ACs field verbatim via gus_get_work_item and treats each line as an executable test case. Vague ACs produce vague code.</span>
+          <strong style="color:var(--sf-blue);">GUS insight:</strong> <span style="color:#0C5A8A;">The quality of your GUS ACs is a direct input to Claude's output. Claude reads the ACs field verbatim via gus_get_work_item and treats each line as an executable test case. Vague ACs produce vague code.</span>
         </div>
       </div>
       <div>
@@ -1744,7 +1887,7 @@ Webhooks must be idempotent</div>
           <li><span class="chk chk-ux">✸</span><span><strong style="font-weight:600;color:var(--slate-2)">Design review passed</strong> for UI-touching stories — UX Designer confirms the built UI matches the spec, all states render, and accessibility checks pass</span></li>
         </ul>
         <div class="info-box" style="background:var(--jade-dim);border:1px solid rgba(16,185,129,.2);margin-top:14px;">
-          <strong style="color:var(--jade);">Key insight:</strong> <span style="color:#6EE7B7;">Human code review is non-negotiable even when Claude wrote the code. Track which GUS story types consistently pass on first review — those become candidates for increased AI autonomy over time.</span>
+          <strong style="color:var(--jade);">Key insight:</strong> <span style="color:#047857;">Human code review is non-negotiable even when Claude wrote the code. Track which GUS story types consistently pass on first review — those become candidates for increased AI autonomy over time.</span>
         </div>
       </div>
     </div>
@@ -1785,7 +1928,7 @@ Webhooks must be idempotent</div>
 
     <div style="padding:16px 20px;border:1px solid rgba(16,185,129,.25);border-radius:12px;background:var(--jade-dim);margin-bottom:24px;">
       <div style="font-size:13px;font-weight:600;color:var(--jade);margin-bottom:6px;">Where they converge</div>
-      <div style="font-size:13px;color:#6EE7B7;line-height:1.7;">Once setup is complete and CLAUDE.md reflects the real codebase, the day-to-day sprint cycle is <strong style="font-weight:600;color:var(--jade)">identical for both</strong>. GUS story → Claude reads ticket → plan approval → auto mode → human review → merge. The investment difference is entirely in Phases 1 and 2 of the operating model.</div>
+      <div style="font-size:13px;color:#047857;line-height:1.7;">Once setup is complete and CLAUDE.md reflects the real codebase, the day-to-day sprint cycle is <strong style="font-weight:600;color:var(--jade)">identical for both</strong>. GUS story → Claude reads ticket → plan approval → auto mode → human review → merge. The investment difference is entirely in Phases 1 and 2 of the operating model.</div>
     </div>
 
     <div style="font-size:13px;font-weight:600;margin-bottom:14px;color:var(--slate-2);">The hybrid case — the most common scenario</div>
@@ -2012,52 +2155,52 @@ Never commit until I (human) approve the plan
     <div style="display:grid;grid-template-columns:180px 1fr 1fr;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:12px;">
 
       <!-- header row -->
-      <div style="padding:12px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-size:11px;font-weight:600;color:var(--slate-4);">Dimension</div>
+      <div style="padding:12px 16px;background:rgba(2,45,96,.04);border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-size:11px;font-weight:600;color:var(--slate-4);">Dimension</div>
       <div style="padding:12px 16px;background:var(--jade-dim);border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-size:12px;font-weight:600;color:var(--jade);">Greenfield · New project</div>
       <div style="padding:12px 16px;background:var(--amber-dim);border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--amber);">Brownfield · Existing codebase</div>
 
       <!-- rows -->
-      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Setup time</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(2,45,96,.02);">Setup time</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">1–2 weeks to first AI-assisted story</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">3–4 weeks — discovery cannot be skipped</div>
 
-      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Phase 1 focus</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(2,45,96,.02);">Phase 1 focus</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">PRD writing, architecture decisions, tech stack selection</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">/init, subagent codebase exploration, research docs, tribal knowledge capture</div>
 
-      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">CLAUDE.md start</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(2,45,96,.02);">CLAUDE.md start</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">Written from scratch · ~20 lines · grows with project</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">Bootstrapped by /init, curated by humans · starts dense · risk of exceeding 150-instruction limit</div>
 
-      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Architecture</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(2,45,96,.02);">Architecture</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">Claude proposes options in plan mode — human selects</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">Architecture already exists — Claude must read existing ADRs and fit in</div>
 
-      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Default mode</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(2,45,96,.02);">Default mode</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--jade);">Auto mode within 2 weeks · broader scope per session</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--amber);">Plan mode until Claude proves it understands conventions · tighter human checkpoints</div>
 
-      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Agent workflow</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(2,45,96,.02);">Agent workflow</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">Main session builds broad features · parallel worktrees from day one</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">RPI workflow: Research (subagent) → Plan (separate session) → Implement (clean session)</div>
 
-      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">GUS story prompt context</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(2,45,96,.02);">GUS story prompt context</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">Minimal — just the feature spec and target file paths</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">Rich — include file paths, related modules, test patterns, patterns to match</div>
 
-      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Hooks</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(2,45,96,.02);">Hooks</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">Safety deny-list · minimal guardrails initially</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">Stricter · regression suite runs on every commit · block writes to legacy modules</div>
 
-      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Test focus</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(2,45,96,.02);">Test focus</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">Build the test baseline from zero · integration tests first priority</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">Existing regression suite must pass · drift detection between Claude output and contract tests</div>
 
-      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Review focus</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(2,45,96,.02);">Review focus</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">Does this match the spec and architecture decisions?</div>
       <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">Does this break existing behavior? Does it match established conventions?</div>
 
-      <div style="padding:11px 16px;border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Ongoing CLAUDE.md</div>
+      <div style="padding:11px 16px;border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(2,45,96,.02);">Ongoing CLAUDE.md</div>
       <div style="padding:11px 16px;border-right:1px solid var(--border);color:var(--slate-3);">Grows from ~20 → ~150 lines over the project lifetime · rarely contradicts itself</div>
       <div style="padding:11px 16px;color:var(--slate-3);">Starts dense · contradictions possible where legacy conflicts with ideal patterns · monthly drift review</div>
     </div>
@@ -2087,7 +2230,7 @@ Never commit until I (human) approve the plan
     </div>
 
     <div style="margin-top:20px;padding:14px 18px;border:1px solid rgba(167,139,250,.25);border-radius:10px;background:rgba(167,139,250,.08);">
-      <div style="font-size:12px;font-weight:600;color:#A78BFA;margin-bottom:6px;">Setting Claude Code Instructions in GUS — what to write at Epic Kickoff</div>
+      <div style="font-size:12px;font-weight:600;color:#7C3AED;margin-bottom:6px;">Setting Claude Code Instructions in GUS — what to write at Epic Kickoff</div>
       <div class="code-block" style="font-size:11px;">
 <span class="cmt">— Greenfield Epic example —</span><br>
 <span class="cmd">This Epic builds the new Payments module from scratch.</span><br>
@@ -2101,6 +2244,136 @@ Read auth/README.md and .claude/rules/auth.md BEFORE touching any auth/ files.<b
 Do NOT introduce JWT — the existing system uses sessions via express-session.<br>
 All stories must pass npm run test:e2e before PR is raised.<br>
 Use RPI workflow: research first (subagent), then plan, then implement.
+      </div>
+    </div>
+  </div>
+
+  <!-- AGENT ARCHITECTURE -->
+  <div id="agents" class="top-panel">
+    <div style="font-size:13px;color:var(--slate-3);margin-bottom:8px;line-height:1.7;">The same agents exist in both phases — what changes is who holds the gate. In <strong style="color:var(--sf-blue);font-weight:600;">Phase 1</strong> agents feed a human who approves and reviews. In <strong style="color:var(--indigo-light);font-weight:600;">Phase 2</strong> agents hold the gates themselves, an orchestrator runs a parallel fleet, and humans move to the edge — on the loop, not in it. Both phases sit on one shared foundation.</div>
+
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 22px;font-size:11px;">
+      <div style="display:flex;align-items:center;gap:7px;color:var(--slate-3);"><div style="width:14px;height:14px;border-radius:3px;border-left:3px solid var(--sf-blue);background:#fff;border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border);"></div>Phase 1 agent</div>
+      <div style="display:flex;align-items:center;gap:7px;color:var(--slate-3);"><div style="width:14px;height:14px;border-radius:3px;border-left:3px solid var(--indigo);background:#fff;border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border);"></div>Phase 2 agent</div>
+      <div style="display:flex;align-items:center;gap:7px;color:var(--slate-3);"><div style="width:14px;height:14px;border-radius:3px;background:var(--jade-dim);border:1px solid rgba(16,185,129,.3);"></div>Human gate</div>
+      <div style="display:flex;align-items:center;gap:7px;color:var(--slate-3);"><div style="width:14px;height:14px;border-radius:3px;border-left:3px solid var(--coral);background:#fff;border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border);"></div>Governance / safety</div>
+      <div style="display:flex;align-items:center;gap:7px;color:var(--slate-3);"><div style="width:14px;height:14px;border-radius:3px;border-left:3px solid var(--amber);background:#fff;border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border);"></div>Operations</div>
+    </div>
+
+    <!-- ── PHASE 1 ── -->
+    <div class="aa-phase p1">
+      <div class="aa-phase-hdr">
+        <span class="aa-phase-tag">Phase 1 · AI-Augmented</span>
+        <span class="aa-phase-title">Assistive agents — the human holds the gate</span>
+      </div>
+      <div class="aa-phase-sub">A linear loop. Agents do the work; two human gates bracket build and merge.</div>
+
+      <div class="aa-stage-row">
+        <div class="aa-stage">
+          <div class="aa-stage-label">1 · Intake &amp; plan</div>
+          <div class="aa-node b"><div class="aa-node-name">Epic-breakdown agent</div><div class="aa-node-role">Decomposes Epic → stories, drafts ACs, sets Epic Rank</div></div>
+          <div class="aa-node b"><div class="aa-node-name">Planner agent</div><div class="aa-node-role">Reads story + CLAUDE.md → implementation plan</div></div>
+        </div>
+        <div class="aa-arrow">→</div>
+        <div class="aa-stage" style="flex:0 0 120px;justify-content:center;">
+          <div class="aa-node gate"><div class="aa-node-name">👤 Human gate</div><div class="aa-node-role">Approves the plan</div></div>
+        </div>
+        <div class="aa-arrow">→</div>
+        <div class="aa-stage">
+          <div class="aa-stage-label">2 · Build</div>
+          <div class="aa-node b"><div class="aa-node-name">Implementer agent</div><div class="aa-node-role">Writes the code</div></div>
+          <div class="aa-node b"><div class="aa-node-name">Test author agent</div><div class="aa-node-role">Turns ACs into tests</div></div>
+        </div>
+        <div class="aa-arrow">→</div>
+        <div class="aa-stage">
+          <div class="aa-stage-label">3 · Check</div>
+          <div class="aa-node b"><div class="aa-node-name">Code review assistant</div><div class="aa-node-role">Pre-human pass: flags gaps</div></div>
+          <div class="aa-node b"><div class="aa-node-name">Security subagent</div><div class="aa-node-role">Injection / secret scan</div></div>
+        </div>
+        <div class="aa-arrow">→</div>
+        <div class="aa-stage" style="flex:0 0 120px;justify-content:center;">
+          <div class="aa-node gate"><div class="aa-node-name">👤 Human gate</div><div class="aa-node-role">Reviews &amp; merges</div></div>
+        </div>
+        <div class="aa-arrow">→</div>
+        <div class="aa-stage">
+          <div class="aa-stage-label">4 · Sync</div>
+          <div class="aa-node b"><div class="aa-node-name">GUS sync agent</div><div class="aa-node-role">Status + Chatter PR summary</div></div>
+          <div class="aa-node b"><div class="aa-node-name">Documentation agent</div><div class="aa-node-role">Updates docs / OpenAPI</div></div>
+        </div>
+      </div>
+
+      <div class="aa-rail">
+        <div class="aa-rail-label" style="color:var(--sf-blue);">Always-on support</div>
+        <div class="aa-chip-row">
+          <div class="aa-chip b"><b>Codebase explorer</b>Maps brownfield code, writes research docs</div>
+          <div class="aa-chip b"><b>Standup digest agent</b>Flags stuck / at-risk stories, posts digest</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PHASE 2 ── -->
+    <div class="aa-phase p2">
+      <div class="aa-phase-hdr">
+        <span class="aa-phase-tag">Phase 2 · AI-Driven</span>
+        <span class="aa-phase-title">Autonomous fleet — agents hold the gate</span>
+      </div>
+      <div class="aa-phase-sub">An orchestrator dispatches parallel delivery agents; automated gates replace human review for low-risk tiers; humans monitor from the edge.</div>
+
+      <div class="aa-rail" style="border-style:solid;margin-top:0;margin-bottom:14px;">
+        <div class="aa-rail-label" style="color:var(--indigo-light);">Upstream autonomy — feeds the orchestrator</div>
+        <div class="aa-chip-row">
+          <div class="aa-chip up"><b>Backlog &amp; ranking agent</b>Grooms, ranks, self-assigns work</div>
+          <div class="aa-chip up"><b>Memory / rules curator</b>Turns failures into CLAUDE.md rules &amp; skills</div>
+        </div>
+      </div>
+
+      <div class="aa-fanout">
+        <div class="aa-node i" style="text-align:center;padding:16px 12px;"><div class="aa-node-name">Orchestrator / dispatcher</div><div class="aa-node-role">Pulls ranked backlog · spins up workers in worktrees · merges results</div></div>
+        <div class="aa-arrow" style="justify-content:center;">⇉</div>
+        <div>
+          <div class="aa-stage-label" style="margin-bottom:8px;">Parallel delivery — each agent runs the full gate</div>
+          <div class="aa-fan-agents">
+            <div class="aa-stage-row" style="overflow:visible;">
+              <div class="aa-node i" style="flex:1;"><div class="aa-node-name">Autonomous delivery agent</div><div class="aa-node-role">Plans → builds → tests → opens PR</div></div>
+              <div class="aa-arrow">→</div>
+              <div class="aa-node i" style="flex:1;"><div class="aa-node-name">Adversarial reviewer</div><div class="aa-node-role">Red-team review · must approve</div></div>
+              <div class="aa-arrow">→</div>
+              <div class="aa-node i" style="flex:1;"><div class="aa-node-name">Verification / QA agent</div><div class="aa-node-role">E2E + ACs + regression → self-merge</div></div>
+            </div>
+            <div style="font-size:11px;color:var(--slate-4);padding-left:2px;">× N agents in parallel — one per story, scoped by blast radius</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="aa-rail">
+        <div class="aa-rail-label" style="color:var(--coral);">Governance &amp; safety substrate — runs under the whole fleet</div>
+        <div class="aa-chip-row">
+          <div class="aa-chip gov"><b>Continuous red-team agent</b>Always-on injection / tool-abuse testing</div>
+          <div class="aa-chip gov"><b>Cost &amp; anomaly circuit-breaker</b>Halts the fleet on spike or runaway loop</div>
+          <div class="aa-chip gov"><b>Audit &amp; accountability agent</b>Logs every action + owner per blast-radius tier</div>
+        </div>
+      </div>
+
+      <div class="aa-rail">
+        <div class="aa-rail-label" style="color:var(--amber);">Operations — acts on the running system</div>
+        <div class="aa-chip-row">
+          <div class="aa-chip ops"><b>Self-healing agent</b>Fixes flaky CI, failing tests, dependency bumps</div>
+          <div class="aa-chip ops"><b>Incident triage agent</b>Reads traces, root-causes, safe rollback</div>
+        </div>
+      </div>
+
+      <div class="aa-humans">👤 Humans — on the loop: set direction · handle exceptions · keep the hard gate on irreversible work (prod data, schema, auth / payments / PII)</div>
+    </div>
+
+    <!-- ── SHARED FOUNDATION ── -->
+    <div class="aa-foundation">
+      <div class="aa-foundation-label">Shared foundation — both phases run on this</div>
+      <div class="aa-foundation-row">
+        <div class="aa-chip"><b>GUS MCP server</b>Stories, status, sprint, Chatter</div>
+        <div class="aa-chip"><b>CLAUDE.md &amp; rules</b>Context + guardrails + path scoping</div>
+        <div class="aa-chip"><b>Skills library</b>Reusable, vetted procedures</div>
+        <div class="aa-chip"><b>Hooks</b>Pre / Post / Stop enforcement</div>
+        <div class="aa-chip"><b>OTel observability</b>Traces + cost per agent action</div>
       </div>
     </div>
   </div>
