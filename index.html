@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Augmented Engineering Blueprint · GUS Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #0B1220;
+  --navy-2: #111827;
+  --navy-3: #1F2937;
+  --border: rgba(255,255,255,0.07);
+  --border-strong: rgba(255,255,255,0.14);
+  --indigo: #6366F1;
+  --indigo-light: #818CF8;
+  --indigo-dim: rgba(99,102,241,0.12);
+  --jade: #10B981;
+  --jade-dim: rgba(16,185,129,0.12);
+  --amber: #F59E0B;
+  --amber-dim: rgba(245,158,11,0.12);
+  --coral: #F87171;
+  --coral-dim: rgba(248,113,113,0.1);
+  /* GUS / Salesforce colors */
+  --sf-blue: #00A1E0;
+  --sf-blue-dark: #0070D2;
+  --sf-dim: rgba(0,161,224,0.12);
+  --sf-cloud: rgba(0,161,224,0.08);
+  --slate: #F8FAFC;
+  --slate-2: #E2E8F0;
+  --slate-3: #94A3B8;
+  --slate-4: #64748B;
+  --font: 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --border-radius-md: 20px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--navy); color: var(--slate); line-height: 1.6; font-size: 15px; overflow-x: hidden; }
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,161,224,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none; z-index: 0;
+}
+
+/* ── Nav ── */
+.site-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(11,18,32,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex; align-items: center; height: 56px; gap: 8px;
+}
+.nav-logo { font-size: 13px; font-weight: 600; color: var(--sf-blue); white-space: nowrap; margin-right: auto; }
+.nav-logo span { color: var(--slate-3); font-weight: 400; }
+.gus-badge {
+  font-size: 10px; font-weight: 700; letter-spacing: .06em;
+  background: var(--sf-dim); color: var(--sf-blue);
+  border: 1px solid rgba(0,161,224,.25);
+  padding: 3px 10px; border-radius: 20px;
+  margin-right: 8px;
+}
+
+/* ── Layout ── */
+.section-wrapper { position: relative; z-index: 1; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+
+/* ── Hero ── */
+.hero { padding: 80px 40px 60px; max-width: 1100px; margin: 0 auto; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--sf-blue); background: var(--sf-dim);
+  border: 1px solid rgba(0,161,224,.2);
+  padding: 5px 12px; border-radius: 20px; margin-bottom: 24px;
+}
+.hero-eyebrow::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--sf-blue);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+.hero h1 { font-size: clamp(30px,5vw,50px); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 20px; }
+.hero h1 em { font-style: normal; color: var(--sf-blue); }
+.hero-sub { font-size: 16px; color: var(--slate-3); max-width: 620px; line-height: 1.75; margin-bottom: 36px; }
+.hero-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 20px; border: 1px solid; }
+.pill-sf  { background: var(--sf-dim); color: var(--sf-blue); border-color: rgba(0,161,224,.25); }
+.pill-ind { background: var(--indigo-dim); color: var(--indigo-light); border-color: rgba(99,102,241,.25); }
+.pill-jade{ background: var(--jade-dim); color: var(--jade); border-color: rgba(16,185,129,.25); }
+.pill-amb { background: var(--amber-dim); color: var(--amber); border-color: rgba(245,158,11,.25); }
+
+/* ── Hero pipeline ── */
+.hero-pipeline {
+  margin-top: 48px;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px 32px; overflow-x: auto;
+}
+.pipeline-label { font-size: 11px; font-weight: 500; letter-spacing: .08em; color: var(--slate-4); text-transform: uppercase; margin-bottom: 18px; }
+.pipeline-flow { display: flex; align-items: center; gap: 0; min-width: 640px; }
+.pf-node { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 90px; }
+.pf-dot {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; position: relative;
+}
+.pf-dot.active::after {
+  content: ''; position: absolute; inset: -4px; border-radius: 50%;
+  border: 1.5px solid currentColor; opacity: .4;
+  animation: ripple 2s infinite;
+}
+@keyframes ripple { 0%{transform:scale(1);opacity:.4} 100%{transform:scale(1.5);opacity:0} }
+.pf-dot.gus    { background: var(--sf-dim); color: var(--sf-blue); border: 1px solid rgba(0,161,224,.3); }
+.pf-dot.claude { background: var(--indigo-dim); color: var(--indigo-light); border: 1px solid rgba(99,102,241,.3); }
+.pf-dot.human  { background: var(--jade-dim); color: var(--jade); border: 1px solid rgba(16,185,129,.3); }
+.pf-dot.auto   { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,158,11,.3); }
+.pf-label { font-size: 11px; color: var(--slate-3); text-align: center; line-height: 1.4; }
+.pf-arrow { flex: 1; height: 1px; background: linear-gradient(90deg,var(--border-strong),var(--sf-blue),var(--border-strong)); position: relative; min-width: 24px; margin-bottom: 22px; }
+.pf-arrow::after { content: ''; position: absolute; right: -1px; top: -3px; width: 7px; height: 7px; border-top: 1px solid var(--sf-blue); border-right: 1px solid var(--sf-blue); transform: rotate(45deg); }
+.pf-traveller { position: absolute; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--sf-blue); animation: travel 3s linear infinite; }
+@keyframes travel { 0%{left:0%;opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{left:100%;opacity:0} }
+
+/* ── Section strip ── */
+
+
+/* ── Top-level tab bar (replaces 3-section nav) ── */
+
+/* ── Sidebar layout ── */
+.app-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 0;
+  min-height: calc(100vh - 56px);
+  position: relative;
+  z-index: 1;
+}
+.sidebar {
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  padding: 28px 0 40px;
+  background: rgba(11,18,32,.8);
+  backdrop-filter: blur(8px);
+  flex-shrink: 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 2px; }
+.sidebar-group { margin-bottom: 6px; }
+.sidebar-group-label {
+  font-size: 10px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--slate-4);
+  padding: 14px 20px 6px;
+  display: block;
+}
+.sidebar-link {
+  display: block; width: 100%;
+  font-size: 13px; font-weight: 400;
+  padding: 7px 20px 7px 24px;
+  color: var(--slate-4);
+  background: none; border: none;
+  text-align: left; cursor: pointer;
+  font-family: var(--font);
+  transition: color .12s, background .12s;
+  border-left: 2px solid transparent;
+  line-height: 1.4;
+}
+.sidebar-link:hover { color: var(--slate-2); background: rgba(255,255,255,.04); }
+.sidebar-link.active {
+  color: var(--sf-blue);
+  font-weight: 500;
+  background: rgba(0,161,224,.08);
+  border-left-color: var(--sf-blue);
+}
+.sidebar-divider { height: 1px; background: var(--border); margin: 10px 20px; }
+.content-area { padding: 40px 48px 80px; min-width: 0; }
+.top-panel { display: none; }
+.top-panel.active { display: block; }
+.tab-nav { display: flex; gap: 0; border-bottom: 2px solid var(--border-strong); margin-bottom: 36px; flex-wrap: wrap; }
+.tab-btn {
+  font-size: 13px; font-weight: 500; padding: 10px 20px;
+  border: none; background: none; color: var(--slate-4);
+  cursor: pointer; border-bottom: 3px solid transparent;
+  margin-bottom: -2px; transition: color .15s, border-color .15s;
+  font-family: var(--font); white-space: nowrap;
+}
+.tab-btn:hover { color: var(--slate-2); border-bottom-color: var(--border-strong); }
+.tab-btn.active {
+  color: var(--sf-blue);
+  font-weight: 600;
+  border-bottom-color: var(--sf-blue);
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ── Cards ── */
+.card { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; transition: border-color .2s, transform .2s; }
+.card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.card-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.card-sub { font-size: 12px; color: var(--slate-4); margin-bottom: 12px; }
+.card-list { list-style: none; }
+.card-list li { font-size: 13px; color: var(--slate-3); padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.04); line-height: 1.5; }
+.card-list li:last-child { border-bottom: none; }
+.card-list li::before { content: '· '; color: var(--slate-4); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+
+/* ── Phase cards ── */
+.phase-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.phase-card { background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 12px; padding: 20px; cursor: pointer; transition: all .2s; position: relative; overflow: hidden; }
+.phase-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+.p1::before{background:var(--indigo)} .p2::before{background:var(--sf-blue)} .p3::before{background:var(--jade)} .p4::before{background:var(--amber)} .p5::before{background:var(--coral)} .p6::before{background:#A78BFA}
+.phase-card:hover { border-color: var(--border-strong); background: rgba(255,255,255,.04); transform: translateY(-2px); }
+.phase-num { font-size: 10px; font-weight: 700; letter-spacing: .1em; color: var(--slate-4); margin-bottom: 8px; }
+.phase-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.phase-sub { font-size: 12px; color: var(--slate-4); line-height: 1.5; }
+.phase-detail { display: none; grid-column: 1 / -1; background: rgba(255,255,255,0.03); border: 1px solid var(--border-strong); border-radius: 12px; padding: 24px; margin-top: 4px; }
+.phase-detail.open { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.phase-detail-title { font-size: 15px; font-weight: 600; margin-bottom: 16px; grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between; }
+.close-x { font-size: 12px; color: var(--slate-4); cursor: pointer; padding: 3px 10px; border: 1px solid var(--border); border-radius: 6px; }
+.close-x:hover { color: var(--slate); }
+.detail-group label { font-size: 10px; font-weight: 600; letter-spacing: .08em; color: var(--slate-4); display: block; margin-bottom: 8px; text-transform: uppercase; }
+.detail-group ul { list-style: none; }
+.detail-group ul li { font-size: 13px; color: var(--slate-3); padding: 4px 0; line-height: 1.5; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.detail-group ul li:last-child { border-bottom: none; }
+.detail-group ul li::before { content: '› '; color: var(--slate-4); }
+
+/* ── Roles ── */
+.role-badge { display: inline-block; font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; letter-spacing: .04em; }
+.rb-purple{ background:var(--indigo-dim); color:var(--indigo-light); }
+.rb-sf    { background:var(--sf-dim); color:var(--sf-blue); }
+.rb-jade  { background:var(--jade-dim); color:var(--jade); }
+.rb-amber { background:var(--amber-dim); color:var(--amber); }
+.rb-coral { background:var(--coral-dim); color:var(--coral); }
+.rb-violet{ background:rgba(167,139,250,.12); color:#A78BFA; }
+.rb-rose  { background:rgba(244,114,182,.12); color:#F472B6; }
+.role-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.role-scrum { font-size: 11px; color: var(--slate-4); margin-bottom: 10px; font-style: italic; }
+.role-desc { font-size: 12px; color: var(--slate-3); line-height: 1.65; }
+
+/* ── Tools ── */
+.tool-layer { margin-bottom: 28px; }
+.tool-layer-title { font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--slate-4); text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.tool-layer-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.tool-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.tool-chip { font-size: 12px; padding: 7px 14px; border: 1px solid var(--border); border-radius: 8px; background: rgba(255,255,255,0.03); color: var(--slate-3); display: flex; flex-direction: column; gap: 2px; transition: all .15s; }
+.tool-chip:hover { border-color: var(--border-strong); color: var(--slate); }
+.tool-chip span { font-size: 10px; color: var(--slate-4); }
+.tool-chip.sf { border-color: rgba(0,161,224,.2); background: var(--sf-cloud); }
+.tool-chip.sf .tc-name { color: var(--sf-blue); font-weight: 500; }
+
+/* ── Agreements ── */
+.agree-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.agree-card { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: rgba(255,255,255,.025); }
+.agree-title { font-size: 13px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.agree-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.agree-list { list-style: none; }
+.agree-list li { font-size: 12px; color: var(--slate-3); padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.04); line-height: 1.5; }
+.agree-list li:last-child { border-bottom: none; }
+.agree-list li::before { content: '· '; color: var(--slate-4); }
+
+/* ── Maturity ── */
+.maturity-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.maturity-table th { text-align: left; padding: 10px 14px; background: rgba(255,255,255,0.04); font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--slate-4); border: 1px solid var(--border); }
+.maturity-table td { padding: 10px 14px; border: 1px solid var(--border); color: var(--slate-3); vertical-align: top; line-height: 1.5; font-size: 12px; }
+.maturity-table tr:hover td { background: rgba(255,255,255,0.02); }
+.mt-label { font-weight: 600; color: var(--slate-2); width: 130px; }
+.mt-hi { color: var(--jade); background: var(--jade-dim); }
+
+/* ── GUS Flow diagram ── */
+.flow-diagram { overflow-x: auto; }
+.flow-row { display: grid; grid-template-columns: 110px 1fr; align-items: stretch; margin-bottom: 2px; }
+.flow-lane { display: flex; align-items: center; justify-content: flex-end; padding-right: 14px; font-size: 10px; font-weight: 600; letter-spacing: .06em; color: var(--slate-4); border-right: 2px solid var(--border); min-height: 64px; text-align: right; text-transform: uppercase; }
+.flow-lane.l-gus    { border-right-color: var(--sf-blue); color: var(--sf-blue); }
+.flow-lane.l-claude { border-right-color: var(--indigo); color: var(--indigo-light); }
+.flow-lane.l-human  { border-right-color: var(--jade); color: var(--jade); }
+.flow-lane.l-auto   { border-right-color: var(--amber); color: var(--amber); }
+.flow-stages { display: flex; gap: 8px; padding: 10px 0 10px 16px; align-items: center; overflow-x: auto; flex-wrap: nowrap; }
+.flow-stage { border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; background: rgba(255,255,255,0.025); font-size: 12px; white-space: nowrap; flex-shrink: 0; transition: all .15s; }
+.flow-stage:hover { border-color: var(--border-strong); background: rgba(255,255,255,.05); }
+.flow-stage .fs-title { font-weight: 600; margin-bottom: 2px; }
+.flow-stage .fs-sub { font-size: 10px; color: var(--slate-4); }
+.flow-stage.s-gus    { border-color: rgba(0,161,224,.25); }
+.flow-stage.s-gus    .fs-title { color: var(--sf-blue); }
+.flow-stage.s-claude { border-color: rgba(99,102,241,.25); }
+.flow-stage.s-claude .fs-title { color: var(--indigo-light); }
+.flow-stage.s-human  { border-color: rgba(16,185,129,.25); }
+.flow-stage.s-human  .fs-title { color: var(--jade); }
+.flow-stage.s-auto   { border-color: rgba(245,158,11,.25); }
+.flow-stage.s-auto   .fs-title { color: var(--amber); }
+.flow-arrow { color: var(--slate-4); font-size: 14px; flex-shrink: 0; }
+.flow-hr { border: none; border-top: 1px dashed rgba(255,255,255,.06); margin: 2px 0 2px 110px; }
+
+/* ── GUS Work Item (ticket) ── */
+.gus-item { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 16px; transition: border-color .2s; }
+.gus-item:hover { border-color: var(--border-strong); }
+.gus-item-hdr { background: rgba(255,255,255,0.04); padding: 10px 18px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); }
+.gus-icon { width: 20px; height: 20px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: white; flex-shrink: 0; }
+.gi-epic  { background: #7B5EA7; }
+.gi-story { background: #0070D2; }
+.gi-work  { background: #00A1E0; }
+.gi-bug   { background: #C23934; }
+.gus-id   { font-size: 12px; color: var(--sf-blue); font-family: var(--mono); font-weight: 500; }
+.gus-type { font-size: 11px; color: var(--slate-4); margin-left: auto; }
+.gus-theme-tag { font-size: 10px; padding: 2px 8px; border-radius: 10px; background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,158,11,.2); }
+.gus-body { padding: 18px; }
+.gus-title { font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+.g-field { margin-bottom: 14px; }
+.g-field > label { font-size: 10px; font-weight: 600; letter-spacing: .08em; color: var(--slate-4); display: block; margin-bottom: 6px; text-transform: uppercase; }
+.g-field .val { font-size: 13px; color: var(--slate-3); line-height: 1.65; }
+.ac-list { list-style: none; }
+.ac-list li { font-size: 12px; color: var(--slate-3); padding: 4px 0; line-height: 1.5; display: flex; gap: 8px; }
+.ac-list li::before { content: '✓'; color: var(--jade); font-weight: 700; flex-shrink: 0; }
+.g-meta { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-top: 14px; }
+.g-meta-item { background: rgba(255,255,255,0.04); border-radius: 8px; padding: 8px 12px; }
+.g-meta-item label { font-size: 10px; color: var(--slate-4); display: block; margin-bottom: 3px; text-transform: uppercase; letter-spacing: .06em; }
+.g-meta-item .v { font-size: 12px; font-weight: 500; }
+.g-ai-tag { background: var(--indigo-dim); color: var(--indigo-light); border: 1px solid rgba(99,102,241,.25); border-radius: 6px; font-size: 11px; padding: 3px 10px; display: inline-block; }
+.code-block { background: rgba(0,0,0,.4); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; font-family: var(--mono); font-size: 12px; color: var(--slate-3); line-height: 1.7; }
+.code-block .cmd { color: var(--sf-blue); }
+.code-block .cmt { color: var(--slate-4); }
+.new-fields { background: var(--sf-cloud); border: 1px solid rgba(0,161,224,.2); border-radius: 10px; padding: 16px 18px; margin-top: 8px; }
+.new-fields-title { font-size: 12px; font-weight: 600; color: var(--sf-blue); margin-bottom: 10px; }
+.new-fields-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.new-fields-grid div { font-size: 12px; color: #7DD3FC; }
+.new-fields-grid strong { color: var(--sf-blue); font-weight: 600; }
+
+/* ── MCP section ── */
+.mcp-box { border: 1px solid rgba(0,161,224,.25); border-radius: 12px; background: var(--sf-cloud); padding: 20px 24px; margin-bottom: 24px; }
+.mcp-box-title { font-size: 14px; font-weight: 600; color: var(--sf-blue); margin-bottom: 4px; }
+.mcp-box-sub { font-size: 12px; color: var(--slate-3); margin-bottom: 16px; line-height: 1.6; }
+.mcp-endpoints { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.mcp-ep { background: rgba(0,0,0,.3); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+.mcp-ep-method { font-size: 10px; font-family: var(--mono); font-weight: 600; color: var(--sf-blue); margin-bottom: 3px; }
+.mcp-ep-path { font-size: 11px; font-family: var(--mono); color: var(--slate-3); margin-bottom: 4px; }
+.mcp-ep-desc { font-size: 11px; color: var(--slate-4); }
+
+/* ── Sprint board ── */
+.board-wrap { overflow-x: auto; }
+.board { display: grid; grid-template-columns: repeat(6,minmax(130px,1fr)); gap: 10px; min-width: 820px; }
+.board-col-hdr { font-size: 11px; font-weight: 600; padding: 7px 12px; border-radius: 6px; text-align: center; margin-bottom: 8px; }
+.bh-gray  { background: rgba(255,255,255,.05); color: var(--slate-3); }
+.bh-sf    { background: var(--sf-dim); color: var(--sf-blue); }
+.bh-ind   { background: var(--indigo-dim); color: var(--indigo-light); }
+.bh-jade  { background: var(--jade-dim); color: var(--jade); }
+.bh-amb   { background: var(--amber-dim); color: var(--amber); }
+.bh-green { background: rgba(74,222,128,.1); color: #4ADE80; }
+.board-card { border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: rgba(255,255,255,.02); margin-bottom: 8px; transition: all .15s; }
+.board-card:hover { border-color: var(--border-strong); }
+.bc-id    { font-size: 10px; color: var(--sf-blue); font-family: var(--mono); margin-bottom: 4px; }
+.bc-theme { font-size: 10px; color: var(--amber); margin-bottom: 3px; }
+.bc-title { font-size: 12px; color: var(--slate-3); line-height: 1.4; margin-bottom: 6px; }
+.bc-tag   { font-size: 10px; padding: 2px 8px; border-radius: 6px; }
+
+/* ── Compute sizing ── */
+.compute-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 24px; }
+.compute-card { background: rgba(255,255,255,.025); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.compute-level { font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+.compute-model { font-size: 11px; color: var(--slate-4); margin-bottom: 8px; font-family: var(--mono); }
+.compute-use { font-size: 12px; color: var(--slate-3); line-height: 1.5; }
+
+/* ── Ceremonies ── */
+.ceremony-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.ceremony-card { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: rgba(255,255,255,.025); transition: all .15s; }
+.ceremony-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.ceremony-name { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.ceremony-meta { font-size: 11px; color: var(--slate-4); margin-bottom: 14px; }
+.c-section { margin-bottom: 12px; }
+.c-section label { font-size: 10px; font-weight: 600; letter-spacing: .08em; color: var(--slate-4); display: block; margin-bottom: 6px; text-transform: uppercase; }
+.c-section ul { list-style: none; }
+.c-section ul li { font-size: 12px; color: var(--slate-3); padding: 3px 0; line-height: 1.5; }
+.c-section ul li::before { content: '· '; color: var(--slate-4); }
+.new-tag { font-size: 10px; padding: 2px 8px; border-radius: 10px; background: var(--sf-dim); color: var(--sf-blue); margin-left: 6px; font-weight: 500; }
+
+/* ── DoR / DoD ── */
+.check-list { list-style: none; }
+.check-list li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.04); font-size: 13px; color: var(--slate-3); line-height: 1.5; align-items: flex-start; }
+.check-list li:last-child { border-bottom: none; }
+.chk { width: 16px; height: 16px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.chk-done { background: var(--jade); color: white; }
+.chk-ai   { background: var(--indigo); color: white; }
+.chk-gus  { background: var(--sf-blue); color: white; }
+.chk-ux   { background: #F472B6; color: white; }
+
+/* ── Legend ── */
+.legend { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+.legend-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--slate-3); }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+/* ── Misc ── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+.info-box { padding: 14px 18px; border-radius: 10px; margin-top: 16px; font-size: 13px; line-height: 1.7; }
+.info-box strong { font-weight: 600; }
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── Footer ── */
+.site-footer { margin-top: 80px; border-top: 1px solid var(--border); padding: 32px 40px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--slate-4); }
+.footer-logo { font-weight: 600; color: var(--sf-blue); }
+
+/* ── Memory & docs architecture ── */
+.mem-layer { border: 0.5px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+.mem-layer-hdr { display: flex; align-items: center; gap: 12px; padding: 13px 18px; cursor: pointer; user-select: none; transition: background .15s; }
+.mem-layer-hdr:hover { background: rgba(255,255,255,.03); }
+.mem-layer-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.mem-layer-info { flex: 1; min-width: 0; }
+.mem-layer-title { font-size: 13px; font-weight: 500; color: var(--slate-2); }
+.mem-layer-title code { font-family: var(--mono); font-size: 11px; color: var(--sf-blue); background: var(--sf-cloud); padding: 1px 6px; border-radius: 4px; }
+.mem-layer-sub { font-size: 11px; color: var(--slate-4); margin-top: 3px; }
+.mem-badge { font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 20px; flex-shrink: 0; white-space: nowrap; }
+.mem-layer-body { display: none; border-top: 0.5px solid var(--border); padding: 18px; background: rgba(255,255,255,.015); }
+.mem-layer-body.open { display: block; }
+.mem-tree { font-family: var(--mono); font-size: 12px; line-height: 1.95; background: rgba(0,0,0,.3); border: 0.5px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; white-space: pre; }
+.mt-dir { color: var(--sf-blue); font-weight: 500; }
+.mt-file { color: var(--slate-3); }
+.mt-cmt { color: var(--slate-4); font-size: 11px; }
+.mem-code { font-family: var(--mono); font-size: 12px; line-height: 1.85; background: rgba(0,0,0,.35); border: 0.5px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; white-space: pre; }
+.mc-h { color: var(--sf-blue); font-weight: 500; }
+.mc-c { color: var(--slate-4); }
+.mc-v { color: var(--jade); }
+.mc-w { color: var(--amber); }
+.mc-r { color: var(--coral); }
+.mem-sublabel { font-size: 10px; font-weight: 600; letter-spacing: .07em; color: var(--slate-4); text-transform: uppercase; margin-bottom: 8px; }
+.mem-list { list-style: none; }
+.mem-list li { font-size: 12px; color: var(--slate-3); padding: 4px 0; border-bottom: 0.5px solid rgba(255,255,255,.04); line-height: 1.5; }
+.mem-list li:last-child { border-bottom: none; }
+.mem-list li::before { content: '· '; color: var(--slate-4); }
+.mem-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.mem-warning { padding: 10px 14px; background: var(--coral-dim); border: 1px solid rgba(248,113,113,.2); border-radius: 8px; font-size: 12px; color: var(--coral); line-height: 1.6; margin-top: 14px; }
+.mem-tag { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
+.mem-tag-always  { background: var(--jade-dim); color: var(--jade); }
+.mem-tag-demand  { background: var(--amber-dim); color: var(--amber); }
+.mem-tag-ref     { background: rgba(255,255,255,.07); color: var(--slate-3); }
+.mem-tag-session { background: var(--indigo-dim); color: var(--indigo-light); }
+/* ── Brownfield stepper ── */
+.bf-step { display: grid; grid-template-columns: 44px 1fr; gap: 0; }
+.bf-spine { display: flex; flex-direction: column; align-items: center; }
+.bf-num { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0; border: 2px solid; }
+.bf-line { width: 2px; background: var(--border-strong); flex: 1; min-height: 16px; margin: 4px 0; }
+.bf-step:last-child .bf-line { display: none; }
+.bf-body { padding: 0 0 26px 12px; }
+.bf-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 4px; }
+.bf-title { font-size: 14px; font-weight: 600; color: var(--slate-2); margin-bottom: 8px; }
+.bf-desc { font-size: 13px; color: var(--slate-3); line-height: 1.65; margin-bottom: 12px; }
+.bf-code-label { font-size: 10px; font-weight: 600; letter-spacing: .06em; color: var(--slate-4); margin-bottom: 5px; text-transform: uppercase; }
+.bf-code { font-family: var(--mono); font-size: 11px; line-height: 1.85; background: rgba(0,0,0,.35); border: 0.5px solid var(--border); border-radius: 8px; padding: 13px 16px; overflow-x: auto; white-space: pre; }
+.bfc-h { color: var(--sf-blue); font-weight: 500; }
+.bfc-c { color: var(--slate-4); }
+.bfc-v { color: var(--jade); }
+.bfc-w { color: var(--amber); }
+.bfc-r { color: var(--coral); }
+.bf-outputs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.bf-chip { font-size: 11px; font-weight: 500; padding: 4px 11px; border-radius: var(--border-radius-md); border: 0.5px solid; }
+@media (max-width: 768px) { .mem-cols { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+  .app-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 16px 0; display: flex; flex-wrap: wrap; gap: 0; }
+  .sidebar-group { display: flex; flex-wrap: wrap; align-items: center; }
+  .sidebar-group-label { padding: 8px 12px 4px; font-size: 9px; width: 100%; }
+  .sidebar-link { padding: 6px 12px; border-left: none; border-bottom: 2px solid transparent; font-size: 12px; }
+  .sidebar-link.active { border-bottom-color: var(--sf-blue); border-left: none; background: none; }
+  .sidebar-divider { display: none; }
+  .content-area { padding: 24px 20px 60px; }
+}
+@media (max-width: 768px) {
+  .hero { padding: 40px 20px 32px; }
+  .grid-2,.grid-3,.grid-4,.phase-grid,.agree-grid,.ceremony-grid,.mcp-endpoints,.new-fields-grid { grid-template-columns: 1fr; }
+  .phase-detail.open { grid-template-columns: 1fr; }
+  .g-meta { grid-template-columns: 1fr 1fr; }
+  .compute-grid { grid-template-columns: 1fr 1fr; }
+  .maturity-table th:nth-child(n+4),.maturity-table td:nth-child(n+4) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *,.pf-dot.active::after,.hero-eyebrow::before,.pf-traveller { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav class="site-nav">
+  <div class="nav-logo">AI-Augmented Engineering <span>Blueprint</span></div>
+  <div class="gus-badge">GUS Edition</div>
+</nav>
+
+<!-- ── Hero ── -->
+<div class="section-wrapper">
+<div class="hero">
+  <div class="hero-eyebrow">Enterprise Blueprint · GUS (Grand Unified System) Edition</div>
+  <h1>Engineering in the<br><em>AI-Augmented Era</em></h1>
+  <p class="hero-sub">A Scrum-inspired operating model for teams adopting Claude Code — with a complete integration blueprint for GUS Epics, User Stories, Themes, and sprint ceremonies. Covers both greenfield and brownfield project approaches. Powered by a custom Salesforce MCP server.</p>
+  <div class="hero-pills">
+    <span class="pill pill-sf">GUS · Grand Unified System</span>
+    <span class="pill pill-ind">Claude Code</span>
+    <span class="pill pill-jade">Human-in-the-loop</span>
+    <span class="pill pill-amb">Salesforce MCP</span>
+    <span class="pill" style="background:rgba(167,139,250,.12);color:#A78BFA;border-color:rgba(167,139,250,.25);">Greenfield &amp; Brownfield</span>
+  </div>
+
+  <div class="hero-pipeline">
+    <div class="pipeline-label">End-to-end flow — GUS work item to deployed code</div>
+    <div class="pipeline-flow">
+      <div class="pf-node">
+        <div class="pf-dot gus active">📋</div>
+        <div class="pf-label">GUS Epic /<br>User Story</div>
+      </div>
+      <div class="pf-arrow"><div class="pf-traveller"></div></div>
+      <div class="pf-node">
+        <div class="pf-dot claude active" style="animation-delay:.5s">⚡</div>
+        <div class="pf-label">Claude reads<br>GUS record</div>
+      </div>
+      <div class="pf-arrow"><div class="pf-traveller" style="animation-delay:.75s"></div></div>
+      <div class="pf-node">
+        <div class="pf-dot human active" style="animation-delay:1s">👤</div>
+        <div class="pf-label">Human<br>approves plan</div>
+      </div>
+      <div class="pf-arrow"><div class="pf-traveller" style="animation-delay:1.5s"></div></div>
+      <div class="pf-node">
+        <div class="pf-dot claude active" style="animation-delay:2s">🤖</div>
+        <div class="pf-label">Auto mode<br>builds &amp; tests</div>
+      </div>
+      <div class="pf-arrow"><div class="pf-traveller" style="animation-delay:2.25s"></div></div>
+      <div class="pf-node">
+        <div class="pf-dot human active" style="animation-delay:2.5s">🔍</div>
+        <div class="pf-label">Human<br>code review</div>
+      </div>
+      <div class="pf-arrow"><div class="pf-traveller" style="animation-delay:3s"></div></div>
+      <div class="pf-node">
+        <div class="pf-dot auto active" style="animation-delay:3.5s">🚀</div>
+        <div class="pf-label">Merge &amp; GUS<br>status updated</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════
+     MAIN APP LAYOUT — sidebar + content
+══════════════════════════════════ -->
+<div class="app-layout">
+
+  <!-- ── Sidebar navigation ── -->
+  <nav class="sidebar" aria-label="Blueprint sections">
+
+    <div class="sidebar-group">
+      <span class="sidebar-group-label">Operating model</span>
+      <button class="sidebar-link active" onclick="showTab('lifecycle',this)">Lifecycle phases</button>
+      <button class="sidebar-link" onclick="showTab('roles',this)">Roles</button>
+      <button class="sidebar-link" onclick="showTab('agreements',this)">Team agreements</button>
+      <button class="sidebar-link" onclick="showTab('maturity',this)">Maturity model</button>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-group">
+      <span class="sidebar-group-label">GUS + Claude Code</span>
+      <button class="sidebar-link" onclick="showTab('gus-flow',this)">End-to-end flow</button>
+      <button class="sidebar-link" onclick="showTab('gus-ticket',this)">Work item anatomy</button>
+      <button class="sidebar-link" onclick="showTab('gus-board',this)">Sprint wall</button>
+      <button class="sidebar-link" onclick="showTab('gus-ceremonies',this)">Ceremonies</button>
+      <button class="sidebar-link" onclick="showTab('gus-dordod',this)">DoR &amp; DoD</button>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-group">
+      <span class="sidebar-group-label">Environment setup</span>
+      <button class="sidebar-link" onclick="showTab('tools',this)">Tools &amp; setup</button>
+      <button class="sidebar-link" onclick="showTab('memdocs',this)">Memory &amp; docs — guidelines</button>
+      <button class="sidebar-link" onclick="showTab('memdocsbf',this)">Memory &amp; docs — brownfield</button>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-group">
+      <span class="sidebar-group-label">Project types</span>
+      <button class="sidebar-link" onclick="showTab('pt-overview',this)">Overview</button>
+      <button class="sidebar-link" onclick="showTab('pt-greenfield',this)">Greenfield</button>
+      <button class="sidebar-link" onclick="showTab('pt-brownfield',this)">Brownfield</button>
+      <button class="sidebar-link" onclick="showTab('pt-compare',this)">Side-by-side</button>
+      <button class="sidebar-link" onclick="showTab('pt-checklist',this)">Decision checklist</button>
+    </div>
+
+  </nav>
+
+  <!-- ── Content panels ── -->
+  <div class="content-area" id="content-area">
+
+  <!-- LIFECYCLE -->
+  <div id="lifecycle" class="top-panel active">
+    <div class="phase-grid">
+      <div class="phase-card p1" onclick="togglePhase('d1')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' ')togglePhase('d1')"><div class="phase-num">PHASE 01</div><div class="phase-title">Discover &amp; scope</div><div class="phase-sub">Define the problem, set constraints, choose autonomy level</div></div>
+      <div class="phase-card p2" onclick="togglePhase('d2')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' ')togglePhase('d2')"><div class="phase-num">PHASE 02</div><div class="phase-title">Environment setup</div><div class="phase-sub">CLAUDE.md, MCP servers, hooks, permissions, skills</div></div>
+      <div class="phase-card p3" onclick="togglePhase('d3')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' ')togglePhase('d3')"><div class="phase-num">PHASE 03</div><div class="phase-title">Agent design</div><div class="phase-sub">Subagents, workflows, slash commands, memory strategy</div></div>
+      <div class="phase-card p4" onclick="togglePhase('d4')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' ')togglePhase('d4')"><div class="phase-num">PHASE 04</div><div class="phase-title">Build &amp; iterate</div><div class="phase-sub">Prompt engineering, tool-calling loops, guardrails</div></div>
+      <div class="phase-card p5" onclick="togglePhase('d5')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' ')togglePhase('d5')"><div class="phase-num">PHASE 05</div><div class="phase-title">Review &amp; test</div><div class="phase-sub">Human review gates, adversarial testing, cost audits</div></div>
+      <div class="phase-card p6" onclick="togglePhase('d6')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' ')togglePhase('d6')"><div class="phase-num">PHASE 06</div><div class="phase-title">Deploy &amp; operate</div><div class="phase-sub">OTel tracing, cost budgets, scheduled workflows</div></div>
+
+      <div id="d1" class="phase-detail">
+        <div class="phase-detail-title">Phase 1 — Discover &amp; scope <span class="close-x" onclick="event.stopPropagation();closePhase('d1')">close</span></div>
+        <div class="detail-group"><label>Inputs</label><ul><li>Business problem statement</li><li>Stakeholder success criteria</li><li>Data and system access inventory</li><li>Compliance / security constraints</li></ul></div>
+        <div class="detail-group"><label>Outputs</label><ul><li>Scoped task definition document</li><li>Autonomy level: plan / auto / human-in-loop</li><li>Approved MCP server access list</li><li>Definition of Done for agent tasks</li></ul></div>
+        <div class="detail-group"><label>Key questions</label><ul><li>What can Claude never do without human approval?</li><li>What is the blast radius of a mistake?</li><li>Is this a one-shot task or ongoing workflow?</li><li>Which systems and teams will be touched?</li></ul></div>
+        <div class="detail-group"><label>Owner</label><ul><li>AI Engineering Lead + Product Owner</li><li>Security review if external data is involved</li></ul></div>
+      </div>
+
+      <div id="d2" class="phase-detail">
+        <div class="phase-detail-title">Phase 2 — Environment setup <span class="close-x" onclick="event.stopPropagation();closePhase('d2')">close</span></div>
+        <div class="detail-group"><label>CLAUDE.md contents</label><ul><li>Project context and codebase overview</li><li>Coding standards and naming conventions</li><li>"Never commit until I approve" rules</li><li>Path-scoped rule files under .claude/rules/</li></ul></div>
+        <div class="detail-group"><label>MCP servers to connect</label><ul><li>GUS custom MCP server (Salesforce REST API)</li><li>GitHub / version control</li><li>Internal CI/CD and deployment APIs</li><li>Browser automation for E2E testing</li></ul></div>
+        <div class="detail-group"><label>Hooks to configure</label><ul><li>PreToolUse: block dangerous shell commands</li><li>PostToolUse: auto-format, log to audit trail</li><li>OnSessionStart: load GUS sprint context</li><li>OnStop: run tests before closing</li></ul></div>
+        <div class="detail-group"><label>Permission principles</label><ul><li>Least-privilege by default</li><li>No prod writes without explicit approval</li><li>Allowlist file paths Claude can touch</li><li>Safe mode for incident triage</li></ul></div>
+      </div>
+
+      <div id="d3" class="phase-detail">
+        <div class="phase-detail-title">Phase 3 — Agent design <span class="close-x" onclick="event.stopPropagation();closePhase('d3')">close</span></div>
+        <div class="detail-group"><label>Agent types</label><ul><li>Main session: planning, user interaction</li><li>Subagents: isolated research or review tasks</li><li>Parallel worktrees: concurrent User Story work</li><li>/workflows: 10–100 agents in background</li></ul></div>
+        <div class="detail-group"><label>Memory architecture</label><ul><li>Short-term: context window + CLAUDE.md</li><li>Long-term: vector store or Salesforce data via MCP</li><li>Skills: just-in-time loaded instructions</li><li>Context compaction: built-in summarization</li></ul></div>
+        <div class="detail-group"><label>Slash commands</label><ul><li>/load-gus-sprint — fetch active sprint from GUS</li><li>/pr-checklist — run before every pull request</li><li>/gus-update — push status back to GUS record</li><li>/update-docs — post-implementation docs sync</li></ul></div>
+        <div class="detail-group"><label>Orchestration patterns</label><ul><li>Planner → Executor → Reviewer pipeline</li><li>Parallel subagents with merge step</li><li>Human checkpoint between plan and execute</li><li>Fallback model chain (up to 3 backup models)</li></ul></div>
+      </div>
+
+      <div id="d4" class="phase-detail">
+        <div class="phase-detail-title">Phase 4 — Build &amp; iterate <span class="close-x" onclick="event.stopPropagation();closePhase('d4')">close</span></div>
+        <div class="detail-group"><label>Prompt engineering standards</label><ul><li>Clear, specific task framing — highest-impact skill</li><li>Positive + negative examples in CLAUDE.md</li><li>Step-by-step reasoning requested explicitly</li><li>XML tags for structured output where needed</li></ul></div>
+        <div class="detail-group"><label>Guardrails</label><ul><li>Deny list: banned shell commands (rm -rf, etc.)</li><li>Max token budget per task</li><li>Infinite loop detection via step count cap</li><li>Cost budget monitored via /cost</li></ul></div>
+        <div class="detail-group"><label>Iteration loop</label><ul><li>GUS story → Claude reads → plan presented</li><li>Human approves plan → auto mode executes</li><li>Hook validation → output review</li><li>Commit only after human sign-off</li></ul></div>
+        <div class="detail-group"><label>Quality signals</label><ul><li>Tests pass before any commit</li><li>No new lint errors introduced</li><li>Documentation updated (auto-invoked skill)</li><li>/pr-checklist completed via slash command</li></ul></div>
+      </div>
+
+      <div id="d5" class="phase-detail">
+        <div class="phase-detail-title">Phase 5 — Review &amp; test <span class="close-x" onclick="event.stopPropagation();closePhase('d5')">close</span></div>
+        <div class="detail-group"><label>Review gates</label><ul><li>Unit tests: individual tool and skill outputs</li><li>End-to-end: full task trajectory evaluated</li><li>Security subagent: prompt injection checks</li><li>Prompt auditor agent: policy drift detection</li></ul></div>
+        <div class="detail-group"><label>Adversarial testing</label><ul><li>Prompt injection via GUS record contents</li><li>Tool abuse: attempt to exceed permissions</li><li>Hallucination detection on factual claims</li><li>Cost spike tests: detect runaway loops</li></ul></div>
+        <div class="detail-group"><label>Metrics to capture</label><ul><li>Task success rate per agent type</li><li>Token usage per GUS story category</li><li>Human intervention rate</li><li>Time-to-completion vs pre-AI baseline</li></ul></div>
+        <div class="detail-group"><label>Exit criteria</label><ul><li>All tests passing in sandbox environment</li><li>Security review signed off</li><li>Cost estimate within approved budget</li><li>Runbook documented for on-call team</li></ul></div>
+      </div>
+
+      <div id="d6" class="phase-detail">
+        <div class="phase-detail-title">Phase 6 — Deploy &amp; operate <span class="close-x" onclick="event.stopPropagation();closePhase('d6')">close</span></div>
+        <div class="detail-group"><label>Observability setup</label><ul><li>CLAUDE_CODE_ENABLE_TELEMETRY=1 (OTel)</li><li>PostToolUse hook appends to audit pipeline</li><li>/status and /cost checked each session</li><li>Full trace per tool call with model attribute</li></ul></div>
+        <div class="detail-group"><label>Operational controls</label><ul><li>Monthly cost budgets per team and project</li><li>Scheduled workflows via /workflows command</li><li>Safe mode for incident triage</li><li>Fallback model chain if primary unavailable</li></ul></div>
+        <div class="detail-group"><label>Ongoing maintenance</label><ul><li>Weekly CLAUDE.md review (keep under 500 tokens)</li><li>GUS MCP server updated as fields change</li><li>Re-evaluate hooks after major releases</li><li>Prompt auditor runs monthly</li></ul></div>
+        <div class="detail-group"><label>Incident response</label><ul><li>Disable agent (not the tool) with safe mode</li><li>Review OTel trace for root cause</li><li>Add hook to prevent recurrence</li><li>Post-mortem → update CLAUDE.md and rules</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROLES -->
+  <div id="roles" class="top-panel">
+    <div class="grid-3">
+      <div class="card"><div class="role-badge rb-purple">Strategic</div><div class="role-name">AI Product Owner</div><div class="role-scrum">GUS analog: Epic Owner / Sprint PO</div><div class="role-desc">Shifts from prioritizing a backlog humans pull from to deciding what is safe to delegate and at what autonomy level — the boundary between agent-eligible and human-only work is now a product decision. Owns the Definition of Done, prioritizes the agent backlog, and writes Epics rich enough to act as machine-readable briefs Claude can work from without a human translating intent.</div></div>
+      <div class="card"><div class="role-badge rb-sf">Technical</div><div class="role-name">AI Engineering Lead</div><div class="role-scrum">Scrum analog: Scrum Master</div><div class="role-desc">Owns the agentic harness — the full stack the agents operate within: MCP servers (GUS and beyond), skills, CLAUDE.md and rule files, hooks, and subagent design. The team's leverage comes from how well this harness is configured rather than from code written directly. Designs the agent architecture and guardrails, converts recurring misexecutions into durable rules, and manages the cost-versus-quality tradeoff per story type.</div></div>
+      <div class="card"><div class="role-badge rb-rose">Experience</div><div class="role-name">AI-Augmented UX Designer</div><div class="role-scrum">Scrum analog: Designer / Three Amigos</div><div class="role-desc">Authors complete, machine-consumable experience specs — every state (empty, loading, error), interaction, and accessibility rule Claude needs, since Claude implements specs literally and no longer fills the gaps a senior dev once did. Stewards the design system as code (tokens, components) referenced from CLAUDE.md so Claude builds from approved patterns instead of inventing one-offs. Serves as the experience-quality review gate on AI-generated UI and contributes UX acceptance criteria to GUS stories.</div></div>
+      <div class="card"><div class="role-badge rb-jade">Building</div><div class="role-name">AI-Augmented Engineer</div><div class="role-scrum">Scrum analog: Developer</div><div class="role-desc">Moves from authoring code to directing and verifying it — the differentiating skill becomes precise task framing and rigorous review, not keystrokes. Picks up GUS stories, reviews Claude's plan before execution, owns the human-in-the-loop gate, commits approved code and updates GUS status, and stays fully accountable for code they did not personally type.</div></div>
+      <div class="card"><div class="role-badge rb-amber">Oversight</div><div class="role-name">AI Safety Reviewer</div><div class="role-scrum">Scrum analog: QA / Security</div><div class="role-desc">Guards a new attack surface — the agent itself — treating everything Claude reads (GUS records, files, web content) as untrusted input rather than only checking output for bugs. Runs prompt-injection tests, verifies Claude cannot exceed its permission envelope, reviews agent outputs before production, and audits MCP scopes quarterly.</div></div>
+      <div class="card"><div class="role-badge rb-coral">Platform</div><div class="role-name">Platform / DevOps</div><div class="role-scrum">Scrum analog: Infrastructure</div><div class="role-desc">Owns the agent's runtime and connective tissue — the MCP servers linking Claude to systems, credential isolation so Claude never reads a secret, and least-privilege OAuth scopes. Treats token cost and agent traces as first-class operational telemetry alongside uptime, via the OTel pipeline and per-team cost budgets.</div></div>
+      <div class="card"><div class="role-badge rb-violet">Enablement</div><div class="role-name">AI Center of Excellence</div><div class="role-scrum">Scrum analog: Chapter / Guild</div><div class="role-desc">Curates the org's reusable agentic assets — shared skills, CLAUDE.md templates, and vetted prompt patterns — so hard-won lessons compound across teams instead of being relearned story by story. Runs the monthly Prompt Retro, tracks maturity across teams, and keeps shared standards current, including GUS field conventions and the MCP server schema.</div></div>
+    </div>
+  </div>
+
+  <!-- TOOLS -->
+  <div id="tools" class="top-panel">
+    <div class="tool-layer">
+      <div class="tool-layer-title">Core layer — Claude Code</div>
+      <div class="tool-chips">
+        <div class="tool-chip"><span class="tc-name">Claude Code CLI</span><span>Terminal agent, plan / auto modes, /workflows</span></div>
+        <div class="tool-chip"><span class="tc-name">VS Code extension</span><span>IDE-integrated, inline editing</span></div>
+        <div class="tool-chip"><span class="tc-name">JetBrains plugin</span><span>IntelliJ / PyCharm / WebStorm</span></div>
+        <div class="tool-chip"><span class="tc-name">Claude Code web</span><span>Browser access for non-terminal workflows</span></div>
+      </div>
+    </div>
+    <div class="tool-layer">
+      <div class="tool-layer-title">GUS integration layer — custom MCP server</div>
+      <div class="tool-chips">
+        <div class="tool-chip sf"><span class="tc-name">GUS MCP server</span><span>Custom Salesforce REST API connector</span></div>
+        <div class="tool-chip sf"><span class="tc-name">gus_get_work_item</span><span>Fetch Epic / Story / Bug by ID (W-XXXXXX)</span></div>
+        <div class="tool-chip sf"><span class="tc-name">gus_get_sprint</span><span>Fetch active sprint + all work items for team</span></div>
+        <div class="tool-chip sf"><span class="tc-name">gus_update_status</span><span>Transition story status (In Dev → In Review)</span></div>
+        <div class="tool-chip sf"><span class="tc-name">gus_get_epic</span><span>Fetch Epic details + all child User Stories</span></div>
+        <div class="tool-chip sf"><span class="tc-name">gus_search_theme</span><span>Find all stories by Theme name</span></div>
+        <div class="tool-chip sf"><span class="tc-name">gus_add_comment</span><span>Post Claude's PR summary as Chatter comment</span></div>
+        <div class="tool-chip sf"><span class="tc-name">gus_get_backlog</span><span>Fetch team backlog for sprint planning</span></div>
+      </div>
+    </div>
+    <div class="tool-layer">
+      <div class="tool-layer-title">Memory &amp; context layer</div>
+      <div class="tool-chips">
+        <div class="tool-chip"><span class="tc-name">CLAUDE.md</span><span>Project memory — keep under 500 tokens</span></div>
+        <div class="tool-chip"><span class="tc-name">.claude/rules/</span><span>Path-scoped behavior files per module</span></div>
+        <div class="tool-chip"><span class="tc-name">.claude/agents/</span><span>Subagent definitions with own context</span></div>
+        <div class="tool-chip"><span class="tc-name">.claude/skills/</span><span>Just-in-time loaded instruction sets</span></div>
+        <div class="tool-chip"><span class="tc-name">.mcp.json</span><span>GUS MCP server config, scoped per project</span></div>
+      </div>
+    </div>
+    <div class="tool-layer">
+      <div class="tool-layer-title">Observability &amp; governance layer</div>
+      <div class="tool-chips">
+        <div class="tool-chip"><span class="tc-name">OpenTelemetry</span><span>CLAUDE_CODE_ENABLE_TELEMETRY=1</span></div>
+        <div class="tool-chip"><span class="tc-name">Audit hook</span><span>PostToolUse → append to log pipeline</span></div>
+        <div class="tool-chip"><span class="tc-name">--safe-mode</span><span>Disables all customization for triage</span></div>
+        <div class="tool-chip"><span class="tc-name">settings.json</span><span>Org-wide deny lists, model config</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AGREEMENTS -->
+  <div id="agreements" class="top-panel">
+    <div class="agree-grid">
+      <div class="agree-card"><div class="agree-title"><div class="agree-dot" style="background:var(--indigo)"></div>Task eligibility rules</div><ul class="agree-list"><li>All new features start in plan mode — human approves before auto mode</li><li>Production writes always require human approval</li><li>Security-sensitive code flagged for AI Safety Reviewer</li><li>Claude owns first draft; humans own final approval</li><li>No merging Claude-generated code without human diff review</li></ul></div>
+      <div class="agree-card"><div class="agree-title"><div class="agree-dot" style="background:var(--sf-blue)"></div>GUS record quality standards</div><ul class="agree-list"><li>User Stories must have specific, testable acceptance criteria</li><li>Claude Code Prompt Context field populated before story starts</li><li>Epic-level Claude Code Instructions set at Epic Kickoff</li><li>Themes used consistently so Claude can group related work</li><li>No secrets, credentials, or PII in GUS record fields</li></ul></div>
+      <div class="agree-card"><div class="agree-title"><div class="agree-dot" style="background:var(--jade)"></div>Human-in-the-loop gates</div><ul class="agree-list"><li>Always review Claude's plan before auto mode executes</li><li>Any tool call touching production requires explicit confirmation</li><li>If Claude expresses uncertainty → escalate, don't push through</li><li>Agent stops after 20 steps unless human extends</li><li>All Claude PRs tagged [AI-assisted] with GUS story ID</li></ul></div>
+      <div class="agree-card"><div class="agree-title"><div class="agree-dot" style="background:var(--amber)"></div>Cost &amp; efficiency agreements</div><ul class="agree-list"><li>Monthly token budget set per team — alerts at 80%</li><li>Sonnet for routine GUS stories; Opus for complex architecture only</li><li>CLAUDE.md stays under 500 tokens — trim at Sprint Retro</li><li>GUS MCP server fields scoped to minimum needed — no bulk fetches</li><li>High-effort stories batched, not run interactively</li></ul></div>
+      <div class="agree-card"><div class="agree-title"><div class="agree-dot" style="background:var(--coral)"></div>Security &amp; safety rules</div><ul class="agree-list"><li>Claude never handles Salesforce OAuth tokens or credentials directly</li><li>Prompt injection tested: GUS record bodies can contain rich text</li><li>Deny list in settings.json for dangerous shell patterns</li><li>Quarterly permission audit of GUS MCP server Connected App scopes</li><li>Incidents escalated to AI Safety Reviewer within 24 hours</li></ul></div>
+      <div class="agree-card"><div class="agree-title"><div class="agree-dot" style="background:#A78BFA"></div>Knowledge sharing rituals</div><ul class="agree-list"><li>Monthly Prompt Retro — update CLAUDE.md from GUS story patterns</li><li>Shared .claude/skills/ library — one new skill per team per quarter</li><li>New engineer onboarding includes GUS MCP + Claude Code orientation</li><li>GUS MCP server schema changes reviewed by CoE before deployment</li><li>CoE maintains internal playbook updated quarterly</li></ul></div>
+    </div>
+  </div>
+
+  <!-- MATURITY -->
+  <div id="maturity" class="top-panel">
+    <div class="grid-4" style="margin-bottom:32px;">
+      <div class="card" style="text-align:center;"><div style="font-size:28px;font-weight:700;color:var(--coral);margin-bottom:4px;">L1</div><div style="font-size:13px;font-weight:600;margin-bottom:6px;">Experimenting</div><div style="font-size:12px;color:var(--slate-4);">Individual engineers, no shared GUS setup</div></div>
+      <div class="card" style="text-align:center;"><div style="font-size:28px;font-weight:700;color:var(--amber);margin-bottom:4px;">L2</div><div style="font-size:13px;font-weight:600;margin-bottom:6px;">Practicing</div><div style="font-size:12px;color:var(--slate-4);">Team setup, GUS MCP connected, plan-mode</div></div>
+      <div class="card" style="text-align:center;"><div style="font-size:28px;font-weight:700;color:var(--indigo-light);margin-bottom:4px;">L3</div><div style="font-size:13px;font-weight:600;margin-bottom:6px;">Scaling</div><div style="font-size:12px;color:var(--slate-4);">Multi-team, full MCP toolchain, OTel live</div></div>
+      <div class="card" style="text-align:center;"><div style="font-size:28px;font-weight:700;color:var(--jade);margin-bottom:4px;">L4</div><div style="font-size:13px;font-weight:600;margin-bottom:6px;">Operating</div><div style="font-size:12px;color:var(--slate-4);">Org-wide CoE, subagents, full governance</div></div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="maturity-table">
+        <thead><tr><th>Dimension</th><th>L1 — Experimenting</th><th>L2 — Practicing</th><th>L3 — Scaling</th><th>L4 — Operating</th></tr></thead>
+        <tbody>
+          <tr><td class="mt-label">CLAUDE.md</td><td>None or ad-hoc</td><td>Basic project context</td><td>Full rules + path scoping</td><td class="mt-hi">Org template + per-Epic addenda</td></tr>
+          <tr><td class="mt-label">GUS MCP</td><td>No MCP</td><td>Read-only (fetch stories)</td><td>Read + write status updates</td><td class="mt-hi">Full CRUD + Chatter + sprint automation</td></tr>
+          <tr><td class="mt-label">Hooks</td><td>No hooks</td><td>Safety deny-list only</td><td>Pre + Post + Stop hooks</td><td class="mt-hi">Full hook pipeline + audit log</td></tr>
+          <tr><td class="mt-label">Subagents</td><td>Single session only</td><td>1–2 review subagents</td><td>Parallel worktrees</td><td class="mt-hi">/workflows, 10–100 agents</td></tr>
+          <tr><td class="mt-label">Observability</td><td>No tracing</td><td>/cost + /status checked</td><td>Full OTel pipeline</td><td class="mt-hi">Dashboards, cost alerts, traces</td></tr>
+          <tr><td class="mt-label">GUS field quality</td><td>No AI-specific fields</td><td>Prompt Context field added</td><td>All AI fields populated at DoR</td><td class="mt-hi">Automated DoR validation pre-sprint</td></tr>
+          <tr><td class="mt-label">Skills library</td><td>None</td><td>Team-specific skills</td><td>Shared library started</td><td class="mt-hi">Org-wide, 20+ skills incl. GUS patterns</td></tr>
+          <tr><td class="mt-label">CoE</td><td>No CoE</td><td>Informal champions</td><td>Formal CoE formed</td><td class="mt-hi">Quarterly retros + playbook + GUS schema governance</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <hr class="divider">
+    <div style="font-size:13px;font-weight:600;margin-bottom:14px;color:var(--slate-2)">Typical adoption timeline</div>
+    <div class="grid-4">
+      <div class="card"><div style="color:var(--coral);font-weight:600;font-size:12px;margin-bottom:6px;">Month 1–2</div><div style="font-size:12px;color:var(--slate-3)">Pilot team. GUS MCP read-only. Plan-mode only. Measure baseline velocity.</div></div>
+      <div class="card"><div style="color:var(--amber);font-weight:600;font-size:12px;margin-bottom:6px;">Month 3–4</div><div style="font-size:12px;color:var(--slate-3)">Add MCP write + hooks. Define team agreements. Add AI fields to GUS template.</div></div>
+      <div class="card"><div style="color:var(--indigo-light);font-weight:600;font-size:12px;margin-bottom:6px;">Month 5–6</div><div style="font-size:12px;color:var(--slate-3)">Roll out to 3–5 teams. CoE formed. Shared skills library started.</div></div>
+      <div class="card"><div style="color:var(--jade);font-weight:600;font-size:12px;margin-bottom:6px;">Month 7–12</div><div style="font-size:12px;color:var(--slate-3)">Org-wide. OTel live. Subagents + workflows. GUS sprint automation active.</div></div>
+    </div>
+  </div>
+  <!-- MEMORY & DOCS ARCHITECTURE -->
+  <div id="memdocs" class="top-panel">
+
+    <div class="mem-callout" style="padding:14px 18px;border-radius:var(--border-radius-md);border:1px solid rgba(99,102,241,.25);background:var(--indigo-dim);font-size:13px;color:var(--indigo-light);line-height:1.7;margin-bottom:24px;">
+      <strong style="color:var(--slate-2);">Core principle:</strong> CLAUDE.md is the <em>index</em>, not the encyclopedia. It tells Claude what exists and where — other files hold the detail. Claude loads parent-directory files at all times; subdirectory files load only when it enters that directory. Everything has a place and a load time — put things in the wrong layer and you either blow the context budget or Claude never sees them.
+    </div>
+
+    <!-- HIERARCHY LAYERS -->
+    <div style="font-size:13px;font-weight:600;color:var(--slate-2);margin-bottom:14px;">The five-layer hierarchy — click any layer to expand</div>
+
+    <div class="mem-layer" id="ml0">
+      <div class="mem-layer-hdr" onclick="toggleLayer('ml0')">
+        <div class="mem-layer-icon" style="background:rgba(255,255,255,.06);">🌍</div>
+        <div class="mem-layer-info">
+          <div class="mem-layer-title">Layer 0 · Global <code>~/.claude/CLAUDE.md</code></div>
+          <div class="mem-layer-sub">Personal defaults · applies to every project on your machine · not committed to git</div>
+        </div>
+        <div class="mem-badge" style="background:var(--jade-dim);color:var(--jade);border:1px solid rgba(16,185,129,.2);">Always loaded</div>
+      </div>
+      <div class="mem-layer-body">
+        <div class="mem-cols">
+          <div>
+            <div class="mem-sublabel">What to put here</div>
+            <ul class="mem-list">
+              <li>Personal coding style preferences</li>
+              <li>Your preferred default model</li>
+              <li>Output verbosity and response style</li>
+              <li>Personal "always/never" habits across all projects</li>
+            </ul>
+          </div>
+          <div>
+            <div class="mem-sublabel">What NOT to put here</div>
+            <ul class="mem-list">
+              <li>Team rules — those belong in the project repo</li>
+              <li>Project-specific architecture or conventions</li>
+              <li>DoR / DoD — those are team agreements, not personal</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mem-layer" id="ml1">
+      <div class="mem-layer-hdr" onclick="toggleLayer('ml1')">
+        <div class="mem-layer-icon" style="background:var(--indigo-dim);">🏢</div>
+        <div class="mem-layer-info">
+          <div class="mem-layer-title">Layer 1 · Project root <code>CLAUDE.md</code> + <code>.claude/rules/</code></div>
+          <div class="mem-layer-sub">Committed to git · shared by all engineers · the most critical layer to get right</div>
+        </div>
+        <div class="mem-badge" style="background:var(--jade-dim);color:var(--jade);border:1px solid rgba(16,185,129,.2);">Always loaded</div>
+      </div>
+      <div class="mem-layer-body">
+        <div class="mem-sublabel" style="margin-bottom:10px;">File structure</div>
+        <div class="mem-tree">
+<span class="mt-dir">/ (repo root)</span>
+  <span class="mt-file">CLAUDE.md</span>               <span class="mt-cmt"># THE INDEX — target: under 80 lines</span>
+  <span class="mt-dir">.claude/</span>
+    <span class="mt-dir">rules/</span>                  <span class="mt-cmt"># All files here are always loaded</span>
+      <span class="mt-file">code-style.md</span>         <span class="mt-cmt"># Formatting, linting, import order, naming</span>
+      <span class="mt-file">security.md</span>           <span class="mt-cmt"># No PII in logs, secrets handling, auth rules</span>
+      <span class="mt-file">testing.md</span>            <span class="mt-cmt"># Coverage thresholds, test patterns, fixtures</span>
+      <span class="mt-file">git-workflow.md</span>       <span class="mt-cmt"># Branch naming, commit format, PR conventions</span>
+      <span class="mt-file">dor-dod.md</span>            <span class="mt-cmt"># DoR + DoD checklists — Claude enforces these</span>
+      <span class="mt-file">ai-guidelines.md</span>      <span class="mt-cmt"># [AI-assisted] tag, plan-mode rules, compute</span>
+    <span class="mt-dir">skills/</span>
+      <span class="mt-file">pr-checklist.md</span>       <span class="mt-cmt"># /pr-checklist slash command definition</span>
+      <span class="mt-file">security-review.md</span>    <span class="mt-cmt"># /security-review slash command definition</span>
+      <span class="mt-file">gus-update.md</span>         <span class="mt-cmt"># /gus-update slash command definition</span>
+</div>
+        <div class="mem-warning">
+          <strong style="font-weight:600;">The 150-instruction limit is real.</strong> Claude Code's own system prompt consumes ~50 slots. You have ~100 reliable slots left across all always-loaded files combined. Root CLAUDE.md is the index only — 3-line architecture summary, build commands, and <code style="font-family:var(--mono);font-size:11px;">@</code>-imports pointing to rule files. Never embed detail here.
+        </div>
+        <div class="mem-sublabel" style="margin-top:16px;margin-bottom:8px;">Root CLAUDE.md — what it actually looks like</div>
+        <div class="mem-code"><span class="mc-h"># PaymentsPlatform — CLAUDE.md</span>
+<span class="mc-c"># This file is the INDEX. Details live in the referenced files below.</span>
+
+<span class="mc-h">## Commands</span>
+<span class="mc-v">npm run dev</span>        <span class="mc-c"># Start server (port 3000)</span>
+<span class="mc-v">npm run test</span>       <span class="mc-c"># Vitest — run BEFORE every commit</span>
+<span class="mc-v">npm run lint</span>       <span class="mc-c"># ESLint + Prettier — must pass before PR</span>
+<span class="mc-v">npm run db:reset</span>   <span class="mc-c"># Reset test DB — run before test suite</span>
+
+<span class="mc-h">## Architecture (3 lines — details in docs/architecture.md)</span>
+Node 22 / Express / PostgreSQL via Prisma / Redis for sessions
+All handlers in src/handlers/ · Shared types in src/types/
+<span class="mc-c">@docs/architecture.md   # Read this when working on system design</span>
+
+<span class="mc-h">## Always-active rules (loaded from .claude/rules/ automatically)</span>
+<span class="mc-c">@.claude/rules/code-style.md</span>
+<span class="mc-c">@.claude/rules/security.md</span>
+<span class="mc-c">@.claude/rules/testing.md</span>
+<span class="mc-c">@.claude/rules/dor-dod.md</span>
+<span class="mc-c">@.claude/rules/ai-guidelines.md</span>
+
+<span class="mc-h">## Non-negotiables</span>
+<span class="mc-w">YOU MUST run npm run test before every commit</span>
+<span class="mc-w">YOU MUST get human plan approval before executing in auto mode</span>
+<span class="mc-w">NEVER handle secrets — environment variables only</span>
+
+<span class="mc-h">## Epic work</span>
+<span class="mc-c"># Epic context is set in the GUS Claude__Instructions__c field.</span>
+<span class="mc-c"># Always read docs/epics/W-XXXXX/ before starting stories in that Epic.</span></div>
+      </div>
+    </div>
+
+    <div class="mem-layer" id="ml2">
+      <div class="mem-layer-hdr" onclick="toggleLayer('ml2')">
+        <div class="mem-layer-icon" style="background:var(--sf-cloud);">📦</div>
+        <div class="mem-layer-info">
+          <div class="mem-layer-title">Layer 2 · Module-level <code>src/payments/CLAUDE.md</code></div>
+          <div class="mem-layer-sub">Committed to git · loaded only when Claude enters that specific directory</div>
+        </div>
+        <div class="mem-badge" style="background:var(--amber-dim);color:var(--amber);border:1px solid rgba(245,158,11,.2);">On demand</div>
+      </div>
+      <div class="mem-layer-body">
+        <div class="mem-cols">
+          <div>
+            <div class="mem-sublabel">What goes here</div>
+            <ul class="mem-list">
+              <li>Module-specific patterns and conventions</li>
+              <li>Brownfield "watch out for" anti-patterns</li>
+              <li>Legacy code warnings specific to this module</li>
+              <li>Module-scoped test fixtures and patterns</li>
+            </ul>
+            <div class="mem-sublabel" style="margin-top:12px;">Why this matters</div>
+            <div style="font-size:12px;color:var(--slate-3);line-height:1.6;">A brownfield payments module's gotchas never pollute the auth context. Each module file loads only when Claude is actually working there — keeping the global context clean and within budget.</div>
+          </div>
+          <div>
+            <div class="mem-sublabel">Example: <code style="font-family:var(--mono);font-size:10px">src/payments/CLAUDE.md</code></div>
+            <div class="mem-code" style="font-size:11px;"><span class="mc-h"># Payments module</span>
+<span class="mc-c"># Loaded when working in src/payments/</span>
+
+<span class="mc-h">## Pattern to follow</span>
+All intents use factory in <span class="mc-v">factory.ts</span>
+Response: { transactionId, status, amount }
+Use <span class="mc-v">PaymentError</span> — never throw raw Error
+
+<span class="mc-h">## Watch out for</span>
+<span class="mc-r">legacy/stripe-v2.js is deprecated</span>
+<span class="mc-r">NEVER call Stripe API directly</span>
+Always go through StripeAdapter
+Webhooks must be idempotent</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mem-layer" id="ml3">
+      <div class="mem-layer-hdr" onclick="toggleLayer('ml3')">
+        <div class="mem-layer-icon" style="background:rgba(167,139,250,.12);">📋</div>
+        <div class="mem-layer-info">
+          <div class="mem-layer-title">Layer 3 · Epic folder <code>docs/epics/W-9876543/</code></div>
+          <div class="mem-layer-sub">Committed to git · NOT auto-loaded · cited in GUS Claude Code Instructions field</div>
+        </div>
+        <div class="mem-badge" style="background:rgba(255,255,255,.06);color:var(--slate-3);border:1px solid var(--border);">Referenced only</div>
+      </div>
+      <div class="mem-layer-body">
+        <div class="mem-tree">
+<span class="mt-dir">docs/epics/</span>
+  <span class="mt-dir">W-9876543-auth/</span>
+    <span class="mt-file">epic-brief.md</span>     <span class="mt-cmt"># Goal, OKR links, stakeholders, out-of-scope</span>
+    <span class="mt-file">architecture.md</span>   <span class="mt-cmt"># ADRs specific to this Epic — decisions made</span>
+    <span class="mt-file">constraints.md</span>    <span class="mt-cmt"># What Claude must/must not do in this Epic</span>
+    <span class="mt-file">research.md</span>       <span class="mt-cmt"># Brownfield subagent discovery output (RPI step 1)</span>
+  <span class="mt-dir">W-9876544-payments/</span>
+    <span class="mt-file">epic-brief.md</span>
+    <span class="mt-file">spec.md</span>           <span class="mt-cmt"># Full product spec written before sprint starts</span>
+    <span class="mt-file">architecture.md</span>
+</div>
+        <div style="margin-top:12px;font-size:12px;color:var(--slate-3);line-height:1.65;">These files are <strong style="color:var(--slate-2);font-weight:500;">never referenced in root CLAUDE.md</strong> — they would bloat the always-loaded context. Instead, set the GUS <code style="font-family:var(--mono);font-size:11px;">Claude__Instructions__c</code> field on the Epic: <em>"Before starting any story, read docs/epics/W-9876543/architecture.md and constraints.md."</em> Claude fetches them once at the start of the first story session for that Epic.</div>
+      </div>
+    </div>
+
+    <div class="mem-layer" id="ml4">
+      <div class="mem-layer-hdr" onclick="toggleLayer('ml4')">
+        <div class="mem-layer-icon" style="background:rgba(255,255,255,.04);">📄</div>
+        <div class="mem-layer-info">
+          <div class="mem-layer-title">Layer 4 · Story-level <code>SPEC.md</code> (per session)</div>
+          <div class="mem-layer-sub">Written by Claude at session start · human-approved · deleted after merge</div>
+        </div>
+        <div class="mem-badge" style="background:rgba(255,255,255,.06);color:var(--slate-3);border:1px solid var(--border);">Per session</div>
+      </div>
+      <div class="mem-layer-body">
+        <div class="mem-cols">
+          <div>
+            <div class="mem-sublabel">The workflow</div>
+            <ul class="mem-list">
+              <li>Claude reads GUS story + Epic docs, then writes SPEC.md</li>
+              <li>Engineer reviews and approves SPEC.md — this is the plan gate</li>
+              <li>Claude starts a fresh session to implement from the spec</li>
+              <li>Fresh context means no exploration noise, just implementation</li>
+              <li>SPEC.md archived or deleted after the PR merges</li>
+            </ul>
+          </div>
+          <div>
+            <div class="mem-sublabel">What a good SPEC.md contains</div>
+            <ul class="mem-list">
+              <li>What is being built (from GUS ACs verbatim)</li>
+              <li>Exact files that will be created or modified</li>
+              <li>Interfaces and function signatures to be implemented</li>
+              <li>What is explicitly out of scope</li>
+              <li>End-to-end verification step (how to prove it works)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mem-warning" style="margin-top:12px;">
+          Anthropic's internal data: unguided Claude attempts succeed ~33% of the time. A reviewed SPEC.md brings each decision point close to 100% — because you made the call before execution began.
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- WHAT GOES WHERE TABLE -->
+    <div style="font-size:13px;font-weight:600;color:var(--slate-2);margin-bottom:14px;">What goes where — quick reference</div>
+    <div style="overflow-x:auto;">
+      <table class="maturity-table" style="font-size:12px;">
+        <thead>
+          <tr>
+            <th>Content type</th>
+            <th>File location</th>
+            <th>Load timing</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--slate-2)">Build commands</td><td>Root <code style="font-family:var(--mono);font-size:11px">CLAUDE.md</code></td><td><span class="mem-tag mem-tag-always">Always</span></td><td style="color:var(--slate-3)">Needed every session to verify work</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--slate-2)">3-line architecture summary</td><td>Root <code style="font-family:var(--mono);font-size:11px">CLAUDE.md</code></td><td><span class="mem-tag mem-tag-always">Always</span></td><td style="color:var(--slate-3)">Orienting context — keep brutally short</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--slate-2)">DoR checklist</td><td><code style="font-family:var(--mono);font-size:11px">.claude/rules/dor-dod.md</code></td><td><span class="mem-tag mem-tag-always">Always</span></td><td style="color:var(--slate-3)">Claude validates before starting every story</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--slate-2)">DoD checklist</td><td><code style="font-family:var(--mono);font-size:11px">.claude/rules/dor-dod.md</code></td><td><span class="mem-tag mem-tag-always">Always</span></td><td style="color:var(--slate-3)">Claude runs before raising every PR</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--slate-2)">Coding standards</td><td><code style="font-family:var(--mono);font-size:11px">.claude/rules/code-style.md</code></td><td><span class="mem-tag mem-tag-always">Always</span></td><td style="color:var(--slate-3)">Applies to every file in every session</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--slate-2)">Security rules</td><td><code style="font-family:var(--mono);font-size:11px">.claude/rules/security.md</code></td><td><span class="mem-tag mem-tag-always">Always</span></td><td style="color:var(--slate-3)">Non-negotiable — must always be in scope</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--slate-2)">Testing standards &amp; coverage</td><td><code style="font-family:var(--mono);font-size:11px">.claude/rules/testing.md</code></td><td><span class="mem-tag mem-tag-always">Always</span></td><td style="color:var(--slate-3)">Every PR must meet coverage — always in scope</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--slate-2)">AI team agreements</td><td><code style="font-family:var(--mono);font-size:11px">.claude/rules/ai-guidelines.md</code></td><td><span class="mem-tag mem-tag-always">Always</span></td><td style="color:var(--slate-3)">[AI-assisted] tag, plan-mode rules, compute budget</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--slate-2)">Full architecture docs</td><td><code style="font-family:var(--mono);font-size:11px">docs/architecture.md</code></td><td><span class="mem-tag mem-tag-demand">On demand</span></td><td style="color:var(--slate-3)">@-imported from CLAUDE.md — too long to always embed</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--slate-2)">Module patterns + gotchas</td><td><code style="font-family:var(--mono);font-size:11px">src/module/CLAUDE.md</code></td><td><span class="mem-tag mem-tag-demand">On demand</span></td><td style="color:var(--slate-3)">Auto-loads when Claude enters that directory only</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--slate-2)">Product spec / PRD</td><td><code style="font-family:var(--mono);font-size:11px">docs/epics/W-XXXX/spec.md</code></td><td><span class="mem-tag mem-tag-ref">Referenced</span></td><td style="color:var(--slate-3)">Cited in GUS Epic Claude Code Instructions field</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--slate-2)">Epic architecture decisions</td><td><code style="font-family:var(--mono);font-size:11px">docs/epics/W-XXXX/architecture.md</code></td><td><span class="mem-tag mem-tag-ref">Referenced</span></td><td style="color:var(--slate-3)">Read by Claude at start of first Epic story</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--slate-2)">Brownfield research doc</td><td><code style="font-family:var(--mono);font-size:11px">docs/epics/W-XXXX/research.md</code></td><td><span class="mem-tag mem-tag-ref">Referenced</span></td><td style="color:var(--slate-3)">Subagent output — used in RPI Plan session</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--slate-2)">Story implementation spec</td><td><code style="font-family:var(--mono);font-size:11px">SPEC.md</code> (root)</td><td><span class="mem-tag mem-tag-session">Per session</span></td><td style="color:var(--slate-3)">Claude writes it, human approves, then Claude builds from it</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--slate-2)">Personal preferences</td><td><code style="font-family:var(--mono);font-size:11px">~/.claude/CLAUDE.md</code></td><td><span class="mem-tag mem-tag-always">Always</span></td><td style="color:var(--slate-3)">Personal — not committed to git</td></tr>
+          <tr style="background:var(--coral-dim);"><td style="font-family:var(--mono);font-size:11px;color:var(--coral)">Secrets / credentials</td><td style="color:var(--coral);font-weight:500;">Nowhere in any .md file</td><td>—</td><td style="color:var(--slate-3)">Environment variables only — never in Claude context</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <!-- DoR / DoD PLACEMENT -->
+    <div style="font-size:13px;font-weight:600;color:var(--slate-2);margin-bottom:8px;">DoR &amp; DoD — exact file content</div>
+    <div style="font-size:13px;color:var(--slate-3);margin-bottom:16px;line-height:1.7;">These live in <code style="font-family:var(--mono);font-size:12px">.claude/rules/dor-dod.md</code> — always loaded, making them enforceable rules rather than advisory reminders. Note the <code style="font-family:var(--mono);font-size:12px">YOU MUST</code> prefix: research shows this phrasing significantly improves Claude compliance vs softer language.</div>
+    <div class="grid-2">
+      <div>
+        <div class="mem-code" style="font-size:11px;"><span class="mc-h"># Definition of Ready (DoR)</span>
+<span class="mc-c"># Run BEFORE starting any GUS story.</span>
+<span class="mc-c"># If any item is missing: STOP and tell the engineer.</span>
+
+<span class="mc-w">YOU MUST verify these before implementing:</span>
+- GUS story has specific, testable acceptance criteria
+- Story is linked to its parent Epic in GUS
+- Claude__Prompt_Context__c field is populated
+- AI_Eligible__c is set (Yes / With Review)
+- Compute_Budget__c is assigned
+- No credentials or PII appear in the GUS record
+- Security flag: if set, AI Safety Reviewer is assigned
+
+<span class="mc-w">If DoR fails: list exactly which fields are missing.</span>
+<span class="mc-w">Do not begin implementation until all items pass.</span></div>
+      </div>
+      <div>
+        <div class="mem-code" style="font-size:11px;"><span class="mc-h"># Definition of Done (DoD)</span>
+<span class="mc-c"># Run /pr-checklist to execute before any PR.</span>
+
+<span class="mc-w">YOU MUST verify ALL before raising a PR:</span>
+- All GUS acceptance criteria met — check each one
+- npm run test passes with no failures
+- npm run lint passes with no errors
+- No new TypeScript errors
+- Docs or OpenAPI spec updated if endpoints changed
+- PR title: "[AI-assisted] W-XXXXXX Short description"
+- Commit message references GUS W-ID
+- gus_update_status called → "In Review"
+- gus_add_comment called → PR summary posted
+
+<span class="mc-c"># Security DoD (only when Security flag = true)</span>
+<span class="mc-w">ADDITIONALLY for security-flagged stories:</span>
+- /security-review run and passed
+- No secrets in any committed file
+- Input validation on all user-facing fields
+- AI Safety Reviewer added as PR reviewer</div>
+      </div>
+    </div>
+
+  </div><!-- /memdocs -->
+
+  <!-- MEMORY & DOCS — BROWNFIELD SETUP PROCESS -->
+  <div id="memdocsbf" class="top-panel">
+
+    <div style="padding:14px 18px;border-radius:var(--border-radius-md);border:1px solid rgba(245,158,11,.25);background:var(--amber-dim);font-size:13px;color:var(--amber);line-height:1.7;margin-bottom:24px;">
+      <strong style="color:var(--slate-2);">Core idea:</strong> You don't design the memory architecture manually — that's exactly how you end up with an encyclopedia. Instead, run a structured discovery process where Claude does the archaeology and <em>writes the files itself</em>. Your job is to review, trim, and add what only humans know.
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="bf-step">
+      <div class="bf-spine">
+        <div class="bf-num" style="background:var(--sf-cloud);color:var(--sf-blue);border-color:rgba(0,161,224,.3);">1</div>
+        <div class="bf-line"></div>
+      </div>
+      <div class="bf-body">
+        <div class="bf-eyebrow" style="color:var(--sf-blue);">Day 1 · 15 min</div>
+        <div class="bf-title">Run /init — let Claude read the codebase first</div>
+        <div class="bf-desc">Don't write a single line of CLAUDE.md yourself yet. Run <code style="font-family:var(--mono);font-size:11px">/init</code> and let Claude generate a first draft from the actual files — it reads your package.json, directory structure, test setup, and existing docs. This surfaces 70% of what you need with zero effort.</div>
+        <div class="bf-code-label">Command</div>
+        <div class="bf-code"><span class="bfc-v">claude</span>
+<span class="bfc-c"># In your terminal, inside the repo root:</span>
+/init</div>
+        <div style="padding:10px 14px;border-radius:var(--border-radius-md);background:var(--amber-dim);border:1px solid rgba(245,158,11,.2);font-size:12px;color:var(--amber);line-height:1.6;margin-top:10px;">
+          <strong style="font-weight:600;">/init output is a starting point, not a finished product.</strong> It produces a flat CLAUDE.md with everything in one file. Your next job is to split and trim it. Delete anything Claude could infer from the code itself — what remains is what actually needs to be stated.
+        </div>
+        <div class="bf-outputs">
+          <div class="bf-chip" style="background:var(--jade-dim);color:var(--jade);border-color:rgba(16,185,129,.25);">Draft CLAUDE.md generated</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="bf-step">
+      <div class="bf-spine">
+        <div class="bf-num" style="background:var(--amber-dim);color:var(--amber);border-color:rgba(245,158,11,.3);">2</div>
+        <div class="bf-line"></div>
+      </div>
+      <div class="bf-body">
+        <div class="bf-eyebrow" style="color:var(--amber);">Day 1–2 · 2–4 hrs</div>
+        <div class="bf-title">Run discovery subagents — one per major module</div>
+        <div class="bf-desc">/init covers the surface. Now send subagents into each major module to extract deeper patterns — the ones not obvious from directory structure. Each subagent runs in its own context window and writes a research doc. Never do this in your main session or you'll burn the context budget before writing a line of code.</div>
+        <div class="bf-code-label">Subagent prompt — run once per major module (separate sessions)</div>
+        <div class="bf-code"><span class="bfc-h">You are a codebase archaeologist. Explore src/payments/ and answer:</span>
+
+<span class="bfc-h">1. PATTERNS</span>
+   What coding patterns are used consistently?
+   What utilities and shared code exist and must always be used?
+   What does a typical handler / service / model look like?
+
+<span class="bfc-h">2. ANTI-PATTERNS</span>
+   What exists in the code that is wrong or deprecated?
+   What looks valid but would break things here?
+   What should Claude NEVER do in this module?
+
+<span class="bfc-h">3. DEPENDENCIES &amp; CONSTRAINTS</span>
+   What external services does this module call?
+   What assumptions does it make about the environment?
+   What test setup does it require?
+
+<span class="bfc-h">4. TRIBAL KNOWLEDGE GAPS</span>
+   What looks confusing that a human would need to explain?
+   What cannot be inferred from the code alone?
+
+<span class="bfc-c">Write findings to docs/discovery/payments-research.md</span>
+<span class="bfc-c">Be specific — quote actual file paths and function names.</span>
+<span class="bfc-c">Do NOT write any production code. Read only.</span></div>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="card" style="padding:14px;">
+            <div style="font-size:11px;font-weight:600;color:var(--slate-4);margin-bottom:8px;letter-spacing:.05em;">RUN A SUBAGENT FOR EACH</div>
+            <ul class="card-list">
+              <li>Each major src/ module (payments, auth, api…)</li>
+              <li>The test suite setup and patterns</li>
+              <li>CI/CD and deployment configuration</li>
+              <li>Shared utilities / lib / common directories</li>
+              <li>Database schema and migration patterns</li>
+            </ul>
+          </div>
+          <div class="card" style="padding:14px;">
+            <div style="font-size:11px;font-weight:600;color:var(--slate-4);margin-bottom:8px;letter-spacing:.05em;">WHAT EACH SUBAGENT PRODUCES</div>
+            <ul class="card-list">
+              <li><code style="font-family:var(--mono);font-size:10px">docs/discovery/payments-research.md</code></li>
+              <li><code style="font-family:var(--mono);font-size:10px">docs/discovery/auth-research.md</code></li>
+              <li><code style="font-family:var(--mono);font-size:10px">docs/discovery/testing-research.md</code></li>
+              <li><code style="font-family:var(--mono);font-size:10px">docs/discovery/infra-research.md</code></li>
+              <li><code style="font-family:var(--mono);font-size:10px">docs/discovery/shared-utils-research.md</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="bf-step">
+      <div class="bf-spine">
+        <div class="bf-num" style="background:rgba(255,255,255,.04);color:var(--slate-3);border-color:var(--border-strong);">3</div>
+        <div class="bf-line"></div>
+      </div>
+      <div class="bf-body">
+        <div class="bf-eyebrow" style="color:var(--slate-4);">Day 2 · 1–2 hrs</div>
+        <div class="bf-title">Team knowledge dump — what Claude cannot read</div>
+        <div class="bf-desc">Claude can read every file in your repo and still miss what only humans know. Run a 30–60 min session with engineers who know the codebase best. Use the research docs from Step 2 as the agenda — they correct what Claude got wrong and add what it couldn't discover.</div>
+        <div class="bf-code-label">Questions to ask — use research docs as the agenda</div>
+        <div class="bf-code"><span class="bfc-w">· What did Claude get wrong or misunderstand?</span>
+<span class="bfc-w">· What past mistakes have burned us that aren't visible in the code?</span>
+<span class="bfc-w">· What architectural decisions look odd but have important reasons?</span>
+<span class="bfc-w">· What will silently break if Claude touches X without knowing Y first?</span>
+<span class="bfc-w">· What shortcuts exist that Claude might incorrectly copy?</span>
+<span class="bfc-w">· What is on the "never do" list that has bitten us before?</span>
+<span class="bfc-w">· Where is the test setup fragile or non-obvious?</span></div>
+        <div style="padding:10px 14px;border-radius:var(--border-radius-md);background:rgba(255,255,255,.04);border:0.5px solid var(--border);font-size:12px;color:var(--slate-3);line-height:1.65;margin-top:10px;">
+          This is the highest-value hour in the entire brownfield setup. Tribal knowledge that took years to accumulate gets captured in 60 minutes. Claude can find patterns in code — it cannot find institutional memory. Only humans can provide that.
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="bf-step">
+      <div class="bf-spine">
+        <div class="bf-num" style="background:var(--indigo-dim);color:var(--indigo-light);border-color:rgba(99,102,241,.3);">4</div>
+        <div class="bf-line"></div>
+      </div>
+      <div class="bf-body">
+        <div class="bf-eyebrow" style="color:var(--indigo-light);">Day 2–3 · 2–3 hrs</div>
+        <div class="bf-title">Ask Claude to build the file structure from its research</div>
+        <div class="bf-desc">Now give Claude the research docs plus the team notes and ask it to create the full memory architecture. Critically: you tell Claude <em>what files to create and the size limit for each</em> — Claude does the writing. This prevents the encyclopedia problem because you enforce the split before Claude writes a single line.</div>
+        <div class="bf-code-label">Prompt — run in a fresh main session (not a subagent)</div>
+        <div class="bf-code"><span class="bfc-h">Read all files in docs/discovery/ and the team notes below.</span>
+<span class="bfc-h">Then create the following files. Respect the size limits strictly.</span>
+
+<span class="bfc-c">--- TEAM NOTES ---</span>
+<span class="bfc-c">[paste your knowledge dump session notes here]</span>
+<span class="bfc-c">--- END NOTES ---</span>
+
+<span class="bfc-v">CLAUDE.md</span> (root) — INDEX ONLY. Max 80 lines.
+  Must contain: build commands, 3-line arch summary,
+  @-imports to rules files, 3 non-negotiable rules.
+  Must NOT contain: detailed patterns, module gotchas, full architecture.
+
+<span class="bfc-v">.claude/rules/code-style.md</span>  — formatting, naming, imports. Max 40 lines.
+<span class="bfc-v">.claude/rules/security.md</span>    — secrets, PII, auth rules. Max 30 lines.
+<span class="bfc-v">.claude/rules/testing.md</span>     — coverage, patterns, fixtures. Max 40 lines.
+<span class="bfc-v">.claude/rules/git-workflow.md</span> — branches, commits, PR format. Max 25 lines.
+<span class="bfc-v">.claude/rules/dor-dod.md</span>     — DoR and DoD (YOU MUST prefix). Max 50 lines.
+<span class="bfc-v">.claude/rules/ai-guidelines.md</span>— [AI-assisted] tag, plan-mode. Max 25 lines.
+
+<span class="bfc-v">src/payments/CLAUDE.md</span>  — payments module only. Max 40 lines.
+<span class="bfc-v">src/auth/CLAUDE.md</span>      — auth module only. Max 40 lines.
+<span class="bfc-v">src/api/CLAUDE.md</span>       — API conventions only. Max 40 lines.
+
+<span class="bfc-w">IMPORTANT: If a fact belongs in a module file, it must NOT also</span>
+<span class="bfc-w">appear in root CLAUDE.md. No duplication across files whatsoever.</span>
+<span class="bfc-w">When unsure where something belongs: use the most specific file.</span></div>
+        <div class="bf-outputs">
+          <div class="bf-chip" style="background:var(--jade-dim);color:var(--jade);border-color:rgba(16,185,129,.25);">Root CLAUDE.md (index only)</div>
+          <div class="bf-chip" style="background:var(--sf-dim);color:var(--sf-blue);border-color:rgba(0,161,224,.25);">6 rules files in .claude/rules/</div>
+          <div class="bf-chip" style="background:var(--amber-dim);color:var(--amber);border-color:rgba(245,158,11,.25);">Per-module CLAUDE.md files</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="bf-step">
+      <div class="bf-spine">
+        <div class="bf-num" style="background:var(--coral-dim);color:var(--coral);border-color:rgba(248,113,113,.3);">5</div>
+        <div class="bf-line"></div>
+      </div>
+      <div class="bf-body">
+        <div class="bf-eyebrow" style="color:var(--coral);">Day 3 · 1–2 hrs</div>
+        <div class="bf-title">Human review — the most important step</div>
+        <div class="bf-desc">Claude wrote it; engineers must read every file. This is not optional. Claude makes confident mistakes — it may identify a pattern in one file and generalize it as a universal rule. Engineers correct the facts, remove duplication, and add tribal knowledge that wasn't captured.</div>
+        <div class="bf-code-label">Review checklist — apply to every file Claude produced</div>
+        <div class="bf-code"><span class="bfc-w">□ Is every rule actually true? Check against the actual code.</span>
+<span class="bfc-w">□ Is anything here something Claude could infer from the code itself?</span>
+<span class="bfc-w">  → If yes: delete it. Don't state what the code already shows.</span>
+<span class="bfc-w">□ Is anything missing that has burned us before?</span>
+<span class="bfc-w">  → If yes: add it with WHY, not just WHAT.</span>
+<span class="bfc-w">□ Is root CLAUDE.md still under 80 lines?</span>
+<span class="bfc-w">□ Does any information appear in more than one file?</span>
+<span class="bfc-w">  → If yes: keep it in the most specific file only.</span>
+<span class="bfc-w">□ Do non-negotiables use "YOU MUST" or "NEVER" phrasing?</span>
+<span class="bfc-w">□ Is CLAUDE.md still an index — no detail, only references?</span></div>
+        <div style="padding:10px 14px;border-radius:var(--border-radius-md);background:var(--coral-dim);border:1px solid rgba(248,113,113,.2);font-size:12px;color:var(--coral);line-height:1.65;margin-top:10px;">
+          <strong style="font-weight:600;">The encyclopedia trap:</strong> If you skip this step and accept Claude's output directly, CLAUDE.md will be 300 lines by morning. Every rule Claude writes feels reasonable — but many are redundant, some are wrong, and most are things the code already communicates. Ruthless pruning here saves weeks of context budget later.
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="bf-step">
+      <div class="bf-spine">
+        <div class="bf-num" style="background:var(--jade-dim);color:var(--jade);border-color:rgba(16,185,129,.3);">6</div>
+        <div class="bf-line"></div>
+      </div>
+      <div class="bf-body">
+        <div class="bf-eyebrow" style="color:var(--jade);">Day 3–4</div>
+        <div class="bf-title">Validate with a real GUS story — then refine</div>
+        <div class="bf-desc">The files look right on paper. Prove it by running a low-risk GUS story through plan mode and auditing what Claude does. Watch whether it picks the right files, applies the right patterns, and flags the known anti-patterns without being told.</div>
+        <div class="bf-code-label">Validation prompt — run a pilot story in plan mode</div>
+        <div class="bf-code"><span class="bfc-h">Implement GUS story W-9876544.</span>
+
+<span class="bfc-c"># Before writing any code, tell me:</span>
+<span class="bfc-c"># 1. Which files will you touch and why?</span>
+<span class="bfc-c"># 2. What patterns from CLAUDE.md or module rules apply here?</span>
+<span class="bfc-c"># 3. What will you NOT do, and why?</span>
+<span class="bfc-c"># 4. What are you uncertain about?</span>
+<span class="bfc-c">#</span>
+<span class="bfc-c"># Wait for my approval before writing any code.</span></div>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="card" style="padding:14px;border-color:rgba(16,185,129,.25);">
+            <div style="font-size:11px;font-weight:600;color:var(--jade);margin-bottom:8px;letter-spacing:.05em;">SIGNS THE SETUP IS WORKING</div>
+            <ul class="card-list">
+              <li>Claude names the correct files without being told</li>
+              <li>Claude references specific rules from your files by name</li>
+              <li>Claude flags "watch out for" items unprompted</li>
+              <li>The plan matches what a senior engineer would propose</li>
+            </ul>
+          </div>
+          <div class="card" style="padding:14px;border-color:rgba(248,113,113,.25);">
+            <div style="font-size:11px;font-weight:600;color:var(--coral);margin-bottom:8px;letter-spacing:.05em;">SIGNS SOMETHING NEEDS FIXING</div>
+            <ul class="card-list">
+              <li>Claude proposes touching files it shouldn't know about</li>
+              <li>Claude ignores a known pattern or anti-pattern</li>
+              <li>Claude is uncertain about something that should be clear</li>
+              <li>Claude suggests the deprecated approach</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 7 -->
+    <div class="bf-step">
+      <div class="bf-spine">
+        <div class="bf-num" style="background:rgba(255,255,255,.04);color:var(--slate-3);border-color:var(--border);">7</div>
+      </div>
+      <div class="bf-body">
+        <div class="bf-eyebrow" style="color:var(--slate-4);">Ongoing · Every sprint retro</div>
+        <div class="bf-title">Compound engineering — files grow from mistakes, not planning</div>
+        <div class="bf-desc">After initial setup, the rules files should only be updated in response to things that went wrong — never by sitting down and thinking "what should I add?" One mistake, one rule, check if an old rule can be deleted. Boris Cherny at Anthropic calls this Compound Engineering: every correction makes future Claude sessions more reliable.</div>
+        <div class="bf-code-label">The compound engineering loop — run after any Claude mistake</div>
+        <div class="bf-code"><span class="bfc-h">Claude just made this mistake: [describe what happened]</span>
+
+<span class="bfc-c"># Update the appropriate file to prevent this in future:</span>
+<span class="bfc-c"># Module-specific issue  → src/module/CLAUDE.md</span>
+<span class="bfc-c"># Team rule violation    → .claude/rules/relevant-file.md</span>
+<span class="bfc-c"># Non-negotiable         → root CLAUDE.md with YOU MUST prefix</span>
+<span class="bfc-c">#</span>
+<span class="bfc-c"># Write one rule specific enough to prevent this exact mistake.</span>
+<span class="bfc-c"># Do not generalize. Do not add more than one rule per mistake.</span>
+<span class="bfc-c"># Then check: can an existing rule be deleted that this supersedes?</span></div>
+        <div style="padding:10px 14px;border-radius:var(--border-radius-md);background:var(--jade-dim);border:1px solid rgba(16,185,129,.2);font-size:12px;color:var(--jade);line-height:1.65;margin-top:10px;">
+          By month 3, your CLAUDE.md files should read like a record of every mistake Claude ever made in your codebase — and why it will never happen again. Files grown from real experience stay relevant; files planned upfront become noise.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /memdocsbf -->
+
+  <!-- ═══════════════════════════════ GUS + CLAUDE PANELS ═══════════════════════════════ -->
+
+  <!-- FLOW -->
+  <div id="gus-flow" class="top-panel">
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--sf-blue)"></div>GUS artifact</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--indigo)"></div>Claude Code action</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--jade)"></div>Human gate</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div>Automated</div>
+    </div>
+    <div class="flow-diagram">
+      <div class="flow-row">
+        <div class="flow-lane l-gus">Discovery</div>
+        <div class="flow-stages">
+          <div class="flow-stage s-gus"><div class="fs-title">Epic created in GUS</div><div class="fs-sub">Goal, Theme tags, ACs, Story Points</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-claude"><div class="fs-title">Claude decomposes</div><div class="fs-sub">Reads Epic → drafts User Stories + ACs</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-human"><div class="fs-title">PO reviews in GUS</div><div class="fs-sub">Edits stories, sets Theme, story points</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-gus"><div class="fs-title">Stories in backlog</div><div class="fs-sub">Linked to Epic, Themes assigned</div></div>
+        </div>
+      </div>
+      <hr class="flow-hr">
+      <div class="flow-row">
+        <div class="flow-lane l-claude">Sprint plan</div>
+        <div class="flow-stages">
+          <div class="flow-stage s-claude"><div class="fs-title">Backlog grooming</div><div class="fs-sub">Claude calls gus_get_backlog, clusters by Theme</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-human"><div class="fs-title">Capacity planning</div><div class="fs-sub">Team sets compute budget vs review capacity</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-auto"><div class="fs-title">Sprint created</div><div class="fs-sub">Stories assigned to sprint via GUS MCP</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-claude"><div class="fs-title">CLAUDE.md synced</div><div class="fs-sub">Sprint goal + Theme context injected</div></div>
+        </div>
+      </div>
+      <hr class="flow-hr">
+      <div class="flow-row">
+        <div class="flow-lane l-claude">Development</div>
+        <div class="flow-stages">
+          <div class="flow-stage s-gus"><div class="fs-title">Story assigned in GUS</div><div class="fs-sub">Status: Not Started → In Dev</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-claude"><div class="fs-title">Claude reads GUS record</div><div class="fs-sub">gus_get_work_item(W-XXXXXX) + parent Epic</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-human"><div class="fs-title">Plan approved</div><div class="fs-sub">Human reviews implementation plan</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-claude"><div class="fs-title">Code implemented</div><div class="fs-sub">Auto: code → tests → lint → commit</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-auto"><div class="fs-title">Status → In Review</div><div class="fs-sub">gus_update_status(W-XXXXXX, "In Review")</div></div>
+        </div>
+      </div>
+      <hr class="flow-hr">
+      <div class="flow-row">
+        <div class="flow-lane l-human">Review</div>
+        <div class="flow-stages">
+          <div class="flow-stage s-claude"><div class="fs-title">PR raised</div><div class="fs-sub">[AI-assisted] + W-XXXXXX in PR title</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-human"><div class="fs-title">Human diff review</div><div class="fs-sub">Required — non-negotiable gate</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-claude"><div class="fs-title">AI Safety review</div><div class="fs-sub">Security subagent: injection, secrets</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-human"><div class="fs-title">Approve &amp; merge</div><div class="fs-sub">Engineer approves → merged to main</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-auto"><div class="fs-title">Story → Closed</div><div class="fs-sub">gus_update_status + Chatter comment posted</div></div>
+        </div>
+      </div>
+      <hr class="flow-hr">
+      <div class="flow-row">
+        <div class="flow-lane l-auto">Epic close</div>
+        <div class="flow-stages">
+          <div class="flow-stage s-claude"><div class="fs-title">Epic health check</div><div class="fs-sub">gus_get_epic → reads all child stories</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-auto"><div class="fs-title">Release notes</div><div class="fs-sub">Auto-generated from merged PR summaries</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-human"><div class="fs-title">PO sign-off</div><div class="fs-sub">Validates against Epic acceptance criteria</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-stage s-auto"><div class="fs-title">Epic → Closed</div><div class="fs-sub">CLAUDE.md updated with Epic learnings</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="info-box" style="background:var(--sf-cloud);border:1px solid rgba(0,161,224,.2);">
+      <strong style="color:var(--sf-blue);">GUS as source of truth:</strong> <span style="color:#7DD3FC;">Claude never creates or modifies work items autonomously. It reads GUS records to understand what to build, and only updates status fields after a human-approved action completes. All Chatter comments posted by Claude are clearly labelled as AI-generated.</span>
+    </div>
+  </div>
+
+  <!-- WORK ITEM ANATOMY -->
+  <div id="gus-ticket" class="top-panel">
+    <p style="font-size:13px;color:var(--slate-3);margin-bottom:20px;">GUS work items work best with a few new fields so Claude can work from them without a translation layer, and Epic-level instructions cascade to all child stories. Adding fields requires cross-team schema support, so where that isn't feasible a <strong style="color:var(--amber);font-weight:600;">custom Theme convention</strong> (see below) carries most of the same signal with zero schema changes.</p>
+
+    <div class="gus-item">
+      <div class="gus-item-hdr">
+        <span class="gus-icon gi-epic">E</span>
+        <span class="gus-id">W-9876543</span>
+        <span class="gus-theme-tag">Theme: AuthPlatform</span>
+        <span class="gus-type">EPIC</span>
+      </div>
+      <div class="gus-body">
+        <div class="gus-title">User authentication and session management</div>
+        <div class="g-field"><label>Goal (for Claude context)</label><div class="val">Allow users to securely register, log in, and maintain sessions. Supports email/password and OAuth 2.0 (Google, GitHub). Sessions expire after 30 days of inactivity.</div></div>
+        <div class="g-field"><label>Acceptance criteria</label><ul class="ac-list"><li>User can register with email/password — bcrypt hashed, min 12 chars</li><li>User can log in via Google OAuth 2.0 and GitHub OAuth 2.0</li><li>JWT issued on login, expires 30 days, refreshed on activity</li><li>Failed login after 5 attempts locks account for 15 minutes</li></ul></div>
+        <div class="g-field"><label>Claude Code instructions (new custom field)</label><div class="val">Use <code style="font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;">NextAuth.js</code> for OAuth. Store sessions in Redis. Never log tokens. Run <code style="font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;">/security-review</code> slash command before closing any child story. Reference Theme "AuthPlatform" for related stories.</div></div>
+        <div class="g-meta">
+          <div class="g-meta-item"><label>Priority</label><div class="v">P0 — Critical</div></div>
+          <div class="g-meta-item"><label>Theme</label><div class="v" style="color:var(--amber)">AuthPlatform</div></div>
+          <div class="g-meta-item"><label>AI Eligible</label><div class="v" style="color:var(--indigo-light)">✓ With review</div></div>
+          <div class="g-meta-item"><label>Story Points</label><div class="v">34 pts total</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gus-item">
+      <div class="gus-item-hdr">
+        <span class="gus-icon gi-story">S</span>
+        <span class="gus-id">W-9876544</span>
+        <span class="gus-theme-tag">Theme: AuthPlatform</span>
+        <span class="gus-type">USER STORY · child of W-9876543</span>
+      </div>
+      <div class="gus-body">
+        <div class="gus-title">As a user, I want to register with my email and password so I can create a secure account</div>
+        <div class="g-field"><label>Acceptance criteria (Claude's executable checklist)</label><ul class="ac-list"><li>POST /auth/register accepts email + password, returns 201 with user ID</li><li>Password hashed with bcrypt (cost factor 12) before storage</li><li>Duplicate email returns 409 with descriptive error message</li><li>Unit tests cover happy path, duplicate email, invalid password length</li><li>OpenAPI spec updated to document the new endpoint</li></ul></div>
+        <div class="g-field"><label>Claude Code prompt context (new custom field)</label><div class="val">Node.js/Express API. User model: <code style="font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;">src/models/User.ts</code>. Auth routes: <code style="font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;">src/routes/auth.ts</code>. Use existing <code style="font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;">hashPassword()</code> util. Tests use Vitest + Supertest. Inherit Epic instructions from W-9876543.</div></div>
+        <div class="g-field"><label>AI work tag</label><span class="g-ai-tag">🤖 AI-assisted — human review required</span></div>
+        <div class="g-meta">
+          <div class="g-meta-item"><label>Compute budget</label><div class="v">Medium · Sonnet</div></div>
+          <div class="g-meta-item"><label>Human review</label><div class="v" style="color:var(--jade)">Required</div></div>
+          <div class="g-meta-item"><label>Story points</label><div class="v">5 pts</div></div>
+          <div class="g-meta-item"><label>Status</label><div class="v" style="color:var(--sf-blue)">In Dev</div></div>
+          <div class="g-meta-item"><label>Epic Rank</label><div class="v" style="color:var(--indigo-light)">1 of 7</div></div>
+          <div class="g-meta-item"><label>Backlog Rank</label><div class="v" style="color:var(--indigo-light)">12</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gus-item">
+      <div class="gus-item-hdr">
+        <span class="gus-icon gi-work">T</span>
+        <span class="gus-id">W-9876544 · Task</span>
+        <span class="gus-type">TASK · child of W-9876544</span>
+      </div>
+      <div class="gus-body">
+        <div class="gus-title">Implement POST /auth/register endpoint with bcrypt hashing</div>
+        <div class="g-field"><label>Claude Code command (what the engineer types in terminal)</label>
+          <div class="code-block">
+<span class="cmd">implement W-9876544</span><br><br>
+<span class="cmt"># Claude auto-sequences:</span><br>
+<span class="cmt"># 1. gus_get_work_item("W-9876544") — fetch story + ACs</span><br>
+<span class="cmt"># 2. gus_get_work_item("W-9876543") — fetch parent Epic instructions</span><br>
+<span class="cmt"># 3. Read CLAUDE.md + Claude Code Prompt Context field</span><br>
+<span class="cmt"># 4. Present plan → wait for human approval</span><br>
+<span class="cmt"># 5. Implement endpoint, hashing, validation, tests</span><br>
+<span class="cmt"># 6. Run /pr-checklist and /security-review</span><br>
+<span class="cmt"># 7. Raise PR: "[AI-assisted] W-9876544 Register endpoint"</span><br>
+<span class="cmt"># 8. gus_update_status("W-9876544", "In Review")</span><br>
+<span class="cmt"># 9. gus_add_comment("W-9876544", "PR #847 raised — AI-assisted")</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="new-fields">
+      <div class="new-fields-title">New custom fields to add to your GUS work item template</div>
+      <div class="new-fields-grid">
+        <div>· <strong>Claude__Prompt_Context__c</strong> — codebase hints, file paths, patterns to follow</div>
+        <div>· <strong>Claude__Instructions__c</strong> — Epic-level instructions inherited by child stories</div>
+        <div>· <strong>AI_Eligible__c</strong> — picklist: Yes / With Review / Human-Only</div>
+        <div>· <strong>Compute_Budget__c</strong> — picklist: Haiku / Sonnet / Opus / Human-Only</div>
+        <div>· <strong>AI_Work_Tag__c</strong> — checkbox: tracks AI-assisted vs human-only velocity</div>
+        <div>· <strong>Human_Review_Required__c</strong> — checkbox: enforced in DoD validation hook</div>
+      </div>
+    </div>
+
+    <!-- ALTERNATIVE: custom Theme convention (no schema change) -->
+    <div class="new-fields" style="background:var(--amber-dim);border-color:rgba(245,158,11,.25);margin-top:14px;">
+      <div class="new-fields-title" style="color:var(--amber);">Alternative — encode the same signals with custom Themes (no new fields required)</div>
+      <p style="font-size:12px;color:var(--slate-3);line-height:1.65;margin-bottom:12px;">Adding fields needs cross-team schema approval. If that path is blocked, a naming convention on the existing <strong>Theme</strong> field carries most of the routing signal Claude needs. Tag each work item with one functional Theme plus one or more reserved control Themes. Claude reads Themes via <code style="font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;">gus_search_theme</code> and routes accordingly. The trade-off: free-text prompt context still has to live in the Description field rather than a dedicated one.</p>
+      <div class="new-fields-grid">
+        <div>· <strong style="color:var(--amber);">Theme: AuthPlatform</strong> — functional grouping (unchanged)</div>
+        <div>· <strong style="color:var(--amber);">ai:eligible</strong> — replaces AI_Eligible__c = Yes</div>
+        <div>· <strong style="color:var(--amber);">ai:review-required</strong> — replaces Human_Review_Required__c</div>
+        <div>· <strong style="color:var(--amber);">ai:human-only</strong> — Claude skips these entirely</div>
+        <div>· <strong style="color:var(--amber);">ai:compute-opus</strong> — compute hint (or -sonnet / -haiku)</div>
+        <div>· <strong style="color:var(--amber);">ai:security</strong> — forces the /security-review gate</div>
+      </div>
+      <div style="font-size:11px;color:var(--slate-4);line-height:1.6;margin-top:12px;">Recommendation: start with the Theme convention to prove the workflow this quarter, then migrate the high-frequency signals (AI eligibility, compute budget) to real fields once you have data to justify the schema change to the platform team.</div>
+    </div>
+
+    <!-- PRIORITY ORDER: Epic Rank & Backlog Rank, populated by Claude at breakdown -->
+    <div class="new-fields" style="background:var(--indigo-dim);border-color:rgba(99,102,241,.25);margin-top:14px;">
+      <div class="new-fields-title" style="color:var(--indigo-light);">Sequencing stories — Epic Rank &amp; Backlog Rank (existing GUS fields)</div>
+      <p style="font-size:12px;color:var(--slate-3);line-height:1.65;margin-bottom:12px;">GUS already exposes two ordering fields, so no schema change is needed for prioritization:</p>
+      <div class="new-fields-grid">
+        <div style="color:#C7D2FE;">· <strong style="color:var(--indigo-light);">Epic Rank</strong> — order of a story within its parent Epic. Defines build sequence for everything under one Epic.</div>
+        <div style="color:#C7D2FE;">· <strong style="color:var(--indigo-light);">Backlog Rank</strong> — order of a story across the whole team backlog. Drives sprint pull order.</div>
+      </div>
+      <div style="margin-top:14px;padding:12px 14px;border-radius:8px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);">
+        <div style="font-size:12px;font-weight:600;color:var(--indigo-light);margin-bottom:6px;">Claude defines the order at Epic breakdown</div>
+        <p style="font-size:12px;color:#C7D2FE;line-height:1.65;">When Claude decomposes an Epic into stories it understands the dependency graph (data model before endpoints, endpoints before UI, auth before anything that calls it). It should propose the implementation sequence and populate <strong>Epic Rank</strong> on each child story it creates, so the build order is captured in GUS rather than re-derived every sprint. The human owner reviews and adjusts; Claude then reconciles the affected stories into the team's <strong>Backlog Rank</strong>.</p>
+      </div>
+      <div style="margin-top:12px;font-family:var(--mono);font-size:11px;line-height:1.85;background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:8px;padding:13px 16px;overflow-x:auto;white-space:pre;"><span class="cmt"># A skill makes this repeatable — .claude/skills/epic-breakdown/SKILL.md</span>
+<span class="cmt"># Invoked when Claude is asked to break down an Epic:</span>
+<span class="cmd">/epic-breakdown W-9876543</span>
+<span class="cmt">#   1. gus_get_epic — read Epic goal, ACs, instructions</span>
+<span class="cmt">#   2. Draft child stories with ACs from the Epic</span>
+<span class="cmt">#   3. Build dependency graph → derive a topological order</span>
+<span class="cmt">#   4. Assign Epic Rank (1..N) following that order</span>
+<span class="cmt">#   5. Present sequence + rationale → human approves/edits</span>
+<span class="cmt">#   6. On approval: create stories, set Epic Rank, splice into</span>
+<span class="cmt">#      Backlog Rank relative to existing committed work</span></div>
+      <div style="font-size:11px;color:var(--slate-4);line-height:1.6;margin-top:12px;">Why a skill rather than a one-off prompt: the breakdown logic (read Epic → graph dependencies → rank → write back) is identical for every Epic. Capturing it as a skill means any engineer triggers the same vetted sequence, and the ranking heuristic stays in one reviewable place instead of drifting across ad-hoc prompts.</div>
+    </div>
+
+    <!-- UX acceptance criteria for UI-touching stories -->
+    <div class="new-fields" style="background:rgba(244,114,182,.1);border-color:rgba(244,114,182,.25);margin-top:14px;">
+      <div class="new-fields-title" style="color:#F472B6;">Experience acceptance criteria — for any UI-touching story</div>
+      <p style="font-size:12px;color:var(--slate-3);line-height:1.65;margin-bottom:12px;">Claude reads the AC field verbatim and treats each line as an executable test. For UI work, the UX Designer's experience spec contributes AC lines alongside the functional ones, so the things a human dev used to fill in silently become explicit tests Claude must satisfy:</p>
+      <div class="new-fields-grid">
+        <div style="color:#FBCFE8;">· <strong style="color:#F472B6;">Every state renders</strong> — empty, loading, error, and partial-data are each specified, not just the happy path</div>
+        <div style="color:#FBCFE8;">· <strong style="color:#F472B6;">Tokens, not invention</strong> — spacing, color, and type come from approved design tokens referenced in CLAUDE.md</div>
+        <div style="color:#FBCFE8;">· <strong style="color:#F472B6;">Accessibility is a test</strong> — focus order, keyboard paths, contrast, and ARIA labels stated as checkable lines</div>
+        <div style="color:#FBCFE8;">· <strong style="color:#F472B6;">Responsive breakpoints</strong> — behavior at defined widths called out so Claude doesn't guess at 320px</div>
+      </div>
+      <div style="font-size:11px;color:var(--slate-4);line-height:1.6;margin-top:12px;">These map to the new DoR item (experience spec attached) and the DoD design-review gate. Vague experience ACs produce literal, off-intent UI — the same way vague functional ACs produce vague code.</div>
+    </div>
+  </div>
+
+  <!-- SPRINT WALL / BOARD -->
+  <div id="gus-board" class="top-panel">
+    <div style="font-size:13px;color:var(--slate-3);margin-bottom:16px;">GUS virtual Sprint Wall — two new columns added: <span style="color:var(--indigo-light);font-weight:500">⚡ AI Building</span> and <span style="color:var(--jade);font-weight:500">👤 Human Review</span>. Themes shown on each card for traceability.</div>
+    <div class="board-wrap">
+      <div class="board">
+        <div>
+          <div class="board-col-hdr bh-gray">Not Started</div>
+          <div class="board-card"><div class="bc-id">W-9876548</div><div class="bc-theme">Theme: AuthPlatform</div><div class="bc-title">Password reset via email link</div><span class="bc-tag" style="background:var(--indigo-dim);color:var(--indigo-light);">AI eligible</span></div>
+          <div class="board-card"><div class="bc-id">W-9876549</div><div class="bc-theme">Theme: AuthPlatform</div><div class="bc-title">2FA with TOTP / Authenticator app</div><span class="bc-tag" style="background:rgba(255,255,255,.05);color:var(--slate-3);">Human-only</span></div>
+        </div>
+        <div>
+          <div class="board-col-hdr bh-sf">In Dev</div>
+          <div class="board-card"><div class="bc-id">W-9876546</div><div class="bc-theme">Theme: AuthPlatform</div><div class="bc-title">Google OAuth 2.0 integration</div><span class="bc-tag" style="background:var(--indigo-dim);color:var(--indigo-light);">AI eligible</span></div>
+        </div>
+        <div>
+          <div class="board-col-hdr bh-ind">⚡ AI Building</div>
+          <div class="board-card" style="border-color:rgba(99,102,241,.3)"><div class="bc-id" style="color:var(--indigo-light)">W-9876545</div><div class="bc-theme">Theme: AuthPlatform</div><div class="bc-title">JWT session management + refresh</div><span class="bc-tag" style="background:var(--indigo-dim);color:var(--indigo-light);">🤖 Claude active</span></div>
+        </div>
+        <div>
+          <div class="board-col-hdr bh-jade">👤 Human Review</div>
+          <div class="board-card" style="border-color:rgba(16,185,129,.3)"><div class="bc-id" style="color:var(--jade)">W-9876544</div><div class="bc-theme">Theme: AuthPlatform</div><div class="bc-title">Email/password registration</div><span class="bc-tag" style="background:var(--jade-dim);color:var(--jade);">PR #847 open</span></div>
+        </div>
+        <div>
+          <div class="board-col-hdr bh-amb">QA</div>
+          <div class="board-card"><div class="bc-id">W-9876543-1</div><div class="bc-theme">Theme: AuthPlatform</div><div class="bc-title">Login rate limiting (5 attempts)</div><span class="bc-tag" style="background:var(--amber-dim);color:var(--amber);">Tests running</span></div>
+        </div>
+        <div>
+          <div class="board-col-hdr bh-green">Closed</div>
+          <div class="board-card"><div class="bc-id">W-9876543-2</div><div class="bc-theme">Theme: DataModel</div><div class="bc-title">User object &amp; DB schema</div><span class="bc-tag" style="background:rgba(74,222,128,.1);color:#4ADE80;">✓ Merged</span></div>
+        </div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div style="font-size:13px;font-weight:600;margin-bottom:14px;color:var(--slate-2)">Story Points → Compute Budget mapping (for AI tasks)</div>
+    <div class="compute-grid">
+      <div class="compute-card"><div class="compute-level" style="color:var(--jade)">S · 1–3 pts</div><div class="compute-model">claude-haiku-4-5</div><div class="compute-use">Simple CRUD, boilerplate, config, docs, test updates</div></div>
+      <div class="compute-card"><div class="compute-level" style="color:var(--indigo-light)">M · 5–8 pts</div><div class="compute-model">claude-sonnet-4-6</div><div class="compute-use">Feature endpoints, integrations, moderate refactors</div></div>
+      <div class="compute-card"><div class="compute-level" style="color:var(--amber)">L · 13+ pts</div><div class="compute-model">claude-opus-4-6</div><div class="compute-use">Architecture decisions, complex multi-system changes</div></div>
+      <div class="compute-card"><div class="compute-level" style="color:var(--coral)">👤 Any pts</div><div class="compute-model">Human-only</div><div class="compute-use">Security arch, prod infra, compliance, legal, PII handling</div></div>
+    </div>
+  </div>
+
+  <!-- CEREMONIES -->
+  <div id="gus-ceremonies" class="top-panel">
+    <div style="font-size:13px;color:var(--slate-3);margin-bottom:20px;">Every GUS sprint ceremony gets an AI layer. <span class="new-tag">New</span> marks ceremonies added specifically for AI-augmented teams.</div>
+    <div class="ceremony-grid">
+      <div class="ceremony-card">
+        <div class="ceremony-name">Sprint planning</div>
+        <div class="ceremony-meta">Every 2 weeks · 60 min (was 2 hrs)</div>
+        <div class="c-section"><label>Before — Claude does</label><ul>
+          <li>Calls gus_get_backlog → clusters stories by Theme</li>
+          <li>Flags stories missing Claude Code Prompt Context</li>
+          <li>Suggests sprint based on team velocity + compute budget</li>
+          <li>Drafts sprint goal from Epic context</li>
+        </ul></div>
+        <div class="c-section"><label>During — humans do</label><ul>
+          <li>Review Theme clusters, adjust priorities</li>
+          <li>Confirm AI-eligible vs human-only per story</li>
+          <li>UX confirms an experience spec is attached for every UI-touching story before it is pulled in</li>
+          <li>Set Compute Budget field for AI tasks</li>
+          <li>Approve sprint goal committed to stakeholders</li>
+        </ul></div>
+        <div class="c-section"><label>After — automated</label><ul>
+          <li>Stories assigned to sprint in GUS via MCP</li>
+          <li>CLAUDE.md updated with sprint goal + active Themes</li>
+        </ul></div>
+      </div>
+
+      <div class="ceremony-card">
+        <div class="ceremony-name">Daily standup</div>
+        <div class="ceremony-meta">Daily · 15 min async-first</div>
+        <div class="c-section"><label>Before — Claude does</label><ul>
+          <li>Calls gus_get_sprint → pulls all In Dev stories</li>
+          <li>Flags stories stuck longer than team average</li>
+          <li>Calls gus_get_burndown → flags at-risk sprint</li>
+          <li>Posts async digest to team Chatter or Slack</li>
+        </ul></div>
+        <div class="c-section"><label>New GUS standup questions</label><ul>
+          <li>Are there AI PRs waiting on human review in GUS?</li>
+          <li>Any compute budget alerts overnight?</li>
+          <li>Did any agent hit a step-count limit on a W-ID?</li>
+        </ul></div>
+      </div>
+
+      <div class="ceremony-card">
+        <div class="ceremony-name">Sprint review</div>
+        <div class="ceremony-meta">End of sprint · 60 min</div>
+        <div class="c-section"><label>Before — Claude does</label><ul>
+          <li>Reads all Closed GUS stories via gus_get_sprint</li>
+          <li>Generates demo script from merged PRs + GUS ACs</li>
+          <li>Drafts release notes from PR summaries</li>
+          <li>Reports AI-assisted vs human story point split</li>
+        </ul></div>
+        <div class="c-section"><label>New GUS metrics tracked</label><ul>
+          <li>Stories closed: AI-assisted % by Theme</li>
+          <li>Human intervention rate per story type</li>
+          <li>Token cost per story point — Haiku vs Sonnet vs Opus</li>
+        </ul></div>
+      </div>
+
+      <div class="ceremony-card">
+        <div class="ceremony-name">Retrospective</div>
+        <div class="ceremony-meta">End of sprint · 60 min</div>
+        <div class="c-section"><label>Before — Claude does</label><ul>
+          <li>Analyzes OTel traces: where did agents struggle?</li>
+          <li>Reads GUS stories where human overrode Claude</li>
+          <li>Flags ACs that were too vague for Claude to execute</li>
+          <li>Suggests CLAUDE.md updates based on patterns</li>
+        </ul></div>
+        <div class="c-section"><label>New retro questions for GUS teams</label><ul>
+          <li>Which GUS ACs were unclear or missing context?</li>
+          <li>Did Claude Code Prompt Context field help?</li>
+          <li>Are engineers experiencing AI PR review fatigue?</li>
+        </ul></div>
+      </div>
+
+      <div class="ceremony-card">
+        <div class="ceremony-name">Epic kickoff <span class="new-tag">New</span></div>
+        <div class="ceremony-meta">Per Epic · 45 min · AI-specific</div>
+        <div class="c-section"><label>Purpose</label><ul>
+          <li>Brief Claude on the Epic before any story work begins</li>
+          <li>Define AI-eligible stories within this Epic</li>
+          <li>Fill Claude Code Instructions field on the GUS Epic</li>
+          <li>Assign Themes consistently across all child stories</li>
+        </ul></div>
+        <div class="c-section"><label>GUS-specific outputs</label><ul>
+          <li>Epic-level CLAUDE.md addendum written</li>
+          <li>Theme tags confirmed — Claude will group by these</li>
+          <li>Security flag set on stories touching PII or auth</li>
+          <li>UX Designer briefed alongside Claude — design system tokens/components confirmed for any UI work in the Epic</li>
+          <li>Compute budget approved by AI Engineering Lead</li>
+        </ul></div>
+      </div>
+
+      <div class="ceremony-card">
+        <div class="ceremony-name">Prompt retro <span class="new-tag">New</span></div>
+        <div class="ceremony-meta">Monthly · 30 min · CoE-owned</div>
+        <div class="c-section"><label>Purpose</label><ul>
+          <li>Review GUS stories where Claude needed multiple retries</li>
+          <li>Rewrite CLAUDE.md rules that caused misexecution</li>
+          <li>Promote winning prompt patterns to shared skills</li>
+          <li>Update GUS Claude Code Prompt Context field templates</li>
+        </ul></div>
+        <div class="c-section"><label>Owned by</label><ul>
+          <li>AI Engineering Lead + CoE representative</li>
+          <li>Outputs shared across all teams via CoE playbook</li>
+          <li>GUS MCP schema updates reviewed and approved here</li>
+        </ul></div>
+      </div>
+
+      <div class="ceremony-card">
+        <div class="ceremony-name">Design review <span class="new-tag" style="background:rgba(244,114,182,.14);color:#F472B6;">New</span></div>
+        <div class="ceremony-meta">Per UI story · async-first · UX-owned</div>
+        <div class="c-section"><label>Purpose</label><ul>
+          <li>Experience-quality gate on AI-generated UI before it merges</li>
+          <li>UX Designer checks built UI against the spec, not just the screenshot</li>
+          <li>Verify every state renders — empty, loading, error, partial</li>
+          <li>Confirm approved tokens/components were used, not invented one-offs</li>
+        </ul></div>
+        <div class="c-section"><label>GUS-specific outputs</label><ul>
+          <li>Design review logged as Chatter comment on the W-ID</li>
+          <li>Accessibility checks (focus order, contrast, labels) signed off</li>
+          <li>Spec gaps Claude surfaced fed back into the experience spec</li>
+          <li>Blocks DoD until passed — see Definition of Done</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DoR / DoD -->
+  <div id="gus-dordod" class="top-panel">
+    <div class="grid-2">
+      <div>
+        <div style="font-size:15px;font-weight:600;margin-bottom:6px;">Definition of Ready (DoR)</div>
+        <div style="font-size:12px;color:var(--slate-4);margin-bottom:14px;">A GUS story is ready for an AI-augmented engineer when:</div>
+        <ul class="check-list">
+          <li><span class="chk chk-done">✓</span>User story in standard format (As a… I want… So that…)</li>
+          <li><span class="chk chk-done">✓</span>Acceptance criteria are specific, testable, unambiguous</li>
+          <li><span class="chk chk-done">✓</span>Linked to parent Epic (W-XXXXXXX) with Epic ACs visible</li>
+          <li><span class="chk chk-done">✓</span>Theme tag assigned — used by Claude to group related work</li>
+          <li><span class="chk chk-done">✓</span>Story points set and story prioritized by PO</li>
+          <li><span class="chk chk-done">✓</span>Dependencies (Blocked By) identified in GUS</li>
+          <li><span class="chk chk-gus">G</span><span><strong style="font-weight:600;color:var(--slate-2)">Claude__Prompt_Context__c field populated</strong> — file paths, patterns, tech stack hints</span></li>
+          <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">AI_Eligible__c flag set</strong> — Yes / With Review / Human-Only</span></li>
+          <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">Compute_Budget__c assigned</strong> — maps to story point range</span></li>
+          <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">No credentials or PII</strong> in any GUS record field</span></li>
+          <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">Security flag set</strong> if story touches auth, payments, or PII</span></li>
+          <li><span class="chk chk-ux">✸</span><span><strong style="font-weight:600;color:var(--slate-2)">Experience spec attached</strong> for any UI-touching story — every state (empty, loading, error), interaction, and accessibility rule defined; design tokens/components referenced so Claude doesn't invent its own</span></li>
+        </ul>
+        <div class="info-box" style="background:var(--sf-cloud);border:1px solid rgba(0,161,224,.2);margin-top:14px;">
+          <strong style="color:var(--sf-blue);">GUS insight:</strong> <span style="color:#7DD3FC;">The quality of your GUS ACs is a direct input to Claude's output. Claude reads the ACs field verbatim via gus_get_work_item and treats each line as an executable test case. Vague ACs produce vague code.</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:15px;font-weight:600;margin-bottom:6px;">Definition of Done (DoD)</div>
+        <div style="font-size:12px;color:var(--slate-4);margin-bottom:14px;">A GUS story is done when ALL of these are true:</div>
+        <ul class="check-list">
+          <li><span class="chk chk-done">✓</span>All GUS acceptance criteria verified (Claude runs each as a test)</li>
+          <li><span class="chk chk-done">✓</span>Unit and integration tests written and passing</li>
+          <li><span class="chk chk-done">✓</span>Code reviewed by at least one human engineer</li>
+          <li><span class="chk chk-done">✓</span>No new lint errors or type errors introduced</li>
+          <li><span class="chk chk-done">✓</span>OpenAPI / documentation updated</li>
+          <li><span class="chk chk-done">✓</span>Merged to main with GUS W-ID in commit message</li>
+          <li><span class="chk chk-gus">G</span><span><strong style="font-weight:600;color:var(--slate-2)">gus_update_status → Closed</strong> called after merge (auto via CI hook)</span></li>
+          <li><span class="chk chk-gus">G</span><span><strong style="font-weight:600;color:var(--slate-2)">gus_add_comment</strong> posts PR summary as Chatter comment on story</span></li>
+          <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">/pr-checklist slash command</strong> passed before PR raised</span></li>
+          <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">AI Safety Review</strong> completed if Security flag was set in GUS</span></li>
+          <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">[AI-assisted] + W-ID tag</strong> present in PR title for traceability</span></li>
+          <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">Token cost logged</strong> to OTel pipeline for sprint cost tracking</span></li>
+          <li><span class="chk chk-ux">✸</span><span><strong style="font-weight:600;color:var(--slate-2)">Design review passed</strong> for UI-touching stories — UX Designer confirms the built UI matches the spec, all states render, and accessibility checks pass</span></li>
+        </ul>
+        <div class="info-box" style="background:var(--jade-dim);border:1px solid rgba(16,185,129,.2);margin-top:14px;">
+          <strong style="color:var(--jade);">Key insight:</strong> <span style="color:#6EE7B7;">Human code review is non-negotiable even when Claude wrote the code. Track which GUS story types consistently pass on first review — those become candidates for increased AI autonomy over time.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ PROJECT TYPES PANELS ═══════════════════════════════ -->
+
+  <!-- OVERVIEW -->
+  <div id="pt-overview" class="top-panel">
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="card" style="border-top:2px solid var(--jade);">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--jade);margin-bottom:10px;">GREENFIELD · New project</div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:10px;">Blank canvas — Claude helps design everything</div>
+        <ul class="card-list">
+          <li>Architecture is a decision, not a discovery</li>
+          <li>CLAUDE.md written from scratch — short to start, grows over time</li>
+          <li>No legacy patterns to warn Claude about</li>
+          <li>Auto mode appropriate within 2 weeks</li>
+          <li>No regression risk — nothing to break yet</li>
+          <li>Parallel worktrees viable from day one</li>
+        </ul>
+        <div style="margin-top:14px;padding:10px 12px;background:var(--jade-dim);border-radius:8px;border:1px solid rgba(16,185,129,.2);font-size:12px;color:var(--jade);">Typical setup time before first AI-assisted story: <strong style="font-weight:600">1–2 weeks</strong></div>
+      </div>
+      <div class="card" style="border-top:2px solid var(--amber);">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--amber);margin-bottom:10px;">BROWNFIELD · Existing codebase</div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:10px;">Living system — Claude must learn before it can build</div>
+        <ul class="card-list">
+          <li>Architecture already exists — Claude must fit in, not redesign</li>
+          <li>CLAUDE.md bootstrapped via <code style="font-family:var(--mono);font-size:11px">/init</code>, then heavily curated by humans</li>
+          <li>Needs a "Watch out for" section capturing legacy anti-patterns</li>
+          <li>Plan mode stays on longer until Claude proves it understands conventions</li>
+          <li>Every change carries regression risk — test coverage is non-negotiable</li>
+          <li>Use RPI workflow: Research → Plan → Implement (separate sessions)</li>
+        </ul>
+        <div style="margin-top:14px;padding:10px 12px;background:var(--amber-dim);border-radius:8px;border:1px solid rgba(245,158,11,.2);font-size:12px;color:var(--amber);">Typical setup time before first AI-assisted story: <strong style="font-weight:600">3–4 weeks</strong></div>
+      </div>
+    </div>
+
+    <div style="padding:16px 20px;border:1px solid rgba(16,185,129,.25);border-radius:12px;background:var(--jade-dim);margin-bottom:24px;">
+      <div style="font-size:13px;font-weight:600;color:var(--jade);margin-bottom:6px;">Where they converge</div>
+      <div style="font-size:13px;color:#6EE7B7;line-height:1.7;">Once setup is complete and CLAUDE.md reflects the real codebase, the day-to-day sprint cycle is <strong style="font-weight:600;color:var(--jade)">identical for both</strong>. GUS story → Claude reads ticket → plan approval → auto mode → human review → merge. The investment difference is entirely in Phases 1 and 2 of the operating model.</div>
+    </div>
+
+    <div style="font-size:13px;font-weight:600;margin-bottom:14px;color:var(--slate-2);">The hybrid case — the most common scenario</div>
+    <div style="font-size:13px;color:var(--slate-3);line-height:1.75;margin-bottom:16px;">Most real-world work is a <strong style="color:var(--slate-2);font-weight:500;">brownfield codebase receiving a greenfield-sized feature</strong> — adding a new payments module to a legacy API, building a new microservice that integrates with existing systems, or a major new surface area in a monolith. The rule: use <strong style="color:var(--slate-2);font-weight:500;">brownfield discovery discipline</strong> for the integration boundaries and <strong style="color:var(--slate-2);font-weight:500;">greenfield freedom</strong> for the new module itself.</div>
+    <div class="grid-3">
+      <div class="card">
+        <div style="font-size:11px;font-weight:600;color:var(--amber);margin-bottom:8px;">Integration boundary</div>
+        <div class="card-sub">How the new thing connects to what exists</div>
+        <ul class="card-list">
+          <li>Run brownfield discovery on boundary APIs</li>
+          <li>Scope a module rules file for the legacy interface</li>
+          <li>Regression tests covering the join points</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div style="font-size:11px;font-weight:600;color:var(--jade);margin-bottom:8px;">New module interior</div>
+        <div class="card-sub">The net-new code itself</div>
+        <ul class="card-list">
+          <li>Greenfield CLAUDE.md for the new module directory</li>
+          <li>Define clean patterns unconstrained by legacy</li>
+          <li>Auto mode appropriate for internal feature work</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div style="font-size:11px;font-weight:600;color:var(--indigo-light);margin-bottom:8px;">GUS Epic Kickoff</div>
+        <div class="card-sub">Capture the split in the Epic instructions</div>
+        <ul class="card-list">
+          <li>Set Claude Code Instructions field to name which parts are brownfield vs greenfield</li>
+          <li>AI Engineering Lead makes this call at kickoff</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- GREENFIELD -->
+  <div id="pt-greenfield" class="top-panel">
+    <div style="font-size:13px;color:var(--slate-3);margin-bottom:20px;">Follow this sequence for new projects. Claude can move faster because there are no existing constraints to learn first.</div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;">
+      <div class="card" style="border-top:2px solid var(--indigo);">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--indigo-light);margin-bottom:8px;">WEEK 1–2</div>
+        <div class="card-title">Discovery &amp; architecture</div>
+        <ul class="card-list">
+          <li>Write PRD or brief — Claude assists in plan mode</li>
+          <li>Claude proposes 2–3 architecture options in plan mode</li>
+          <li>Team selects tech stack — write decision into CLAUDE.md immediately</li>
+          <li>Create GUS Epic with Claude Code Instructions field set</li>
+          <li>Epic Kickoff ceremony with AI Engineering Lead</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--sf-blue);">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--sf-blue);margin-bottom:8px;">WEEK 2</div>
+        <div class="card-title">Environment setup</div>
+        <ul class="card-list">
+          <li>Write CLAUDE.md from scratch — short (~20 lines to start)</li>
+          <li>Connect GitHub MCP + CI/CD MCP</li>
+          <li>Configure safety hooks (deny list for dangerous commands)</li>
+          <li>Create scaffold slash commands: <code style="font-family:var(--mono);font-size:11px">/pr-checklist</code></li>
+          <li>Set up skeleton project structure</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--jade);">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--jade);margin-bottom:8px;">WEEK 3+</div>
+        <div class="card-title">Sprint delivery</div>
+        <ul class="card-list">
+          <li>First sprint: auto mode with broad scope</li>
+          <li>Claude builds modules with parallel worktrees</li>
+          <li>CLAUDE.md grows 10–20 lines per sprint retro</li>
+          <li>Add rules as patterns solidify — not before</li>
+          <li>Target: ~150 lines by v1.0</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--slate-2)">Greenfield CLAUDE.md — starter template</div>
+    <div class="code-block">
+<span class="cmt"># Project: [name] — started [date]</span><br>
+<br>
+<span class="cmd">## Commands</span><br>
+npm run dev &nbsp;&nbsp;<span class="cmt"># Start dev server</span><br>
+npm run test &nbsp;<span class="cmt"># Vitest unit + integration</span><br>
+npm run lint &nbsp;<span class="cmt"># ESLint + Prettier check</span><br>
+npm run build <span class="cmt"># Production build</span><br>
+<br>
+<span class="cmd">## Architecture decisions</span><br>
+Express REST API · Node 22 · PostgreSQL via Prisma<br>
+All handlers in src/handlers/ · Shared types in src/types/<br>
+<br>
+<span class="cmd">## Conventions (our choices — be consistent)</span><br>
+Use Zod for all request validation in every handler<br>
+Return shape always: { data, error } — never deviate<br>
+Never expose stack traces to the client<br>
+Use the logger module — never console.log<br>
+ESM modules only — no CommonJS<br>
+<br>
+<span class="cmd">## Rules</span><br>
+Never commit without running tests first<br>
+Never commit until I (human) approve the plan<br>
+PR title must include GUS W-ID and [AI-assisted] tag
+    </div>
+    <div style="margin-top:16px;padding:12px 16px;background:var(--jade-dim);border-radius:8px;border:1px solid rgba(16,185,129,.2);font-size:12px;color:var(--jade);">
+      <strong style="font-weight:600">Greenfield CLAUDE.md principle:</strong> Keep it short and forward-looking. Every line should be a decision you made, not a description of what the code does. Claude can read the code — it cannot read your intentions.
+    </div>
+  </div>
+
+  <!-- BROWNFIELD -->
+  <div id="pt-brownfield" class="top-panel">
+    <div style="font-size:13px;color:var(--slate-3);margin-bottom:20px;">Brownfield requires a mandatory discovery phase before any AI-assisted feature work begins. Skipping this is the most common cause of Claude generating code that violates existing patterns.</div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;">
+      <div class="card" style="border-top:2px solid var(--amber);">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--amber);margin-bottom:8px;">WEEK 1 — MAP</div>
+        <div class="card-title">Codebase discovery</div>
+        <ul class="card-list">
+          <li>Run <code style="font-family:var(--mono);font-size:11px">claude /init</code> — review and trim its output</li>
+          <li>Delete anything Claude could infer from the code itself</li>
+          <li>Send a subagent to explore each major module area</li>
+          <li>Subagent writes a compressed research doc per domain</li>
+          <li>Human engineers review: does Claude understand the patterns correctly?</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--coral);">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--coral);margin-bottom:8px;">WEEK 2–3 — ENCODE</div>
+        <div class="card-title">Knowledge capture</div>
+        <ul class="card-list">
+          <li>Curate CLAUDE.md: keep global file under 150 lines</li>
+          <li>Create per-module rules in <code style="font-family:var(--mono);font-size:11px">.claude/rules/</code></li>
+          <li>30-min "knowledge dump" session with codebase owners</li>
+          <li>Capture tribal knowledge: why does X work this way?</li>
+          <li>Add a "Watch out for" section — anti-patterns and gotchas</li>
+          <li>Document conflicting patterns with explicit "prefer X over Y" decisions</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--jade);">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--jade);margin-bottom:8px;">WEEK 3–4 — HARDEN</div>
+        <div class="card-title">Safety &amp; test baseline</div>
+        <ul class="card-list">
+          <li>Add PostToolUse hook: run regression suite after every commit</li>
+          <li>Hook: block writes to high-risk legacy modules without approval</li>
+          <li>File path allowlist: scope tightly to safe working directories</li>
+          <li>Run adversarial test: can Claude be tricked by legacy comments?</li>
+          <li>First AI story in plan mode only — validate Claude "gets it" before auto mode</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--slate-2)">The RPI workflow — Research, Plan, Implement</div>
+    <div style="font-size:13px;color:var(--slate-3);margin-bottom:14px;line-height:1.7;">The single most important brownfield-specific rule. Never let Claude explore the codebase and write code in the same context window. A large codebase burns context on file reads — by the time Claude has mapped the relevant files, the context is too full for quality implementation.</div>
+    <div class="grid-3">
+      <div style="border:1px solid rgba(245,158,11,.25);border-radius:10px;padding:16px;background:rgba(245,158,11,.06);">
+        <div style="font-size:12px;font-weight:600;color:var(--amber);margin-bottom:8px;">R — Research session</div>
+        <div class="code-block" style="font-size:11px;">
+<span class="cmt"># Separate subagent context:</span><br>
+<span class="cmd">Research how auth handles</span><br>
+<span class="cmd">token refresh. Find all</span><br>
+<span class="cmd">existing OAuth utilities.</span><br>
+<span class="cmd">Write a research doc.</span><br>
+<span class="cmt"># → outputs research.md</span>
+        </div>
+        <div style="font-size:11px;color:var(--slate-4);margin-top:8px;">Subagent explores, reads files, returns a compressed view. Context cleared after.</div>
+      </div>
+      <div style="border:1px solid rgba(99,102,241,.25);border-radius:10px;padding:16px;background:rgba(99,102,241,.06);">
+        <div style="font-size:12px;font-weight:600;color:var(--indigo-light);margin-bottom:8px;">P — Plan session</div>
+        <div class="code-block" style="font-size:11px;">
+<span class="cmt"># Fresh main session:</span><br>
+<span class="cmd">Read research.md and</span><br>
+<span class="cmd">W-9876544 from GUS.</span><br>
+<span class="cmd">Propose an implementation</span><br>
+<span class="cmd">plan. Wait for approval.</span><br>
+<span class="cmt"># Human approves plan</span>
+        </div>
+        <div style="font-size:11px;color:var(--slate-4);margin-top:8px;">Claude reads the research doc (not the raw files) to plan. Context is clean.</div>
+      </div>
+      <div style="border:1px solid rgba(16,185,129,.25);border-radius:10px;padding:16px;background:rgba(16,185,129,.06);">
+        <div style="font-size:12px;font-weight:600;color:var(--jade);margin-bottom:8px;">I — Implement session</div>
+        <div class="code-block" style="font-size:11px;">
+<span class="cmt"># Auto mode, approved plan:</span><br>
+<span class="cmd">Implement the approved</span><br>
+<span class="cmd">plan for W-9876544.</span><br>
+<span class="cmd">Run /pr-checklist</span><br>
+<span class="cmd">before raising the PR.</span><br>
+<span class="cmt"># → PR raised, GUS updated</span>
+        </div>
+        <div style="font-size:11px;color:var(--slate-4);margin-top:8px;">Implementation runs with a focused context — plan + CLAUDE.md, not the full repo.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;font-size:13px;font-weight:600;margin-bottom:12px;color:var(--slate-2)">Brownfield CLAUDE.md — starter template</div>
+    <div class="code-block">
+<span class="cmt"># Project: LegacyPayAPI (est. 2019) — AI setup: [date]</span><br>
+<br>
+<span class="cmd">## Commands</span><br>
+npm run start &nbsp;&nbsp;&nbsp;<span class="cmt"># NOT npm run dev</span><br>
+npm run test:unit &amp;&amp; npm run test:e2e<br>
+npm run db:test:reset <span class="cmt"># Run BEFORE tests</span><br>
+<br>
+<span class="cmd">## Architecture (discovered — do not change without ADR)</span><br>
+Express + CommonJS · Node 18 · do NOT use ESM<br>
+Two handler styles — read @docs/handler-patterns.md<br>
+Payments module: read docs/payment-arch.md FIRST<br>
+<br>
+<span class="cmd">## Watch out for (anti-patterns — these exist in the code but are wrong)</span><br>
+auth/ uses legacy sessions — NOT JWT · do not introduce JWT here<br>
+Never edit db/migrations/ without DBA approval<br>
+utils/crypto.js is deprecated — use lib/security/ instead<br>
+config/ has two config systems — always use lib/config/, not config/legacy<br>
+<br>
+<span class="cmd">## Patterns to follow (match existing code style)</span><br>
+Error handling: copy the pattern in src/errors/ApiError.js<br>
+Tests: real local DB only · Vitest + Supertest · no mocks for DB layer<br>
+<br>
+<span class="cmd">## Rules</span><br>
+Never commit without running the full test suite<br>
+Run /security-review before any PR on auth/ or payments/<br>
+Never commit until I (human) approve the plan
+    </div>
+    <div style="margin-top:14px;padding:12px 16px;background:rgba(248,113,113,.08);border-radius:8px;border:1px solid rgba(248,113,113,.2);font-size:12px;color:var(--coral);">
+      <strong style="font-weight:600">Critical brownfield risk:</strong> CLAUDE.md exceeds ~150 instructions and compliance degrades silently. Move module-specific rules to <code style="font-family:var(--mono);font-size:11px">.claude/rules/payments.md</code> and reference them with <code style="font-family:var(--mono);font-size:11px">@docs/payment-arch.md</code> links. Claude loads these just-in-time, not upfront — keeping the global context lean.
+    </div>
+  </div>
+
+  <!-- SIDE BY SIDE -->
+  <div id="pt-compare" class="top-panel">
+    <div style="display:grid;grid-template-columns:180px 1fr 1fr;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:12px;">
+
+      <!-- header row -->
+      <div style="padding:12px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-size:11px;font-weight:600;color:var(--slate-4);">Dimension</div>
+      <div style="padding:12px 16px;background:var(--jade-dim);border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-size:12px;font-weight:600;color:var(--jade);">Greenfield · New project</div>
+      <div style="padding:12px 16px;background:var(--amber-dim);border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--amber);">Brownfield · Existing codebase</div>
+
+      <!-- rows -->
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Setup time</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">1–2 weeks to first AI-assisted story</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">3–4 weeks — discovery cannot be skipped</div>
+
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Phase 1 focus</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">PRD writing, architecture decisions, tech stack selection</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">/init, subagent codebase exploration, research docs, tribal knowledge capture</div>
+
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">CLAUDE.md start</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">Written from scratch · ~20 lines · grows with project</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">Bootstrapped by /init, curated by humans · starts dense · risk of exceeding 150-instruction limit</div>
+
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Architecture</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">Claude proposes options in plan mode — human selects</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">Architecture already exists — Claude must read existing ADRs and fit in</div>
+
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Default mode</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--jade);">Auto mode within 2 weeks · broader scope per session</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--amber);">Plan mode until Claude proves it understands conventions · tighter human checkpoints</div>
+
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Agent workflow</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">Main session builds broad features · parallel worktrees from day one</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">RPI workflow: Research (subagent) → Plan (separate session) → Implement (clean session)</div>
+
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">GUS story prompt context</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">Minimal — just the feature spec and target file paths</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">Rich — include file paths, related modules, test patterns, patterns to match</div>
+
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Hooks</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">Safety deny-list · minimal guardrails initially</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">Stricter · regression suite runs on every commit · block writes to legacy modules</div>
+
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Test focus</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">Build the test baseline from zero · integration tests first priority</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">Existing regression suite must pass · drift detection between Claude output and contract tests</div>
+
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Review focus</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);color:var(--slate-3);">Does this match the spec and architecture decisions?</div>
+      <div style="padding:11px 16px;border-bottom:1px solid var(--border);color:var(--slate-3);">Does this break existing behavior? Does it match established conventions?</div>
+
+      <div style="padding:11px 16px;border-right:1px solid var(--border);font-weight:500;color:var(--slate-3);background:rgba(255,255,255,.02);">Ongoing CLAUDE.md</div>
+      <div style="padding:11px 16px;border-right:1px solid var(--border);color:var(--slate-3);">Grows from ~20 → ~150 lines over the project lifetime · rarely contradicts itself</div>
+      <div style="padding:11px 16px;color:var(--slate-3);">Starts dense · contradictions possible where legacy conflicts with ideal patterns · monthly drift review</div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div id="pt-checklist" class="top-panel">
+    <div style="font-size:13px;color:var(--slate-3);margin-bottom:20px;">For each new GUS Epic, answer these questions to determine your approach. The AI Engineering Lead completes this at the Epic Kickoff ceremony.</div>
+
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px;font-size:12px;">
+      <div style="display:flex;align-items:center;gap:7px;color:var(--slate-3);"><div style="width:10px;height:10px;border-radius:50%;background:var(--jade);flex-shrink:0;"></div>Use greenfield approach</div>
+      <div style="display:flex;align-items:center;gap:7px;color:var(--slate-3);"><div style="width:10px;height:10px;border-radius:50%;background:var(--amber);flex-shrink:0;"></div>Use brownfield approach</div>
+      <div style="display:flex;align-items:center;gap:7px;color:var(--slate-3);"><div style="width:10px;height:10px;border-radius:50%;background:var(--indigo-light);flex-shrink:0;"></div>Applies to both</div>
+    </div>
+
+    <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+      <div style="display:grid;grid-template-columns:16px 1fr;gap:14px;padding:13px 18px;border-bottom:1px solid var(--border);align-items:flex-start;"><div style="width:10px;height:10px;border-radius:50%;background:var(--amber);margin-top:3px;flex-shrink:0;"></div><div style="font-size:13px;color:var(--slate-3);line-height:1.55;"><strong style="font-weight:500;color:var(--slate-2);">Does a CLAUDE.md already exist for this repo?</strong> If no → greenfield workflow. If yes → verify it is current and covers the modules this Epic will touch before writing any stories.</div></div>
+      <div style="display:grid;grid-template-columns:16px 1fr;gap:14px;padding:13px 18px;border-bottom:1px solid var(--border);align-items:flex-start;"><div style="width:10px;height:10px;border-radius:50%;background:var(--amber);margin-top:3px;flex-shrink:0;"></div><div style="font-size:13px;color:var(--slate-3);line-height:1.55;"><strong style="font-weight:500;color:var(--slate-2);">Are there undocumented patterns Claude might get wrong?</strong> If yes → run codebase exploration subagent before writing any story. Capture findings in a research doc referenced from CLAUDE.md.</div></div>
+      <div style="display:grid;grid-template-columns:16px 1fr;gap:14px;padding:13px 18px;border-bottom:1px solid var(--border);align-items:flex-start;"><div style="width:10px;height:10px;border-radius:50%;background:var(--amber);margin-top:3px;flex-shrink:0;"></div><div style="font-size:13px;color:var(--slate-3);line-height:1.55;"><strong style="font-weight:500;color:var(--slate-2);">Does the Epic touch a legacy or high-risk module?</strong> If yes → add a module-level rules file (<code style="font-family:var(--mono);font-size:11px">.claude/rules/payments.md</code>) and a hook that blocks writes to that path without explicit human approval.</div></div>
+      <div style="display:grid;grid-template-columns:16px 1fr;gap:14px;padding:13px 18px;border-bottom:1px solid var(--border);align-items:flex-start;"><div style="width:10px;height:10px;border-radius:50%;background:var(--jade);margin-top:3px;flex-shrink:0;"></div><div style="font-size:13px;color:var(--slate-3);line-height:1.55;"><strong style="font-weight:500;color:var(--slate-2);">Is the architecture for this Epic still to be decided?</strong> If yes → start in plan mode, ask Claude to propose 2–3 options, team selects one, write the decision into CLAUDE.md before any implementation begins.</div></div>
+      <div style="display:grid;grid-template-columns:16px 1fr;gap:14px;padding:13px 18px;border-bottom:1px solid var(--border);align-items:flex-start;"><div style="width:10px;height:10px;border-radius:50%;background:var(--amber);margin-top:3px;flex-shrink:0;"></div><div style="font-size:13px;color:var(--slate-3);line-height:1.55;"><strong style="font-weight:500;color:var(--slate-2);">Does a regression test suite exist for the affected modules?</strong> If yes → add a PostToolUse hook that runs the relevant suite after every Claude commit, blocking the session if any test fails. This is non-negotiable in brownfield.</div></div>
+      <div style="display:grid;grid-template-columns:16px 1fr;gap:14px;padding:13px 18px;border-bottom:1px solid var(--border);align-items:flex-start;"><div style="width:10px;height:10px;border-radius:50%;background:var(--indigo-light);margin-top:3px;flex-shrink:0;"></div><div style="font-size:13px;color:var(--slate-3);line-height:1.55;"><strong style="font-weight:500;color:var(--slate-2);">Is this Epic security-sensitive (auth, payments, PII)?</strong> If yes → set the Security flag in GUS, assign the AI Safety Reviewer, and require <code style="font-family:var(--mono);font-size:11px">/security-review</code> slash command before any story can be closed. Applies to both project types.</div></div>
+      <div style="display:grid;grid-template-columns:16px 1fr;gap:14px;padding:13px 18px;border-bottom:1px solid var(--border);align-items:flex-start;"><div style="width:10px;height:10px;border-radius:50%;background:var(--amber);margin-top:3px;flex-shrink:0;"></div><div style="font-size:13px;color:var(--slate-3);line-height:1.55;"><strong style="font-weight:500;color:var(--slate-2);">Are there engineers with deep knowledge of this part of the codebase?</strong> In brownfield projects, tribal knowledge cannot be inferred from code. Schedule a 30-minute knowledge-dump session before the Epic kickoff. Capture it as a <code style="font-family:var(--mono);font-size:11px">.claude/rules/module.md</code> file.</div></div>
+      <div style="display:grid;grid-template-columns:16px 1fr;gap:14px;padding:13px 18px;border-bottom:1px solid var(--border);align-items:flex-start;"><div style="width:10px;height:10px;border-radius:50%;background:var(--jade);margin-top:3px;flex-shrink:0;"></div><div style="font-size:13px;color:var(--slate-3);line-height:1.55;"><strong style="font-weight:500;color:var(--slate-2);">Can Claude build the first module with minimal cross-referencing?</strong> If yes → auto mode is appropriate from the start. If not → stay in plan mode until Claude correctly handles two consecutive stories without a human correction. Then expand autonomy.</div></div>
+      <div style="display:grid;grid-template-columns:16px 1fr;gap:14px;padding:13px 18px;border-bottom:1px solid var(--border);align-items:flex-start;"><div style="width:10px;height:10px;border-radius:50%;background:var(--indigo-light);margin-top:3px;flex-shrink:0;"></div><div style="font-size:13px;color:var(--slate-3);line-height:1.55;"><strong style="font-weight:500;color:var(--slate-2);">What is the compute budget for this Epic?</strong> Brownfield exploration sessions burn tokens fast — many files read per session. Budget Opus for the discovery phase, Sonnet for regular story delivery. Greenfield can use Sonnet throughout. Set the Compute_Budget__c field on each GUS story accordingly.</div></div>
+      <div style="display:grid;grid-template-columns:16px 1fr;gap:14px;padding:13px 18px;align-items:flex-start;"><div style="width:10px;height:10px;border-radius:50%;background:var(--amber);margin-top:3px;flex-shrink:0;"></div><div style="font-size:13px;color:var(--slate-3);line-height:1.55;"><strong style="font-weight:500;color:var(--slate-2);">Are there conflicting patterns in the existing codebase?</strong> Document them explicitly in CLAUDE.md with a "prefer X over Y" decision. Without this, Claude will oscillate between the two patterns across different stories, creating an inconsistent codebase over time.</div></div>
+    </div>
+
+    <div style="margin-top:20px;padding:14px 18px;border:1px solid rgba(167,139,250,.25);border-radius:10px;background:rgba(167,139,250,.08);">
+      <div style="font-size:12px;font-weight:600;color:#A78BFA;margin-bottom:6px;">Setting Claude Code Instructions in GUS — what to write at Epic Kickoff</div>
+      <div class="code-block" style="font-size:11px;">
+<span class="cmt">— Greenfield Epic example —</span><br>
+<span class="cmd">This Epic builds the new Payments module from scratch.</span><br>
+Use TypeScript strict mode. Follow patterns in @docs/patterns.md.<br>
+No legacy constraints apply. Establish clean patterns that future Epics will follow.<br>
+Run /security-review before closing any story in this Epic.<br>
+<br>
+<span class="cmt">— Brownfield Epic example —</span><br>
+<span class="cmd">This Epic adds OAuth login to the existing auth system (legacy sessions).</span><br>
+Read auth/README.md and .claude/rules/auth.md BEFORE touching any auth/ files.<br>
+Do NOT introduce JWT — the existing system uses sessions via express-session.<br>
+All stories must pass npm run test:e2e before PR is raised.<br>
+Use RPI workflow: research first (subagent), then plan, then implement.
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /content-area -->
+</div><!-- /app-layout -->
+
+<!-- ── Footer ── -->
+<footer class="site-footer">
+  <div class="footer-logo">AI-Augmented Engineering Blueprint · GUS Edition</div>
+  <div>GUS (Grand Unified System) · Salesforce Agile Accelerator · Claude Code · 2026</div>
+</footer>
+
+<script>
+// ── Reveal animation observer ──
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+function showTab(id, btn) {
+  document.querySelectorAll('.top-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-link').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById(id);
+  if (panel) panel.classList.add('active');
+  if (btn) btn.classList.add('active');
+  // Scroll the window to just below the nav (56px) rather than the content div,
+  // so the active section is always visible from the top on navigation.
+  window.scrollTo({ top: document.querySelector('.app-layout').offsetTop, behavior: 'smooth' });
+}
+
+function toggleLayer(id) {
+  const layer = document.getElementById(id);
+  const body = layer && layer.querySelector('.mem-layer-body');
+  if (body) body.classList.toggle('open');
+}
+
+function openAllLayers() {
+  document.querySelectorAll('.mem-layer-body').forEach(b => b.classList.add('open'));
+}
+openAllLayers();
+
+function togglePhase(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.phase-detail').forEach(d => d.classList.remove('open'));
+  if (!isOpen) {
+    el.classList.add('open');
+    setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+  }
+}
+
+function closePhase(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('open');
+}
+</script>
+</body>
+</html>
