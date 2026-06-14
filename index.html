@@ -407,6 +407,11 @@ body::before {
 
 /* ── Misc ── */
 .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+.chk-note { font-size: 11px; color: var(--slate-4); margin-top: 3px; line-height: 1.5; }
+.chk-note b { color: var(--indigo-light); font-weight: 600; }
+.chk-group { font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--slate-4); margin: 18px 0 2px; }
+.dod-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--slate-3); margin-bottom: 22px; }
+.dod-legend span { display: inline-flex; align-items: center; gap: 7px; }
 .info-box { padding: 14px 18px; border-radius: 10px; margin-top: 16px; font-size: 13px; line-height: 1.7; }
 .info-box strong { font-weight: 600; }
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .5s ease; }
@@ -1930,48 +1935,73 @@ Webhooks must be idempotent</div>
 
   <!-- DoR / DoD -->
   <div id="gus-dordod" class="top-panel">
+    <div style="font-size:13px;color:var(--slate-3);margin-bottom:16px;line-height:1.7;">Keep every practice teams have relied on for years — story format, testable ACs, code review, green tests, clean merges. What changes is the <strong style="color:var(--slate-2);font-weight:600;">author isn't human</strong>: an agent can't fill gaps with judgment and may optimize for the wrong thing. So DoR raises the bar on completeness, and DoD adds checks for failure modes a human author never had. Each timeless item below shows how the agent lens sharpens it; the rest are new because agents are in the mix.</div>
+
+    <div class="dod-legend">
+      <span><span class="chk chk-done">✓</span>Timeless practice</span>
+      <span><span class="chk chk-ai">🤖</span>New for agents</span>
+      <span><span class="chk chk-gus">G</span>GUS mechanic</span>
+      <span><span class="chk chk-ux">✸</span>Experience</span>
+    </div>
+
     <div class="grid-2">
       <div>
         <div style="font-size:15px;font-weight:600;margin-bottom:6px;">Definition of Ready (DoR)</div>
-        <div style="font-size:12px;color:var(--slate-4);margin-bottom:14px;">A GUS story is ready for an AI-augmented engineer when:</div>
+        <div style="font-size:12px;color:var(--slate-4);margin-bottom:6px;">A story is ready when an <strong>autonomous agent</strong> — not just a human — could pick it up and not misinterpret it.</div>
+
+        <div class="chk-group">Timeless — sharpened by the agent lens</div>
         <ul class="check-list">
-          <li><span class="chk chk-done">✓</span>User story in standard format (As a… I want… So that…)</li>
-          <li><span class="chk chk-done">✓</span>Acceptance criteria are specific, testable, unambiguous</li>
-          <li><span class="chk chk-done">✓</span>Linked to parent Epic (W-XXXXXXX) with Epic ACs visible</li>
-          <li><span class="chk chk-done">✓</span>Theme tag assigned — used by Claude to group related work</li>
-          <li><span class="chk chk-done">✓</span>Story points set and story prioritized by PO</li>
-          <li><span class="chk chk-done">✓</span>Dependencies (Blocked By) identified in GUS</li>
-          <li><span class="chk chk-gus">G</span><span><strong style="font-weight:600;color:var(--slate-2)">Claude__Prompt_Context__c field populated</strong> — file paths, patterns, tech stack hints</span></li>
-          <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">AI_Eligible__c flag set</strong> — Yes / With Review / Human-Only</span></li>
-          <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">Compute_Budget__c assigned</strong> — maps to story point range</span></li>
-          <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">No credentials or PII</strong> in any GUS record field</span></li>
-          <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">Security flag set</strong> if story touches auth, payments, or PII</span></li>
-          <li><span class="chk chk-ux">✸</span><span><strong style="font-weight:600;color:var(--slate-2)">Experience spec attached</strong> for any UI-touching story — every state (empty, loading, error), interaction, and accessibility rule defined; design tokens/components referenced so Claude doesn't invent its own</span></li>
+          <li><span class="chk chk-done">✓</span><div>Standard story format (As a… I want… So that…)<div class="chk-note"><b>Agent lens:</b> the &ldquo;so that&rdquo; is the intent the agent optimizes toward — keep it concrete, not aspirational.</div></div></li>
+          <li><span class="chk chk-done">✓</span><div>Acceptance criteria are specific and testable<div class="chk-note"><b>Agent lens:</b> each line becomes one executable test and the agent skips whatever isn't written — so spell out edge and negative cases (&ldquo;returns 409 on duplicate&rdquo;), never &ldquo;handles duplicates gracefully.&rdquo;</div></div></li>
+          <li><span class="chk chk-done">✓</span><div>Linked to parent Epic with Epic ACs visible<div class="chk-note"><b>Agent lens:</b> Epic context cascades into every child story's prompt — a thin Epic starves all of them.</div></div></li>
+          <li><span class="chk chk-done">✓</span><div>Story points set and prioritized by the PO<div class="chk-note"><b>Agent lens:</b> points also signal scope — a story too big to size cleanly is too big for an agent to finish as one coherent unit.</div></div></li>
+          <li><span class="chk chk-done">✓</span><div>Dependencies (Blocked By) identified in GUS<div class="chk-note"><b>Agent lens:</b> with a parallel fleet, also confirm it's independently mergeable — it won't collide with other in-flight agent work.</div></div></li>
+          <li><span class="chk chk-gus">G</span><div><strong style="font-weight:600;color:var(--slate-2)">Prompt Context populated</strong><div class="chk-note"><b>Agent lens:</b> not just &ldquo;hints&rdquo; — the exact modules to touch, the pattern to follow <em>with an example</em>, and what <em>not</em> to do. The agent only knows what's written; make tacit team knowledge explicit.</div></div></li>
+          <li><span class="chk chk-gus">G</span><div><strong style="font-weight:600;color:var(--slate-2)">Theme tag assigned</strong> — used by Claude to group related work</div></li>
         </ul>
+
+        <div class="chk-group">New for agents</div>
+        <ul class="check-list">
+          <li><span class="chk chk-ai">🤖</span><div><strong style="font-weight:600;color:var(--slate-2)">Bounded scope &amp; blast-radius tier named</strong><div class="chk-note">Small enough to complete in one unit; reversible vs irreversible stated — this sets the autonomy level.</div></div></li>
+          <li><span class="chk chk-ai">🤖</span><div><strong style="font-weight:600;color:var(--slate-2)">Runnable, deterministic environment</strong><div class="chk-note">The agent can build, run, and self-test it: fixtures and test data exist, the sandbox is reproducible, external deps are mockable. A human improvises setup; an agent can't self-verify without it.</div></div></li>
+          <li><span class="chk chk-ai">🤖</span><div><strong style="font-weight:600;color:var(--slate-2)">AI-eligibility &amp; autonomy level set</strong> — Yes / With Review / Human-Only, tied to the blast-radius tier</div></li>
+          <li><span class="chk chk-ai">🤖</span><div><strong style="font-weight:600;color:var(--slate-2)">Compute budget assigned</strong> — maps to the story-point range (Haiku / Sonnet / Opus)</div></li>
+          <li><span class="chk chk-ai">🤖</span><div><strong style="font-weight:600;color:var(--slate-2)">No credentials or PII in any GUS field</strong>; Security flag set if it touches auth, payments, or PII</div></li>
+          <li><span class="chk chk-ux">✸</span><div><strong style="font-weight:600;color:var(--slate-2)">Experience spec attached</strong> for UI-touching stories — every state (empty, loading, error), interaction, and a11y rule defined; design tokens referenced so Claude doesn't invent its own</div></li>
+        </ul>
+
         <div class="info-box" style="background:var(--sf-cloud);border:1px solid rgba(0,161,224,.2);margin-top:14px;">
-          <strong style="color:var(--sf-blue);">GUS insight:</strong> <span style="color:#0C5A8A;">The quality of your GUS ACs is a direct input to Claude's output. Claude reads the ACs field verbatim via gus_get_work_item and treats each line as an executable test case. Vague ACs produce vague code.</span>
+          <strong style="color:var(--sf-blue);">The gaps are where agents fail.</strong> <span style="color:#0C5A8A;">A human dev fills the space between the AC lines from experience. An agent implements only what's on them — so a story that's &ldquo;ready enough&rdquo; for a person can be unbuildable for an agent. DoR is where you close that gap before any compute is spent.</span>
         </div>
       </div>
+
       <div>
         <div style="font-size:15px;font-weight:600;margin-bottom:6px;">Definition of Done (DoD)</div>
-        <div style="font-size:12px;color:var(--slate-4);margin-bottom:14px;">A GUS story is done when ALL of these are true:</div>
+        <div style="font-size:12px;color:var(--slate-4);margin-bottom:6px;">Everything you've always verified about the output — plus what you now verify about an author who isn't human.</div>
+
+        <div class="chk-group">Timeless — sharpened by the agent lens</div>
         <ul class="check-list">
-          <li><span class="chk chk-done">✓</span>All GUS acceptance criteria verified (Claude runs each as a test)</li>
-          <li><span class="chk chk-done">✓</span>Unit and integration tests written and passing</li>
-          <li><span class="chk chk-done">✓</span>Code reviewed by at least one human engineer</li>
-          <li><span class="chk chk-done">✓</span>No new lint errors or type errors introduced</li>
-          <li><span class="chk chk-done">✓</span>OpenAPI / documentation updated</li>
-          <li><span class="chk chk-done">✓</span>Merged to main with GUS W-ID in commit message</li>
-          <li><span class="chk chk-gus">G</span><span><strong style="font-weight:600;color:var(--slate-2)">gus_update_status → Closed</strong> called after merge (auto via CI hook)</span></li>
-          <li><span class="chk chk-gus">G</span><span><strong style="font-weight:600;color:var(--slate-2)">gus_add_comment</strong> posts PR summary as Chatter comment on story</span></li>
-          <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">/pr-checklist slash command</strong> passed before PR raised</span></li>
-          <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">AI Safety Review</strong> completed if Security flag was set in GUS</span></li>
-          <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">[AI-assisted] + W-ID tag</strong> present in PR title for traceability</span></li>
-          <li><span class="chk chk-ai">🤖</span><span><strong style="font-weight:600;color:var(--slate-2)">Token cost logged</strong> to OTel pipeline for sprint cost tracking</span></li>
-          <li><span class="chk chk-ux">✸</span><span><strong style="font-weight:600;color:var(--slate-2)">Design review passed</strong> for UI-touching stories — UX Designer confirms the built UI matches the spec, all states render, and accessibility checks pass</span></li>
+          <li><span class="chk chk-done">✓</span><div>All acceptance criteria verified (each run as a test)</div></li>
+          <li><span class="chk chk-done">✓</span><div>Unit and integration tests written and passing<div class="chk-note"><b>Agent lens:</b> the agent wrote the code <em>and</em> the tests — so &ldquo;green&rdquo; isn't enough. Confirm the tests are meaningful, not tautological or over-mocked, and actually exercise the behavior.</div></div></li>
+          <li><span class="chk chk-done">✓</span><div>Code reviewed<div class="chk-note"><b>Agent lens:</b> review shifts from syntax to intent — did it solve the real problem, stay in scope, and make hidden assumptions? <span class="p1" style="color:var(--sf-blue);font-weight:600;">Phase 1</span> a human reviews every PR; <span class="p2" style="color:var(--indigo-light);font-weight:600;">Phase 2</span> an AI reviewer gates and humans sample.</div></div></li>
+          <li><span class="chk chk-done">✓</span><div>No new lint or type errors introduced</div></li>
+          <li><span class="chk chk-done">✓</span><div>Docs / OpenAPI updated; merged to main with the W-ID in the commit</div></li>
         </ul>
+
+        <div class="chk-group">New for agents</div>
+        <ul class="check-list">
+          <li><span class="chk chk-ai">🤖</span><div><strong style="font-weight:600;color:var(--slate-2)">Solves the intent, not just the ACs</strong><div class="chk-note">Reviewer confirms the change addresses the user need — the agent didn't satisfy the letter of the ACs while missing the point or reward-hacking the suite.</div></div></li>
+          <li><span class="chk chk-ai">🤖</span><div><strong style="font-weight:600;color:var(--slate-2)">Diff is scoped — no debris</strong><div class="chk-note">Only the files this story needs; no unrequested &ldquo;improvements,&rdquo; new dependencies, debug code, secrets, or leftover TODOs.</div></div></li>
+          <li><span class="chk chk-ai">🤖</span><div><strong style="font-weight:600;color:var(--slate-2)">Agent surfaced its assumptions &amp; uncertainties</strong><div class="chk-note">The PR summary states what changed, why, and what it was unsure about — and the diff is small enough to actually review, not rubber-stamp.</div></div></li>
+          <li><span class="chk chk-ai">🤖</span><div><strong style="font-weight:600;color:var(--slate-2)">Secret scan + injection check on every PR</strong><div class="chk-note">Not conditional on a flag — agents can introduce insecure patterns or leak secrets anywhere. Full AI Safety Review still required when the Security flag is set.</div></div></li>
+          <li><span class="chk chk-ai">🤖</span><div><strong style="font-weight:600;color:var(--slate-2)">Provenance &amp; accountability logged</strong><div class="chk-note">Model, autonomy level, human-intervention count, token cost to OTel, the <code style="font-family:var(--mono);font-size:10.5px;">[AI-assisted]</code> + W-ID tag — and a named human accountable for the merge.</div></div></li>
+          <li><span class="chk chk-ai">🤖</span><div><strong style="font-weight:600;color:var(--slate-2)">Independently revertable</strong> — the change can be rolled back cleanly. This is what earns more autonomy over time.</div></li>
+          <li><span class="chk chk-gus">G</span><div><strong style="font-weight:600;color:var(--slate-2)">gus_update_status → Closed</strong> (auto via CI hook) + <strong style="font-weight:600;color:var(--slate-2)">gus_add_comment</strong> posts the PR summary to Chatter</div></li>
+          <li><span class="chk chk-ux">✸</span><div><strong style="font-weight:600;color:var(--slate-2)">Design review passed</strong> for UI stories — UX confirms the built UI matches the spec, all states render, a11y passes</div></li>
+        </ul>
+
         <div class="info-box" style="background:var(--jade-dim);border:1px solid rgba(16,185,129,.2);margin-top:14px;">
-          <strong style="color:var(--jade);">Key insight:</strong> <span style="color:#047857;">Human code review is non-negotiable even when Claude wrote the code. Track which GUS story types consistently pass on first review — those become candidates for increased AI autonomy over time.</span>
+          <strong style="color:var(--jade);">Earn autonomy with data.</strong> <span style="color:#047857;"><b>Phase 1:</b> human review is non-negotiable, even when Claude wrote the code. <b>Phase 2:</b> an AI reviewer plus tests gate every PR and humans sample for calibration — but only after the journey preconditions are met. Track which story types pass on first review; those are your candidates for raising the autonomy level.</span>
         </div>
       </div>
     </div>
