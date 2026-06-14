@@ -72,7 +72,7 @@ body::before {
 .container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
 
 /* ── Hero ── */
-.hero { padding: 80px 40px 60px; max-width: 1100px; margin: 0 auto; }
+.hero { padding: 44px 48px 32px; max-width: none; margin: 0; }
 .hero-eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
   font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
@@ -547,49 +547,6 @@ body::before {
 <div class="hero">
   <div class="hero-eyebrow">Enterprise Blueprint · GUS (Grand Unified System) Edition</div>
   <h1>Engineering in the<br><em>AI-Augmented Era</em></h1>
-  <p class="hero-sub">A Scrum-inspired operating model for teams adopting Claude Code — with a complete integration blueprint for GUS Epics, User Stories, Themes, and sprint ceremonies. Covers both greenfield and brownfield project approaches. Powered by a custom Salesforce MCP server.</p>
-  <div class="hero-pills">
-    <span class="pill pill-sf">GUS · Grand Unified System</span>
-    <span class="pill pill-ind">Claude Code</span>
-    <span class="pill pill-jade">Human-in-the-loop</span>
-    <span class="pill pill-amb">Salesforce MCP</span>
-    <span class="pill" style="background:rgba(167,139,250,.12);color:#7C3AED;border-color:rgba(167,139,250,.25);">Greenfield &amp; Brownfield</span>
-  </div>
-
-  <div class="hero-pipeline">
-    <div class="pipeline-label">End-to-end flow — GUS work item to deployed code</div>
-    <div class="pipeline-flow">
-      <div class="pf-node">
-        <div class="pf-dot gus active">📋</div>
-        <div class="pf-label">GUS Epic /<br>User Story</div>
-      </div>
-      <div class="pf-arrow"><div class="pf-traveller"></div></div>
-      <div class="pf-node">
-        <div class="pf-dot claude active" style="animation-delay:.5s">⚡</div>
-        <div class="pf-label">Claude reads<br>GUS record</div>
-      </div>
-      <div class="pf-arrow"><div class="pf-traveller" style="animation-delay:.75s"></div></div>
-      <div class="pf-node">
-        <div class="pf-dot human active" style="animation-delay:1s">👤</div>
-        <div class="pf-label">Human<br>approves plan</div>
-      </div>
-      <div class="pf-arrow"><div class="pf-traveller" style="animation-delay:1.5s"></div></div>
-      <div class="pf-node">
-        <div class="pf-dot claude active" style="animation-delay:2s">🤖</div>
-        <div class="pf-label">Auto mode<br>builds &amp; tests</div>
-      </div>
-      <div class="pf-arrow"><div class="pf-traveller" style="animation-delay:2.25s"></div></div>
-      <div class="pf-node">
-        <div class="pf-dot human active" style="animation-delay:2.5s">🔍</div>
-        <div class="pf-label">Human<br>code review</div>
-      </div>
-      <div class="pf-arrow"><div class="pf-traveller" style="animation-delay:3s"></div></div>
-      <div class="pf-node">
-        <div class="pf-dot auto active" style="animation-delay:3.5s">🚀</div>
-        <div class="pf-label">Merge &amp; GUS<br>status updated</div>
-      </div>
-    </div>
-  </div>
 </div>
 </div>
 
@@ -602,8 +559,15 @@ body::before {
   <nav class="sidebar" aria-label="Blueprint sections">
 
     <div class="sidebar-group">
+      <span class="sidebar-group-label">Overview</span>
+      <button class="sidebar-link active" onclick="showTab('overview',this)">Introduction &amp; flow</button>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-group">
       <span class="sidebar-group-label">The journey</span>
-      <button class="sidebar-link active" onclick="showTab('journey',this)">Two-phase overview</button>
+      <button class="sidebar-link" onclick="showTab('journey',this)">Two-phase overview</button>
       <button class="sidebar-link" onclick="showTab('maturity',this)">Maturity model</button>
     </div>
 
@@ -659,8 +623,55 @@ body::before {
   <!-- ── Content panels ── -->
   <div class="content-area" id="content-area">
 
+  <!-- OVERVIEW -->
+  <div id="overview" class="top-panel active">
+    <p class="hero-sub" style="margin-bottom:20px;max-width:760px;">Organizations have spent years building engineering foundations that work — proven delivery methodology in Agile and Scrum, developer productivity metrics, and deep investment in tooling and process. The shift to agentic development doesn't mean discarding any of it. This blueprint carries that investment forward onto Claude Code and GUS — Epics, User Stories, Themes, and sprint ceremonies — on one principle: <strong style="color:var(--slate-2);font-weight:600;">keep what works, adapt what can be adapted, and modify only what the agentic era actually requires.</strong> It covers both greenfield and brownfield approaches, powered by a custom Salesforce MCP server.</p>
+    <div class="hero-pills" style="margin-bottom:32px;">
+      <span class="pill pill-sf">GUS · Grand Unified System</span>
+      <span class="pill pill-ind">Claude Code</span>
+      <span class="pill pill-jade">Human-in-the-loop</span>
+      <span class="pill pill-amb">Salesforce MCP</span>
+      <span class="pill" style="background:rgba(167,139,250,.12);color:#7C3AED;border-color:rgba(167,139,250,.25);">Greenfield &amp; Brownfield</span>
+    </div>
+
+    <div class="hero-pipeline" style="margin-top:0;">
+      <div class="pipeline-label">End-to-end flow — GUS work item to deployed code</div>
+      <div class="pipeline-flow">
+        <div class="pf-node">
+          <div class="pf-dot gus active">📋</div>
+          <div class="pf-label">GUS Epic /<br>User Story</div>
+        </div>
+        <div class="pf-arrow"><div class="pf-traveller"></div></div>
+        <div class="pf-node">
+          <div class="pf-dot claude active" style="animation-delay:.5s">⚡</div>
+          <div class="pf-label">Claude reads<br>GUS record</div>
+        </div>
+        <div class="pf-arrow"><div class="pf-traveller" style="animation-delay:.75s"></div></div>
+        <div class="pf-node">
+          <div class="pf-dot human active" style="animation-delay:1s">👤</div>
+          <div class="pf-label">Human<br>approves plan</div>
+        </div>
+        <div class="pf-arrow"><div class="pf-traveller" style="animation-delay:1.5s"></div></div>
+        <div class="pf-node">
+          <div class="pf-dot claude active" style="animation-delay:2s">🤖</div>
+          <div class="pf-label">Auto mode<br>builds &amp; tests</div>
+        </div>
+        <div class="pf-arrow"><div class="pf-traveller" style="animation-delay:2.25s"></div></div>
+        <div class="pf-node">
+          <div class="pf-dot human active" style="animation-delay:2.5s">🔍</div>
+          <div class="pf-label">Human<br>code review</div>
+        </div>
+        <div class="pf-arrow"><div class="pf-traveller" style="animation-delay:3s"></div></div>
+        <div class="pf-node">
+          <div class="pf-dot auto active" style="animation-delay:3.5s">🚀</div>
+          <div class="pf-label">Merge &amp; GUS<br>status updated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- TWO-PHASE JOURNEY OVERVIEW -->
-  <div id="journey" class="top-panel active">
+  <div id="journey" class="top-panel">
     <div style="font-size:13px;color:var(--slate-3);margin-bottom:8px;line-height:1.7;">This operating model is one journey with two settings. <strong style="color:var(--slate-2);font-weight:600;">Phase 1 — AI-Augmented</strong> is where most teams operate today: AI does the work, a human approves and reviews by default. <strong style="color:var(--slate-2);font-weight:600;">Phase 2 — AI-Driven</strong> inverts the default: AI executes autonomously, and a human gates only by exception. Everything else in this blueprint — GUS mechanics, the MCP server, memory &amp; docs, tooling — is shared foundation that both phases run on.</div>
 
     <div style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;padding:7px 14px;border-radius:20px;background:var(--sf-dim);color:var(--sf-blue);border:1px solid rgba(0,161,224,.25);margin:6px 0 24px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--sf-blue);"></span>You are here — most teams are in Phase 1 today</div>
